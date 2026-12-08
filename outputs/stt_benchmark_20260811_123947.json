@@ -1,0 +1,1181 @@
+{
+  "manifest": "D:\\OneBuddy\\OneBuddy\\Routing_Map_Prototype\\benchmarks\\stt\\manifest.jsonl",
+  "results": [
+    {
+      "model": "large-v3-turbo",
+      "engine": "faster-whisper",
+      "load_seconds": 7.26,
+      "language_id_accuracy": 1.0,
+      "language_stability": 1.0,
+      "wer_worst_overall": 0.1875,
+      "repeats": 3,
+      "wer_by_bucket": {
+        "code_switch": 0.1298,
+        "regression": 0.1333,
+        "thai": 0.0714
+      },
+      "cer_by_bucket": {
+        "code_switch": 0.034,
+        "regression": 0.0137,
+        "thai": 0.069
+      },
+      "term_preservation": 0.75,
+      "search_resolvable": null,
+      "latency_median_s": 0.79,
+      "latency_p95_s": 0.8,
+      "vram_load_delta_mib": 1104,
+      "vram_peak_mib": 3124,
+      "clips": [
+        {
+          "file": "ทักทาย.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0769,
+          "wer_worst": 0.0769,
+          "cer": 0.0625,
+          "term_hits": 0,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 0.77,
+          "repeats": 3,
+          "reference": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "attempts": [
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.0625,
+              "seconds": 1.09
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.0625,
+              "seconds": 0.77
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.0625,
+              "seconds": 0.76
+            }
+          ]
+        },
+        {
+          "file": "แนะนำร้าน.m4a",
+          "bucket": "thai",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0714,
+          "wer_worst": 0.0714,
+          "cer": 0.069,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 0.79,
+          "repeats": 3,
+          "reference": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณสามนาทีครับ",
+          "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณ 3 นาทีครับ",
+          "attempts": [
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณ 3 นาทีครับ",
+              "detected_language": "th",
+              "wer": 0.07142857142857142,
+              "cer": 0.06896551724137931,
+              "seconds": 0.81
+            },
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณ 3 นาทีครับ",
+              "detected_language": "th",
+              "wer": 0.07142857142857142,
+              "cer": 0.06896551724137931,
+              "seconds": 0.79
+            },
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณ 3 นาทีครับ",
+              "detected_language": "th",
+              "wer": 0.07142857142857142,
+              "cer": 0.06896551724137931,
+              "seconds": 0.78
+            }
+          ]
+        },
+        {
+          "file": "แนะนำเส้นทาง.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.125,
+          "wer_worst": 0.125,
+          "cer": 0.0267,
+          "term_hits": 2,
+          "term_total": 2,
+          "resolvable": null,
+          "seconds": 0.77,
+          "repeats": 3,
+          "reference": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเรียวซ้ายตามป้าย MRT ครับ",
+          "attempts": [
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเรียวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.125,
+              "cer": 0.02666666666666667,
+              "seconds": 0.81
+            },
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเรียวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.125,
+              "cer": 0.02666666666666667,
+              "seconds": 0.77
+            },
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเรียวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.125,
+              "cer": 0.02666666666666667,
+              "seconds": 0.76
+            }
+          ]
+        },
+        {
+          "file": "ตอบแบบไม่พบข้อมูล.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.1875,
+          "wer_worst": 0.1875,
+          "cer": 0.0127,
+          "term_hits": 1,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 0.85,
+          "repeats": 3,
+          "reference": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ การุณาติดต่อ Information Counter นะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ การุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.1875,
+              "cer": 0.012658227848101266,
+              "seconds": 0.86
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ การุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.1875,
+              "cer": 0.012658227848101266,
+              "seconds": 0.85
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ การุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.1875,
+              "cer": 0.012658227848101266,
+              "seconds": 0.85
+            }
+          ]
+        },
+        {
+          "file": "แจ้งรับเรื่องปัญหา.m4a",
+          "bucket": "regression",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.1333,
+          "wer_worst": 0.1333,
+          "cer": 0.0137,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 0.8,
+          "repeats": 3,
+          "reference": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้มปัญหานะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้มปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.13333333333333333,
+              "cer": 0.0136986301369863,
+              "seconds": 0.81
+            },
+            {
+              "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้มปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.13333333333333333,
+              "cer": 0.0136986301369863,
+              "seconds": 0.8
+            },
+            {
+              "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้มปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.13333333333333333,
+              "cer": 0.0136986301369863,
+              "seconds": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "cloud-gemini-2.5-flash-lite",
+      "engine": "openrouter",
+      "load_seconds": 0.0,
+      "language_id_accuracy": 0.8,
+      "language_stability": 1.0,
+      "wer_worst_overall": 0.9286,
+      "repeats": 3,
+      "wer_by_bucket": {
+        "code_switch": 0.0256,
+        "regression": 0.0667,
+        "thai": 0.9286
+      },
+      "cer_by_bucket": {
+        "code_switch": 0.0156,
+        "regression": 0.0548,
+        "thai": 0.9655
+      },
+      "term_preservation": 0.75,
+      "search_resolvable": null,
+      "latency_median_s": 4.41,
+      "latency_p95_s": 4.71,
+      "vram_load_delta_mib": 0,
+      "vram_peak_mib": 2036,
+      "clips": [
+        {
+          "file": "ทักทาย.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0769,
+          "wer_worst": 0.0769,
+          "cer": 0.0469,
+          "term_hits": 0,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 4.41,
+          "repeats": 3,
+          "reference": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "attempts": [
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.046875,
+              "seconds": 3.22
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.046875,
+              "seconds": 4.41
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.046875,
+              "seconds": 5.12
+            }
+          ]
+        },
+        {
+          "file": "แนะนำร้าน.m4a",
+          "bucket": "thai",
+          "expected_language": "th",
+          "detected_language": "ja",
+          "language_correct": false,
+          "language_stable": true,
+          "wer": 0.9286,
+          "wer_worst": 0.9286,
+          "cer": 0.9655,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 5.0,
+          "repeats": 3,
+          "reference": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณสามนาทีครับ",
+          "hypothesis": "蘭カフェが一番近いのはG階です。まっすぐ3分ほど歩いてください。",
+          "attempts": [
+            {
+              "hypothesis": "蘭カフェが一番近いのはG階です。まっすぐ3分ほど歩いてください。",
+              "detected_language": "ja",
+              "wer": 0.9285714285714286,
+              "cer": 0.9655172413793104,
+              "seconds": 5.0
+            },
+            {
+              "hypothesis": "蘭カフェが一番近いのはG階です。まっすぐ3分ほど歩いてください。",
+              "detected_language": "ja",
+              "wer": 0.9285714285714286,
+              "cer": 0.9655172413793104,
+              "seconds": 5.06
+            },
+            {
+              "hypothesis": "蘭カフェが一番近いのはG階です。まっすぐ3分ほど歩いてください。",
+              "detected_language": "ja",
+              "wer": 0.9285714285714286,
+              "cer": 0.9655172413793104,
+              "seconds": 4.97
+            }
+          ]
+        },
+        {
+          "file": "แนะนำเส้นทาง.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0,
+          "term_hits": 2,
+          "term_total": 2,
+          "resolvable": null,
+          "seconds": 4.4,
+          "repeats": 3,
+          "reference": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "attempts": [
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.4
+            },
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.12
+            },
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 5.43
+            }
+          ]
+        },
+        {
+          "file": "ตอบแบบไม่พบข้อมูล.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0,
+          "term_hits": 1,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 4.71,
+          "repeats": 3,
+          "reference": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.71
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.56
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.94
+            }
+          ]
+        },
+        {
+          "file": "แจ้งรับเรื่องปัญหา.m4a",
+          "bucket": "regression",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0667,
+          "wer_worst": 0.0667,
+          "cer": 0.0548,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 3.12,
+          "repeats": 3,
+          "reference": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "hypothesis": "ผมรับทราบปัญหานั้นแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ผมรับทราบปัญหานั้นแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.06666666666666667,
+              "cer": 0.0547945205479452,
+              "seconds": 3.47
+            },
+            {
+              "hypothesis": "ผมรับทราบปัญหานั้นแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.06666666666666667,
+              "cer": 0.0547945205479452,
+              "seconds": 2.99
+            },
+            {
+              "hypothesis": "ผมรับทราบปัญหานั้นแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.06666666666666667,
+              "cer": 0.0547945205479452,
+              "seconds": 3.12
+            }
+          ]
+        }
+      ],
+      "run_cost_usd": 0.001554,
+      "cost_per_clip_usd": 0.000311,
+      "monthly_usd_per_kiosk": 2.8,
+      "audio_tokens_total": 4050
+    },
+    {
+      "model": "cloud-voxtral-small-24b",
+      "engine": "openrouter",
+      "load_seconds": 0.0,
+      "language_id_accuracy": 0.6,
+      "language_stability": 1.0,
+      "wer_worst_overall": 1.0,
+      "repeats": 3,
+      "wer_by_bucket": {
+        "code_switch": 0.3333,
+        "regression": 1.0,
+        "thai": 0.0714
+      },
+      "cer_by_bucket": {
+        "code_switch": 0.3156,
+        "regression": 0.9863,
+        "thai": 0.0345
+      },
+      "term_preservation": 0.75,
+      "search_resolvable": null,
+      "latency_median_s": 4.56,
+      "latency_p95_s": 4.68,
+      "vram_load_delta_mib": 0,
+      "vram_peak_mib": 2025,
+      "clips": [
+        {
+          "file": "ทักทาย.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0,
+          "term_hits": 1,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 4.2,
+          "repeats": 3,
+          "reference": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "attempts": [
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.2
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.12
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.65
+            }
+          ]
+        },
+        {
+          "file": "แนะนำร้าน.m4a",
+          "bucket": "thai",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0714,
+          "wer_worst": 0.0714,
+          "cer": 0.0345,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 4.56,
+          "repeats": 3,
+          "reference": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณสามนาทีครับ",
+          "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณสามนาทีครับ",
+          "attempts": [
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณสามนาทีครับ",
+              "detected_language": "th",
+              "wer": 0.07142857142857142,
+              "cer": 0.034482758620689655,
+              "seconds": 4.01
+            },
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณสามนาทีครับ",
+              "detected_language": "th",
+              "wer": 0.07142857142857142,
+              "cer": 0.034482758620689655,
+              "seconds": 5.38
+            },
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้นจี เดินตรงไปประมาณสามนาทีครับ",
+              "detected_language": "th",
+              "wer": 0.07142857142857142,
+              "cer": 0.034482758620689655,
+              "seconds": 4.56
+            }
+          ]
+        },
+        {
+          "file": "แนะนำเส้นทาง.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "zh",
+          "language_correct": false,
+          "language_stable": true,
+          "wer": 1.0,
+          "wer_worst": 1.0,
+          "cer": 0.9467,
+          "term_hits": 1,
+          "term_total": 2,
+          "resolvable": null,
+          "seconds": 4.9,
+          "repeats": 3,
+          "reference": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "hypothesis": "从这里走到信息台，然后左转，看MRT的标志。",
+          "attempts": [
+            {
+              "hypothesis": "从这里走到信息台，然后左转，看MRT的标志。",
+              "detected_language": "zh",
+              "wer": 1.0,
+              "cer": 0.9333333333333333,
+              "seconds": 4.78
+            },
+            {
+              "hypothesis": "从这里走到信息台，然后左转，跟着地铁的标志走。",
+              "detected_language": "zh",
+              "wer": 1.0,
+              "cer": 0.9733333333333334,
+              "seconds": 5.36
+            },
+            {
+              "hypothesis": "从这里走到信息台，然后左转，跟着MRT的标志走。",
+              "detected_language": "zh",
+              "wer": 1.0,
+              "cer": 0.9333333333333333,
+              "seconds": 4.9
+            }
+          ]
+        },
+        {
+          "file": "ตอบแบบไม่พบข้อมูล.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0,
+          "term_hits": 1,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 4.68,
+          "repeats": 3,
+          "reference": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.28
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 5.41
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 4.68
+            }
+          ]
+        },
+        {
+          "file": "แจ้งรับเรื่องปัญหา.m4a",
+          "bucket": "regression",
+          "expected_language": "th",
+          "detected_language": "zh",
+          "language_correct": false,
+          "language_stable": true,
+          "wer": 1.0,
+          "wer_worst": 1.0,
+          "cer": 0.9863,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 4.29,
+          "repeats": 3,
+          "reference": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "hypothesis": "我了解问题了，请允许我确认信息后再创建一个反馈问题的程序。",
+          "attempts": [
+            {
+              "hypothesis": "我了解问题了，请允许我确认信息后再创建一个反馈问题的程序。",
+              "detected_language": "zh",
+              "wer": 1.0,
+              "cer": 0.9863013698630136,
+              "seconds": 4.16
+            },
+            {
+              "hypothesis": "我收到问题了，请允许我确认信息后再创建一个解决问题的程序。",
+              "detected_language": "zh",
+              "wer": 1.0,
+              "cer": 0.9863013698630136,
+              "seconds": 4.29
+            },
+            {
+              "hypothesis": "我收到问题了，请允许我确认信息后再创建一个解决问题的程序。",
+              "detected_language": "zh",
+              "wer": 1.0,
+              "cer": 0.9863013698630136,
+              "seconds": 4.43
+            }
+          ]
+        }
+      ],
+      "run_cost_usd": 0.01496,
+      "cost_per_clip_usd": 0.002992,
+      "monthly_usd_per_kiosk": 26.93,
+      "audio_tokens_total": 147
+    },
+    {
+      "model": "cloud-mimo-v2.5",
+      "engine": "openrouter",
+      "load_seconds": 0.0,
+      "language_id_accuracy": 1.0,
+      "language_stability": 0.4,
+      "wer_worst_overall": 2.0667,
+      "repeats": 3,
+      "wer_by_bucket": {
+        "code_switch": 0.6309,
+        "regression": 1.3556,
+        "thai": 0.8333
+      },
+      "cer_by_bucket": {
+        "code_switch": 0.5336,
+        "regression": 1.411,
+        "thai": 0.7931
+      },
+      "term_preservation": 0.5,
+      "search_resolvable": null,
+      "latency_median_s": 12.97,
+      "latency_p95_s": 13.49,
+      "vram_load_delta_mib": 0,
+      "vram_peak_mib": 2014,
+      "clips": [
+        {
+          "file": "ทักทาย.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.5385,
+          "wer_worst": 0.6154,
+          "cer": 0.4115,
+          "term_hits": 0,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 13.49,
+          "repeats": 3,
+          "reference": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "hypothesis": "สวัสดีครับ กิตติพงศ์ ลาภสุข วัน แบงคอก วันนี้ให้ผมช่วยอะไรดีครับ",
+          "attempts": [
+            {
+              "hypothesis": "สวัสดีครับ กิตติพงศ์ ลาภสุข วัน แบงคอก วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.6153846153846154,
+              "cer": 0.375,
+              "seconds": 12.03
+            },
+            {
+              "hypothesis": "สวัสดีครับ ดิจิทัลเลิฟส์ วัน แบงคอก วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.46153846153846156,
+              "cer": 0.359375,
+              "seconds": 16.4
+            },
+            {
+              "hypothesis": "Hello สวัสดีครับ กดดิจิตอลแล้ว วัน แบงค์ค็อก วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.5384615384615384,
+              "cer": 0.5,
+              "seconds": 13.49
+            }
+          ]
+        },
+        {
+          "file": "แนะนำร้าน.m4a",
+          "bucket": "thai",
+          "expected_language": "th",
+          "detected_language": null,
+          "language_correct": false,
+          "language_stable": false,
+          "wer": 0.8333,
+          "wer_worst": 1.0,
+          "cer": 0.7931,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 12.97,
+          "repeats": 3,
+          "reference": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณสามนาทีครับ",
+          "hypothesis": "",
+          "attempts": [
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 14.64
+            },
+            {
+              "hypothesis": "ไลก้าแฟตที่ใครที่สุด ยูชานทีน เดินตรงไปประตูสามหน้าที่ครับ",
+              "detected_language": "th",
+              "wer": 0.5,
+              "cer": 0.3793103448275862,
+              "seconds": 12.74
+            },
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 12.97
+            }
+          ]
+        },
+        {
+          "file": "แนะนำเส้นทาง.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": null,
+          "language_correct": false,
+          "language_stable": false,
+          "wer": 0.4792,
+          "wer_worst": 1.0,
+          "cer": 0.4044,
+          "term_hits": 2,
+          "term_total": 2,
+          "resolvable": null,
+          "seconds": 14.66,
+          "repeats": 3,
+          "reference": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "hypothesis": "จากนั้นให้เดินตรงไปทาง information counter แล้วเลี้ยวซ้ายตามป้าย MRT Club",
+          "attempts": [
+            {
+              "hypothesis": "จากนั้นให้เดินตรงไปทาง information counter แล้วเลี้ยวซ้ายตามป้าย MRT Club",
+              "detected_language": null,
+              "wer": 0.25,
+              "cer": 0.12,
+              "seconds": 9.26
+            },
+            {
+              "hypothesis": "จากตรงนี้ให้เดินตรงไปทาง information counter แล้วเลี้ยวซ้ายตามป้าย MRT Club.",
+              "detected_language": "th",
+              "wer": 0.1875,
+              "cer": 0.09333333333333334,
+              "seconds": 18.77
+            },
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 14.66
+            }
+          ]
+        },
+        {
+          "file": "ตอบแบบไม่พบข้อมูล.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": null,
+          "language_correct": false,
+          "language_stable": false,
+          "wer": 0.875,
+          "wer_worst": 1.0,
+          "cer": 0.7848,
+          "term_hits": 0,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 11.83,
+          "repeats": 3,
+          "reference": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "hypothesis": "",
+          "attempts": [
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 13.43
+            },
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 11.83
+            },
+            {
+              "hypothesis": "好啊 ไปคลับ. ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ. กดดำเนินการต่อ. Information ขอเตือน นักล่า",
+              "detected_language": "th",
+              "wer": 0.625,
+              "cer": 0.35443037974683544,
+              "seconds": 10.48
+            }
+          ]
+        },
+        {
+          "file": "แจ้งรับเรื่องปัญหา.m4a",
+          "bucket": "regression",
+          "expected_language": "th",
+          "detected_language": null,
+          "language_correct": false,
+          "language_stable": true,
+          "wer": 1.3556,
+          "wer_worst": 2.0667,
+          "cer": 1.411,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 12.48,
+          "repeats": 3,
+          "reference": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "hypothesis": "",
+          "attempts": [
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 12.48
+            },
+            {
+              "hypothesis": "I don't see any audio content in your message. The audio file appears to be empty or wasn't uploaded successfully.\n\nCould you please try uploading the audio file again?",
+              "detected_language": null,
+              "wer": 2.066666666666667,
+              "cer": 2.232876712328767,
+              "seconds": 8.95
+            },
+            {
+              "hypothesis": "",
+              "detected_language": null,
+              "wer": 1.0,
+              "cer": 1.0,
+              "seconds": 13.83
+            }
+          ]
+        }
+      ],
+      "run_cost_usd": 0.001192,
+      "cost_per_clip_usd": 0.000238,
+      "monthly_usd_per_kiosk": 2.15,
+      "audio_tokens_total": 0
+    },
+    {
+      "model": "cloud-gpt-audio-mini",
+      "engine": "openrouter",
+      "load_seconds": 0.0,
+      "language_id_accuracy": 1.0,
+      "language_stability": 1.0,
+      "wer_worst_overall": 0.0769,
+      "repeats": 3,
+      "wer_by_bucket": {
+        "code_switch": 0.0256,
+        "regression": 0.0,
+        "thai": 0.0
+      },
+      "cer_by_bucket": {
+        "code_switch": 0.0238,
+        "regression": 0.0,
+        "thai": 0.0345
+      },
+      "term_preservation": 0.75,
+      "search_resolvable": null,
+      "latency_median_s": 1.98,
+      "latency_p95_s": 2.03,
+      "vram_load_delta_mib": 0,
+      "vram_peak_mib": 2019,
+      "clips": [
+        {
+          "file": "ทักทาย.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0769,
+          "wer_worst": 0.0769,
+          "cer": 0.0625,
+          "term_hits": 0,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 1.91,
+          "repeats": 3,
+          "reference": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "attempts": [
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.0625,
+              "seconds": 1.93
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.0625,
+              "seconds": 1.91
+            },
+            {
+              "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+              "detected_language": "th",
+              "wer": 0.07692307692307693,
+              "cer": 0.0625,
+              "seconds": 1.91
+            }
+          ]
+        },
+        {
+          "file": "แนะนำร้าน.m4a",
+          "bucket": "thai",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0345,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 1.96,
+          "repeats": 3,
+          "reference": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณสามนาทีครับ",
+          "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณ 3 นาทีครับ",
+          "attempts": [
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณ 3 นาทีครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.034482758620689655,
+              "seconds": 1.88
+            },
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณ 3 นาทีครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.034482758620689655,
+              "seconds": 1.96
+            },
+            {
+              "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณ 3 นาทีครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.034482758620689655,
+              "seconds": 3.12
+            }
+          ]
+        },
+        {
+          "file": "แนะนำเส้นทาง.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0089,
+          "term_hits": 2,
+          "term_total": 2,
+          "resolvable": null,
+          "seconds": 2.03,
+          "repeats": 3,
+          "reference": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "hypothesis": "จากจุดนี้ ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "attempts": [
+            {
+              "hypothesis": "จากจุดนี้ ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.013333333333333334,
+              "seconds": 1.63
+            },
+            {
+              "hypothesis": "จากจุดนี้ ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.013333333333333334,
+              "seconds": 3.07
+            },
+            {
+              "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 2.03
+            }
+          ]
+        },
+        {
+          "file": "ตอบแบบไม่พบข้อมูล.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0,
+          "term_hits": 1,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 1.98,
+          "repeats": 3,
+          "reference": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 2.23
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 1.98
+            },
+            {
+              "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 1.7
+            }
+          ]
+        },
+        {
+          "file": "แจ้งรับเรื่องปัญหา.m4a",
+          "bucket": "regression",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "language_stable": true,
+          "wer": 0.0,
+          "wer_worst": 0.0,
+          "cer": 0.0,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 2.06,
+          "repeats": 3,
+          "reference": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "attempts": [
+            {
+              "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 3.15
+            },
+            {
+              "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 2.06
+            },
+            {
+              "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+              "detected_language": "th",
+              "wer": 0.0,
+              "cer": 0.0,
+              "seconds": 1.86
+            }
+          ]
+        }
+      ],
+      "run_cost_usd": 0.003001,
+      "cost_per_clip_usd": 0.0006,
+      "monthly_usd_per_kiosk": 5.4,
+      "audio_tokens_total": 1530
+    }
+  ]
+}

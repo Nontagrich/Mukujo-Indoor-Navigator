@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukujo · Analytics</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --page: #f2f1fa;
+      --surface: #ffffff;
+      --ink: #241f47;
+      --ink-2: #52514e;
+      --muted: #898781;
+      --grid: #e7e5ef;
+      --baseline: #c9c5dd;
+      --border: rgba(36, 31, 71, 0.08);
+      --series-1: #2a78d6; /* validated: 4.06:1 on white */
+      --series-2: #1baf7a; /* 2.82:1 — relief rule: every bar carries a visible value label */
+      --brand-a: #3a8fd8;
+      --brand-b: #8a6cd8;
+      --critical: #d03b3b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 32px 48px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1 span { color: var(--ink-2); -webkit-text-fill-color: var(--ink-2); font-weight: 500; }
+    .filters { display: flex; gap: 8px; }
+    .filters button {
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-2);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filters button.active {
+      background: linear-gradient(140deg, var(--brand-a), var(--brand-b));
+      border-color: transparent;
+      color: #fff;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .tile {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .tile small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+    .tile strong { display: block; margin-top: 6px; font-size: 30px; font-weight: 700; line-height: 1.05; }
+    .tile em { display: block; margin-top: 4px; color: var(--ink-2); font-size: 13px; font-style: normal; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      min-width: 0;
+      padding: 18px 20px 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .card.wide { grid-column: 1 / -1; }
+    .card h2 { margin: 0 0 2px; font-size: 15px; font-weight: 700; }
+    .card p.sub { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; }
+    svg { display: block; width: 100%; }
+    svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .axis-label { fill: var(--muted); font-size: 11px; }
+    .cat-label { fill: var(--ink-2); font-size: 12.5px; }
+    .val-label { fill: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+    .gridline { stroke: var(--grid); stroke-width: 1; }
+    .baseline { stroke: var(--baseline); stroke-width: 1; }
+    .bar { transition: opacity 0.1s ease; }
+    .hover-target { fill: transparent; cursor: default; }
+    .hover-target:hover + .bar, .bar:hover { opacity: 0.82; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { padding: 8px 10px; border-bottom: 1px solid var(--grid); color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--grid); color: var(--ink); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .miss-dot { display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--critical); vertical-align: 1px; }
+    .empty {
+      padding: 26px;
+      border: 1px dashed var(--baseline);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+    #tooltip {
+      position: fixed;
+      z-index: 50;
+      display: none;
+      max-width: 320px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12.5px;
+      line-height: 1.4;
+      pointer-events: none;
+      box-shadow: 0 10px 26px rgba(36, 31, 71, 0.3);
+    }
+    #tooltip strong { font-size: 13px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mukujo <span>· Operator Analytics — Grand Quartier</span></h1>
+    <div class="filters" id="filters">
+      <button data-days="1">Today</button>
+      <button data-days="7" class="active">7 days</button>
+      <button data-days="30">30 days</button>
+    </div>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+  <div class="grid" id="charts"></div>
+  <div id="tooltip"></div>
+
+  <script>
+    const S1 = "#2a78d6";
+    const S2 = "#1baf7a";
+    let days = 7;
+
+    const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+    const pct = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0) + "%";
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    // Rounded corners on the DATA end only, flat at the baseline.
+    function hBarPath(x, y, w, h, r) {
+      r = Math.min(r, w, h / 2);
+      return `M${x},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${h - 2 * r} a${r},${r} 0 0 1 -${r},${r} h${-(w - r)} z`;
+    }
+    function vBarPath(x, y, w, h, r) {
+      r = Math.min(r, h, w / 2);
+      return `M${x},${y + r} a${r},${r} 0 0 1 ${r},${-r} h${w - 2 * r} a${r},${r} 0 0 1 ${r},${r} v${h - r} h${-w} z`;
+    }
+
+    function tip(attrs) {
+      return `data-tip="${esc(attrs)}"`;
+    }
+
+    // Horizontal bar list (intents, top shops). Every bar carries a visible value label —
+    // this is the relief for sub-3:1 hues and doubles as the direct-label layer.
+    function hBars(items, { color, labelKey, tipLabel }) {
+      if (!items.length) return `<div class="empty">No data in this window yet</div>`;
+      const W = 560, rowH = 30, labelW = 168, valueW = 44;
+      const H = items.length * rowH + 6;
+      const max = Math.max(...items.map((d) => d.count));
+      const plotW = W - labelW - valueW;
+      let out = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+      items.forEach((d, i) => {
+        const y = i * rowH + 5;
+        const w = Math.max(3, (d.count / max) * plotW);
+        const name = d[labelKey];
+        const short = name.length > 22 ? name.slice(0, 21) + "…" : name;
+        out += `<text class="cat-label" x="${labelW - 10}" y="${y + 14}" text-anchor="end">${esc(short)}</text>`;
+        out += `<path class="bar" d="${hBarPath(labelW, y, w, 19, 4)}" fill="${color}" ${tip(`${tipLabel}: ${name}\n${d.count} asks`)}/>`;
+        out += `<text class="val-label" x="${labelW + w + 8}" y="${y + 14}">${fmt(d.count)}</text>`;
+      });
+      out += `<line class="baseline" x1="${labelW}" y1="0" x2="${labelW}" y2="${H}"/>`;
+      return out + "</svg>";
+    }
+
+    function hourHistogram(byHour) {
+      const items = byHour.filter((d) => d.hour >= 8 && d.hour <= 22);
+      const max = Math.max(1, ...items.map((d) => d.count));
+      const W = 560, H = 170, pad = { l: 30, r: 6, t: 12, b: 22 };
+      const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      const colW = plotW / items.length;
+      let out = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+      [0.5, 1].forEach((f) => {
+        const y = pad.t + plotH - plotH * f;
+        out += `<line class="gridline" x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}"/>`;
+        out += `<text class="axis-label" x="${pad.l - 6}" y="${y + 4}" text-anchor="end">${Math.round(max * f)}</text>`;
+      });
+      items.forEach((d, i) => {
+        const h = (d.count / max) * plotH;
+        const x = pad.l + i * colW + 2;
+        const w = colW - 4;
+        if (d.count > 0) out += `<path class="bar" d="${vBarPath(x, pad.t + plotH - h, w, h, 3)}" fill="${S1}" ${tip(`${String(d.hour).padStart(2, "0")}:00\n${d.count} asks`)}/>`;
+        if (d.hour % 2 === 0) out += `<text class="axis-label" x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${d.hour}</text>`;
+      });
+      out += `<line class="baseline" x1="${pad.l}" y1="${pad.t + plotH}" x2="${W - pad.r}" y2="${pad.t + plotH}"/>`;
+      return out + "</svg>";
+    }
+
+    function dayTrend(byDay) {
+      if (byDay.length < 2) return `<div class="empty">Trend appears once there are at least two days of data</div>`;
+      const W = 1160, H = 190, pad = { l: 34, r: 16, t: 14, b: 24 };
+      const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+      const max = Math.max(1, ...byDay.map((d) => d.count));
+      const x = (i) => pad.l + (i / (byDay.length - 1)) * plotW;
+      const y = (v) => pad.t + plotH - (v / max) * plotH;
+      let out = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+      [0.5, 1].forEach((f) => {
+        out += `<line class="gridline" x1="${pad.l}" y1="${y(max * f)}" x2="${W - pad.r}" y2="${y(max * f)}"/>`;
+        out += `<text class="axis-label" x="${pad.l - 6}" y="${y(max * f) + 4}" text-anchor="end">${Math.round(max * f)}</text>`;
+      });
+      const pts = byDay.map((d, i) => `${x(i)},${y(d.count)}`).join(" ");
+      out += `<polyline points="${pts}" fill="none" stroke="${S1}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      byDay.forEach((d, i) => {
+        const label = d.day.slice(5).replace("-", "/");
+        out += `<circle cx="${x(i)}" cy="${y(d.count)}" r="4" fill="${S1}" stroke="#fff" stroke-width="2"/>`;
+        out += `<circle class="hover-target" cx="${x(i)}" cy="${y(d.count)}" r="14" ${tip(`${d.day}\n${d.count} asks`)}/>`;
+        out += `<text class="axis-label" x="${x(i)}" y="${H - 6}" text-anchor="middle">${label}</text>`;
+      });
+      out += `<line class="baseline" x1="${pad.l}" y1="${pad.t + plotH}" x2="${W - pad.r}" y2="${pad.t + plotH}"/>`;
+      return out + "</svg>";
+    }
+
+    function unansweredTable(rows) {
+      if (!rows.length) return `<div class="empty">No unanswered questions in this window 🎉</div>`;
+      let out = `<table><thead><tr><th>What visitors asked for (no match found)</th><th style="text-align:right">Times</th></tr></thead><tbody>`;
+      rows.forEach((r) => {
+        out += `<tr><td><span class="miss-dot"></span>${esc(r.query)}</td><td class="num">${fmt(r.count)}</td></tr>`;
+      });
+      return out + "</tbody></table>";
+    }
+
+    function render(s) {
+      const th = s.languages.th || 0;
+      const en = s.languages.en || 0;
+      document.getElementById("tiles").innerHTML = `
+        <div class="tile"><small>Questions asked</small><strong>${fmt(s.total_asks)}</strong><em>last ${s.window_days} day${s.window_days > 1 ? "s" : ""}</em></div>
+        <div class="tile"><small>Visitor sessions</small><strong>${fmt(s.unique_sessions)}</strong><em>~${s.unique_sessions ? (s.total_asks / s.unique_sessions).toFixed(1) : 0} questions each</em></div>
+        <div class="tile"><small>Unanswered</small><strong>${pct(s.no_result, s.total_asks)}</strong><em>${fmt(s.no_result)} questions had no match</em></div>
+        <div class="tile"><small>AI-composed answers</small><strong>${pct(s.llm_used, s.total_asks)}</strong><em>rest answered instantly by rules</em></div>
+        <div class="tile"><small>Language</small><strong>${pct(th, th + en)} TH</strong><em>${fmt(th)} Thai · ${fmt(en)} English</em></div>`;
+
+      document.getElementById("charts").innerHTML = `
+        <div class="card wide"><h2>Questions per day</h2><p class="sub">Total kiosk conversations, day by day</p>${dayTrend(s.by_day)}</div>
+        <div class="card"><h2>Busy hours</h2><p class="sub">When visitors use the kiosk (08:00–22:00)</p>${hourHistogram(s.by_hour)}</div>
+        <div class="card"><h2>What visitors ask about</h2><p class="sub">Question count by intent</p>${hBars(s.by_intent.slice(0, 8), { color: S1, labelKey: "intent", tipLabel: "Intent" })}</div>
+        <div class="card"><h2>Most-asked shops</h2><p class="sub">Places visitors searched for or routed to</p>${hBars(s.top_places, { color: S2, labelKey: "name", tipLabel: "Shop" })}</div>
+        <div class="card"><h2>Unanswered questions</h2><p class="sub">Demand the mall doesn't serve yet — leasing &amp; data gaps</p>${unansweredTable(s.unanswered)}</div>`;
+    }
+
+    async function load() {
+      const res = await fetch(`/api/analytics/summary?days=${days}`);
+      render(await res.json());
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-days]");
+      if (!btn) return;
+      days = Number(btn.dataset.days);
+      document.querySelectorAll("#filters button").forEach((b) => b.classList.toggle("active", b === btn));
+      load();
+    });
+
+    // Shared tooltip for every [data-tip] mark.
+    const tooltip = document.getElementById("tooltip");
+    document.addEventListener("mousemove", (e) => {
+      const mark = e.target.closest("[data-tip]");
+      if (!mark) { tooltip.style.display = "none"; return; }
+      const [head, ...rest] = mark.dataset.tip.split("\n");
+      tooltip.innerHTML = `<strong>${esc(head)}</strong>${rest.length ? "<br>" + rest.map(esc).join("<br>") : ""}`;
+      tooltip.style.display = "block";
+      const pad = 14;
+      let tx = e.clientX + pad, ty = e.clientY + pad;
+      const r = tooltip.getBoundingClientRect();
+      if (tx + r.width > innerWidth - 8) tx = e.clientX - r.width - pad;
+      if (ty + r.height > innerHeight - 8) ty = e.clientY - r.height - pad;
+      tooltip.style.left = tx + "px";
+      tooltip.style.top = ty + "px";
+    });
+
+    load();
+  </script>
+</body>
+</html>

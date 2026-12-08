@@ -1,0 +1,947 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6956873,
+              48.1376826
+            ],
+            [
+              -1.6956693,
+              48.1376899
+            ],
+            [
+              -1.6956425,
+              48.1377674
+            ],
+            [
+              -1.6956075,
+              48.1377637
+            ],
+            [
+              -1.6956487,
+              48.1376506
+            ],
+            [
+              -1.6956,
+              48.1375937
+            ],
+            [
+              -1.6955621,
+              48.1375531
+            ],
+            [
+              -1.6955229,
+              48.137511
+            ],
+            [
+              -1.6954852,
+              48.1374705
+            ],
+            [
+              -1.6954462,
+              48.1374287
+            ],
+            [
+              -1.6953982,
+              48.1373764
+            ],
+            [
+              -1.6953586,
+              48.1373339
+            ],
+            [
+              -1.6954268,
+              48.1373058
+            ],
+            [
+              -1.6954994,
+              48.1372759
+            ],
+            [
+              -1.6955897,
+              48.1372387
+            ],
+            [
+              -1.6956822,
+              48.1372005
+            ],
+            [
+              -1.6956966,
+              48.137216
+            ],
+            [
+              -1.6955351,
+              48.1372811
+            ],
+            [
+              -1.6954627,
+              48.1373111
+            ],
+            [
+              -1.6954398,
+              48.1373206
+            ],
+            [
+              -1.6953966,
+              48.1373385
+            ],
+            [
+              -1.6954155,
+              48.1373589
+            ],
+            [
+              -1.6954337,
+              48.1373784
+            ],
+            [
+              -1.6954493,
+              48.1373951
+            ],
+            [
+              -1.6954752,
+              48.137423
+            ],
+            [
+              -1.6955257,
+              48.1374774
+            ],
+            [
+              -1.6956017,
+              48.1375593
+            ],
+            [
+              -1.6956852,
+              48.1376493
+            ],
+            [
+              -1.6957228,
+              48.1376921
+            ],
+            [
+              -1.6957036,
+              48.1377001
+            ],
+            [
+              -1.6956873,
+              48.1376826
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_001",
+        "osm_id": "way/358696689",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6958906,
+              48.1370554
+            ],
+            [
+              -1.695717,
+              48.1371235
+            ],
+            [
+              -1.695705,
+              48.1371135
+            ],
+            [
+              -1.6956958,
+              48.1371031
+            ],
+            [
+              -1.695771,
+              48.1370739
+            ],
+            [
+              -1.6958363,
+              48.1370486
+            ],
+            [
+              -1.6961077,
+              48.1369406
+            ],
+            [
+              -1.6961171,
+              48.1369509
+            ],
+            [
+              -1.6961275,
+              48.1369623
+            ],
+            [
+              -1.6958906,
+              48.1370554
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_002",
+        "osm_id": "way/358696697",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6962049,
+              48.1365431
+            ],
+            [
+              -1.696177,
+              48.1365113
+            ],
+            [
+              -1.6961622,
+              48.1364945
+            ],
+            [
+              -1.6961535,
+              48.1364849
+            ],
+            [
+              -1.6961452,
+              48.1364755
+            ],
+            [
+              -1.6961368,
+              48.1364661
+            ],
+            [
+              -1.6962369,
+              48.1364263
+            ],
+            [
+              -1.6963057,
+              48.1363982
+            ],
+            [
+              -1.6963148,
+              48.1364083
+            ],
+            [
+              -1.6963252,
+              48.1364198
+            ],
+            [
+              -1.6962408,
+              48.1364531
+            ],
+            [
+              -1.6961796,
+              48.1364773
+            ],
+            [
+              -1.6961995,
+              48.1365007
+            ],
+            [
+              -1.6962194,
+              48.136524
+            ],
+            [
+              -1.6962275,
+              48.1365335
+            ],
+            [
+              -1.6962162,
+              48.1365381
+            ],
+            [
+              -1.6962049,
+              48.1365431
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_003",
+        "osm_id": "way/360691504",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6963252,
+              48.1364198
+            ],
+            [
+              -1.6963914,
+              48.1364959
+            ],
+            [
+              -1.6964054,
+              48.1364904
+            ],
+            [
+              -1.6964196,
+              48.1364849
+            ],
+            [
+              -1.6963533,
+              48.1364089
+            ],
+            [
+              -1.6963391,
+              48.1364144
+            ],
+            [
+              -1.6963252,
+              48.1364198
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_004",
+        "osm_id": "way/360691569",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6961581,
+              48.1365384
+            ],
+            [
+              -1.6961444,
+              48.1365401
+            ],
+            [
+              -1.6961137,
+              48.1365437
+            ],
+            [
+              -1.6960857,
+              48.1365471
+            ],
+            [
+              -1.6960734,
+              48.1365485
+            ],
+            [
+              -1.6960779,
+              48.1365537
+            ],
+            [
+              -1.6960854,
+              48.1365624
+            ],
+            [
+              -1.6961443,
+              48.136554
+            ],
+            [
+              -1.6961687,
+              48.1365505
+            ],
+            [
+              -1.6961581,
+              48.1365384
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_005",
+        "osm_id": "way/360691598",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.694601,
+              48.1371047
+            ],
+            [
+              -1.6944204,
+              48.1371781
+            ],
+            [
+              -1.6944311,
+              48.1371895
+            ],
+            [
+              -1.694441,
+              48.1372001
+            ],
+            [
+              -1.6946218,
+              48.1371274
+            ],
+            [
+              -1.6946118,
+              48.1371165
+            ],
+            [
+              -1.694601,
+              48.1371047
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_006",
+        "osm_id": "way/360691599",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6964503,
+              48.1363388
+            ],
+            [
+              -1.6964708,
+              48.1363625
+            ],
+            [
+              -1.6965682,
+              48.1364728
+            ],
+            [
+              -1.6966543,
+              48.1365692
+            ],
+            [
+              -1.6966615,
+              48.1365772
+            ],
+            [
+              -1.6967557,
+              48.1366826
+            ],
+            [
+              -1.6967752,
+              48.1366746
+            ],
+            [
+              -1.6967154,
+              48.136608
+            ],
+            [
+              -1.6966917,
+              48.1365815
+            ],
+            [
+              -1.6966828,
+              48.1365716
+            ],
+            [
+              -1.6966168,
+              48.136498
+            ],
+            [
+              -1.6965473,
+              48.1364206
+            ],
+            [
+              -1.696468,
+              48.1363316
+            ],
+            [
+              -1.6964591,
+              48.1363352
+            ],
+            [
+              -1.6964503,
+              48.1363388
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_007",
+        "osm_id": "way/360714480",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6963625,
+              48.1379125
+            ],
+            [
+              -1.6961706,
+              48.1376999
+            ],
+            [
+              -1.6961978,
+              48.137689
+            ],
+            [
+              -1.6963887,
+              48.1379017
+            ],
+            [
+              -1.6963757,
+              48.1379071
+            ],
+            [
+              -1.6963625,
+              48.1379125
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_008",
+        "osm_id": "way/544135171",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6964328,
+              48.1375951
+            ],
+            [
+              -1.6966248,
+              48.137804
+            ],
+            [
+              -1.6966134,
+              48.1378087
+            ],
+            [
+              -1.696596,
+              48.1378159
+            ],
+            [
+              -1.6964024,
+              48.1376072
+            ],
+            [
+              -1.6964328,
+              48.1375951
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_009",
+        "osm_id": "way/544135172",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6969035,
+              48.1372806
+            ],
+            [
+              -1.6968171,
+              48.1371802
+            ],
+            [
+              -1.6966236,
+              48.1371497
+            ],
+            [
+              -1.6966303,
+              48.1371318
+            ],
+            [
+              -1.6967821,
+              48.1371571
+            ],
+            [
+              -1.6968153,
+              48.1371438
+            ],
+            [
+              -1.6968251,
+              48.1371548
+            ],
+            [
+              -1.6968309,
+              48.1371612
+            ],
+            [
+              -1.6968369,
+              48.1371679
+            ],
+            [
+              -1.6968414,
+              48.137173
+            ],
+            [
+              -1.6968525,
+              48.1371853
+            ],
+            [
+              -1.6968633,
+              48.1371973
+            ],
+            [
+              -1.6968704,
+              48.1372051
+            ],
+            [
+              -1.696877,
+              48.1372126
+            ],
+            [
+              -1.6969292,
+              48.1372705
+            ],
+            [
+              -1.6969166,
+              48.1372754
+            ],
+            [
+              -1.6969035,
+              48.1372806
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_010",
+        "osm_id": "way/544135184",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.6967097,
+              48.1373567
+            ],
+            [
+              -1.6966487,
+              48.137288
+            ],
+            [
+              -1.6965759,
+              48.1372773
+            ],
+            [
+              -1.6965828,
+              48.1372588
+            ],
+            [
+              -1.6966662,
+              48.1372719
+            ],
+            [
+              -1.6967343,
+              48.137347
+            ],
+            [
+              -1.6967228,
+              48.1373515
+            ],
+            [
+              -1.6967097,
+              48.1373567
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corridor_011",
+        "osm_id": "way/544135185",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "access": "private",
+          "indoor": "corridor",
+          "level": "0"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6957407028490028,
+          48.13725175099715
+        ]
+      },
+      "properties": {
+        "id": "corridor_012",
+        "osm_id": "relation/5370005",
+        "name": "Unnamed Corridor",
+        "category": "corridor",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "indoor": "corridor",
+          "level": "0",
+          "type": "multipolygon"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.25,
+        "min_zoom": 17,
+        "label_priority": 2,
+        "render_order": 10,
+        "display_color": "#E7E1D8",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false,
+        "type": "corridor"
+      }
+    }
+  ]
+}

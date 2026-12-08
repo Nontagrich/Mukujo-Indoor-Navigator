@@ -1,0 +1,83 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6964161,
+          48.1375493
+        ]
+      },
+      "properties": {
+        "id": "poi_001",
+        "osm_id": "node/8379013217",
+        "name": "Unnamed Device_Charging_Station",
+        "category": "device_charging_station",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "amenity": "device_charging_station",
+          "fee": "no",
+          "level": "0",
+          "lockable": "no",
+          "socket:typee": "yes"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.5,
+        "min_zoom": 17,
+        "label_priority": 9,
+        "render_order": 40,
+        "display_color": "#F5D66B",
+        "outline_color": "#766F66",
+        "is_selectable": true,
+        "is_searchable": true,
+        "type": "device_charging_station",
+        "amenity": "device_charging_station",
+        "nearest_node_id": "node_0644"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6956668,
+          48.137174
+        ]
+      },
+      "properties": {
+        "id": "poi_002",
+        "osm_id": "node/8857002374",
+        "name": "Unnamed Photo_Booth",
+        "category": "photo_booth",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "amenity": "photo_booth",
+          "level": "0",
+          "operator": "Photomaton",
+          "payment:cash": "yes",
+          "payment:mastercard": "yes",
+          "payment:visa": "yes",
+          "wheelchair": "yes"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 0.5,
+        "min_zoom": 17,
+        "label_priority": 9,
+        "render_order": 40,
+        "display_color": "#F5D66B",
+        "outline_color": "#766F66",
+        "is_selectable": true,
+        "is_searchable": true,
+        "type": "photo_booth",
+        "amenity": "photo_booth",
+        "nearest_node_id": "node_0645"
+      }
+    }
+  ]
+}

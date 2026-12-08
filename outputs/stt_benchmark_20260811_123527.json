@@ -1,0 +1,108 @@
+{
+  "manifest": "D:\\OneBuddy\\OneBuddy\\Routing_Map_Prototype\\benchmarks\\stt\\manifest.jsonl",
+  "results": [
+    {
+      "model": "cloud-gemini-2.5-flash-lite",
+      "engine": "openrouter",
+      "load_seconds": 0.0,
+      "language_id_accuracy": 1.0,
+      "wer_by_bucket": {
+        "code_switch": 0.0256,
+        "regression": 0.0,
+        "thai": 0.0
+      },
+      "cer_by_bucket": {
+        "code_switch": 0.0156,
+        "regression": 0.0137,
+        "thai": 0.0345
+      },
+      "term_preservation": 0.75,
+      "search_resolvable": null,
+      "latency_median_s": 4.14,
+      "latency_p95_s": 5.58,
+      "vram_load_delta_mib": 0,
+      "vram_peak_mib": 1940,
+      "clips": [
+        {
+          "file": "ทักทาย.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "wer": 0.0769,
+          "cer": 0.0469,
+          "term_hits": 0,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 6.38,
+          "reference": "สวัสดีครับ ยินดีต้อนรับสู่ One Bangkok วันนี้ให้ผมช่วยอะไรดีครับ",
+          "hypothesis": "สวัสดีครับ ยินดีต้อนรับสู่ วัน Bangkok วันนี้ให้ผมช่วยอะไรดีครับ"
+        },
+        {
+          "file": "แนะนำร้าน.m4a",
+          "bucket": "thai",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "wer": 0.0,
+          "cer": 0.0345,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 3.92,
+          "reference": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณสามนาทีครับ",
+          "hypothesis": "ร้านกาแฟที่ใกล้ที่สุดอยู่ชั้น G เดินตรงไปประมาณ 3 นาทีครับ"
+        },
+        {
+          "file": "แนะนำเส้นทาง.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "wer": 0.0,
+          "cer": 0.0,
+          "term_hits": 2,
+          "term_total": 2,
+          "resolvable": null,
+          "seconds": 5.58,
+          "reference": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ",
+          "hypothesis": "จากจุดนี้ให้เดินตรงไปทาง Information Counter แล้วเลี้ยวซ้ายตามป้าย MRT ครับ"
+        },
+        {
+          "file": "ตอบแบบไม่พบข้อมูล.m4a",
+          "bucket": "code_switch",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "wer": 0.0,
+          "cer": 0.0,
+          "term_hits": 1,
+          "term_total": 1,
+          "resolvable": null,
+          "seconds": 3.81,
+          "reference": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ",
+          "hypothesis": "ขออภัยครับ ตอนนี้ยังไม่มีข้อมูลนี้ในระบบ กรุณาติดต่อ Information Counter นะครับ"
+        },
+        {
+          "file": "แจ้งรับเรื่องปัญหา.m4a",
+          "bucket": "regression",
+          "expected_language": "th",
+          "detected_language": "th",
+          "language_correct": true,
+          "wer": 0.0,
+          "cer": 0.0137,
+          "term_hits": 0,
+          "term_total": 0,
+          "resolvable": null,
+          "seconds": 4.14,
+          "reference": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหานะครับ",
+          "hypothesis": "ผมรับทราบปัญหาแล้วครับ ขออนุญาตยืนยันข้อมูลก่อนสร้างรายการแจ้งปัญหา​นะครับ"
+        }
+      ],
+      "run_cost_usd": 0.000516,
+      "cost_per_clip_usd": 0.000103,
+      "monthly_usd_per_kiosk": 0.93,
+      "audio_tokens_total": 1350
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "qwen3:8b",
+  "first_call_seconds": 9.9,
+  "llm_calls": 7,
+  "warm_mean_seconds": 3.23,
+  "warm_max_seconds": 4.84,
+  "results": [
+    {
+      "question": "Beauty Hall เปิดกี่โมง",
+      "language": "th",
+      "seconds": 1.55,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Beauty Hall เปิดบริการตั้งแต่ 10:00 ถึง 22:00 ครับ"
+    },
+    {
+      "question": "Sephora มีโปรโมชั่นอะไรไหม",
+      "language": "th",
+      "seconds": 2.54,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Sephora ไม่มีข้อมูลโปรโมชั่นในขณะนี้ครับ"
+    },
+    {
+      "question": "พาไป Sephora",
+      "language": "th",
+      "seconds": 3.47,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "Sephora อยู่ใน Beauty Hall ชั้น G โซน B ครับ สามารถเดินไปได้จาก Mukujo Concierge ภายใน 2 นาทีครับ"
+    },
+    {
+      "question": "ห้องน้ำอยู่ไหน",
+      "language": "th",
+      "seconds": 3.29,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "ห้องน้ำ C อยู่ชั้น G สามารถเดินไปจาก Mukujo Concierge ได้ภายใน 1 นาทีครับ"
+    },
+    {
+      "question": "what time does Beauty Hall open?",
+      "language": "en",
+      "seconds": 3.12,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Beauty Hall เปิดบริการตั้งแต่ 10:00 ถึง 22:00 ครับ"
+    },
+    {
+      "question": "take me to Sephora",
+      "language": "en",
+      "seconds": 4.84,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "Sephora อยู่ใน Beauty Hall ชั้น G โซน B ครับ สามารถเดินไปได้จาก Mukujo Concierge ภายใน 2 นาทีครับ"
+    },
+    {
+      "question": "tell me about Cultura Books",
+      "language": "en",
+      "seconds": 3.8,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Cultura Books อยู่ชั้น G โซน D ครับ เปิดบริการ 10:00-22:00 พร้อมให้คำแนะนำหนังสือ เครื่องเขียน และบริการห่อของขวัญครับ"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+The GPU-free bill
+=================
+What the chart shows
+  What it costs per month to run one kiosk's AI layer on hardware with no graphics
+  card, broken down by component. The dashed empty slot is not a zero — it is the
+  one component that has no working GPU-free option yet.
+
+The result
+  Speech-to-text   gpt-audio-mini    $5.40 per kiosk-month
+  Language model   qwen3.7-flash     $0.47 per kiosk-month
+  English speech   Kokoro-82M        $0.00, runs on CPU
+  Thai speech      no candidate      still open
+  ----------------------------------------------------
+  Total                              $5.87 per kiosk-month
+
+  Priced from the providers' own usage accounting for the benchmark runs, assuming
+  300 visitor questions per day and 1.4 model calls per question.
+
+Why this matters commercially
+  Both cloud replacements are not merely adequate but better than what they replace.
+  gpt-audio-mini beats the local GPU model on Thai word error rate (0.00 against
+  0.07) at 100% language identification. All five language models tested through
+  OpenRouter scored 100 on the kiosk rubric.
+
+  With the understanding layer off the GPU, a kiosk becomes an ordinary thin client
+  and a screen. That removes the largest per-unit hardware cost from the rollout,
+  and with it the largest per-unit failure mode.
+
+The one open dependency
+  Thai speech synthesis. Running the local Thai engine on CPU was measured, not
+  assumed, and rejected: 585 times slower than on the GPU, 973 seconds for a single
+  sentence, because the model iterates 32 times per sentence through 330 million
+  parameters. Reducing the iteration count trades away the audio quality linearly —
+  by the time it is fast enough, the output is noise.
+
+  So the deciding question for a production rollout is not whether the AI can run
+  without a GPU. It is whether Thai voice can.
+
+Sources: AI_BENCHMARK_REPORT.md section 4, OPENROUTER_LLM_BENCHMARK.md.

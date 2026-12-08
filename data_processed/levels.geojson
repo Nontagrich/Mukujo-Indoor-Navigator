@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "id": "level_0",
+        "level": "0",
+        "name": "Ground Floor",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "floor_z": 0.0,
+        "extrude_height": 0.02,
+        "min_zoom": 17,
+        "label_priority": 1,
+        "render_order": 1,
+        "display_color": "#F4EFE7",
+        "outline_color": "#766F66",
+        "is_selectable": false,
+        "is_searchable": false
+      }
+    }
+  ]
+}

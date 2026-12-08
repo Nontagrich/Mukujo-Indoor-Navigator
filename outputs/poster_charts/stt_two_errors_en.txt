@@ -1,0 +1,30 @@
+STT - both failure modes as error rates
+=======================================
+What the chart shows
+  Eight local speech-to-text candidates, two bars each, one scale:
+
+    Thai characters wrong                      character error rate, %
+    English not identified as English          100 - language-ID accuracy, %
+
+  Both are errors and both end a turn, so the model the kiosk needs is the one
+  with two short bars - not the one that wins either row.
+
+Why it replaced the scatter
+  The earlier figure plotted Thai error against English language-ID *accuracy*:
+  one axis good-is-down, the other good-is-up, which asks a poster reader to hold
+  two directions at once. The measurements are unchanged; only the framing is.
+
+The result
+  large-v3-turbo   14.7% Thai / 3.6% English   -> shipped
+  large-v3          9.1% Thai / 32.1% English  - best Thai in the field, and it
+                                                 translates English into Malay
+  typhoon-whisper   8.2% Thai / no language field at all
+  biodatlab-th     28.1% Thai / no language field at all
+  small, medium, base, tiny all fail the English row by 21-39%.
+
+Why the second row matters as much as the first
+  A misidentified language picks the wrong answer language AND the wrong voice.
+  The whole turn is wrong, not one word of it - which is why the ranking is by
+  the worse of the two numbers rather than by their average.
+
+Source: outputs/stt_benchmark_20260816_221033.md - 365 clips, 4 speakers.

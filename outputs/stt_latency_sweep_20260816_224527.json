@@ -1,0 +1,167 @@
+[
+  {
+    "model": "large-v3-turbo",
+    "fit_range_s": [
+      2.0,
+      30.0
+    ],
+    "fixed_overhead_s": 0.763,
+    "seconds_per_audio_second": 0.0074,
+    "r_squared": 0.1245,
+    "rtf_at_2s": 0.3888,
+    "rtf_at_30s": 0.0328,
+    "beyond_fit_blowups": [],
+    "points": [
+      {
+        "audio_seconds": 2.0,
+        "latency_s": 1.113,
+        "rtf": 0.5567,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 5.0,
+        "latency_s": 0.561,
+        "rtf": 0.1121,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 10.0,
+        "latency_s": 0.679,
+        "rtf": 0.0679,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 20.0,
+        "latency_s": 0.883,
+        "rtf": 0.0442,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 30.0,
+        "latency_s": 1.072,
+        "rtf": 0.0357,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 60.0,
+        "latency_s": 1.318,
+        "rtf": 0.022,
+        "samples": 3
+      }
+    ]
+  },
+  {
+    "model": "large-v3",
+    "fit_range_s": [
+      2.0,
+      30.0
+    ],
+    "fixed_overhead_s": 0.453,
+    "seconds_per_audio_second": 0.0824,
+    "r_squared": 0.9981,
+    "rtf_at_2s": 0.3089,
+    "rtf_at_30s": 0.0975,
+    "beyond_fit_blowups": [
+      {
+        "audio_seconds": 60.0,
+        "latency_s": 26.378,
+        "times_predicted": 4.9
+      }
+    ],
+    "points": [
+      {
+        "audio_seconds": 2.0,
+        "latency_s": 0.658,
+        "rtf": 0.3289,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 5.0,
+        "latency_s": 0.841,
+        "rtf": 0.1682,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 10.0,
+        "latency_s": 1.279,
+        "rtf": 0.1279,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 20.0,
+        "latency_s": 2.043,
+        "rtf": 0.1021,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 30.0,
+        "latency_s": 2.963,
+        "rtf": 0.0988,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 60.0,
+        "latency_s": 26.378,
+        "rtf": 0.4396,
+        "samples": 3
+      }
+    ]
+  },
+  {
+    "model": "medium",
+    "fit_range_s": [
+      2.0,
+      30.0
+    ],
+    "fixed_overhead_s": 0.275,
+    "seconds_per_audio_second": 0.0592,
+    "r_squared": 0.9912,
+    "rtf_at_2s": 0.1966,
+    "rtf_at_30s": 0.0684,
+    "beyond_fit_blowups": [
+      {
+        "audio_seconds": 60.0,
+        "latency_s": 17.526,
+        "times_predicted": 4.6
+      }
+    ],
+    "points": [
+      {
+        "audio_seconds": 2.0,
+        "latency_s": 0.462,
+        "rtf": 0.231,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 5.0,
+        "latency_s": 0.516,
+        "rtf": 0.1031,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 10.0,
+        "latency_s": 0.878,
+        "rtf": 0.0878,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 20.0,
+        "latency_s": 1.382,
+        "rtf": 0.0691,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 30.0,
+        "latency_s": 2.104,
+        "rtf": 0.0701,
+        "samples": 3
+      },
+      {
+        "audio_seconds": 60.0,
+        "latency_s": 17.526,
+        "rtf": 0.2921,
+        "samples": 3
+      }
+    ]
+  }
+]

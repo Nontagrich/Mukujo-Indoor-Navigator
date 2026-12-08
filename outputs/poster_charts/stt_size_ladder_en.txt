@@ -1,0 +1,31 @@
+STT - the size ladder
+=====================
+What the chart shows
+  Six sizes of the Whisper family measured on the same 365-clip set, ordered from
+  largest to smallest.
+    top panel     Thai character error rate, lower is better
+    bottom panel  share of English questions identified as English, against the
+                  documented 95% pass mark
+
+The result
+  large-v3        1.55B   CER 0.091   language-ID 68%
+  large-v3-turbo   809M   CER 0.147   language-ID 96%   <- the pick
+  medium           769M   CER 0.141   language-ID 61%
+  small            244M   CER 0.227   language-ID 71%
+  base              74M   CER 0.494   language-ID 79%
+  tiny              39M   CER 0.619   language-ID 75%
+
+Why this matters
+  The question behind the run is a deployment question: can a smaller model take the
+  kiosk off the GPU? Every part of the answer is worse than the size difference
+  suggests. Going from the pick to tiny drops 95% of the parameters and buys only
+  2.3x the speed - most of a clip's time is fixed cost, not model arithmetic. Thai
+  accuracy gets 4.2x worse over the same step, domain terms survive 30% -> 2%, and the
+  share of clips that resolve to the right shop falls 54% -> 17%. VRAM peak only drops
+  from 3,713 MiB to 2,316 MiB, because the runtime's own footprint dominates: the card
+  is still needed.
+
+  And nothing in the small half clears the language gate - base, the best of them,
+  reaches 79%. So the GPU-free path has to be the cloud, not a smaller local model.
+
+Sources: AI_BENCHMARK_REPORT.md section 1, outputs/stt_benchmark_20260819_114203.md.

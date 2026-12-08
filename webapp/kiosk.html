@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Quartier Kiosk</title>
+  <link rel="icon" href="data:,">
+  <!-- All dependencies are vendored locally (webapp/vendor/) — a kiosk must keep working
+       when the mall's internet drops. Re-download with scripts documented in HOW_TO_RUN.md. -->
+  <link href="./vendor/fonts/fonts.css" rel="stylesheet">
+  <link href="./vendor/fonts/material-symbols.css" rel="stylesheet">
+  <link rel="stylesheet" href="./kiosk.css">
+  <script src="./vendor/vue.global.prod.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="kioskApp" class="kiosk-stage" v-cloak>
+    <div class="kiosk-frame">
+      <div class="kiosk-device">
+        <div class="kiosk-screen">
+        <header class="kiosk-topbar">
+          <div class="brand-lockup">
+            <h1>Grand Quartier</h1>
+          </div>
+          <div class="topbar-spacer"></div>
+          <div class="clock">{{ currentTime }}</div>
+          <div class="language-toggle" aria-label="Language">
+            <button :class="{ active: language === 'th' }" type="button" @click="setLanguage('th')">ไทย</button>
+            <button :class="{ active: language === 'en' }" type="button" @click="setLanguage('en')">EN</button>
+          </div>
+        </header>
+
+        <nav class="side-nav">
+          <button class="side-nav-btn" :class="{ active: screen === 'home' }" type="button" @click="goHome" aria-label="Home">
+            <span class="material-symbols-rounded">home</span>
+          </button>
+          <button
+            v-if="screen !== 'home'"
+            class="side-nav-btn side-nav-mic"
+            :class="{ recording: micState === 'recording' }"
+            type="button"
+            @click="handleAskButton"
+            aria-label="Ask"
+          >
+            <span v-if="micState !== 'recording'" class="material-symbols-rounded">mic</span>
+            <span v-else class="nav-mic-wave"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button class="side-nav-btn" :class="{ active: screen === 'units' }" type="button" @click="goUnits" aria-label="Shops">
+            <span class="material-symbols-rounded">storefront</span>
+          </button>
+          <button class="side-nav-btn" :class="{ active: screen === 'wayfind' }" type="button" @click="goWayfind" aria-label="Route">
+            <span class="material-symbols-rounded">map</span>
+          </button>
+        </nav>
+
+        <section v-show="screen === 'home'" class="screen-page home-page">
+          <div class="home-hero">
+            <div class="mascot-stage">
+              <button
+                v-if="!isTalking && copy.quick[0]"
+                class="think-box think-box-tl"
+                type="button"
+                @click="handleQuickAction(copy.quick[0])"
+              >{{ copy.quick[0].label }}</button>
+              <button
+                v-if="!isTalking && copy.quick[1]"
+                class="think-box think-box-tr"
+                type="button"
+                @click="handleQuickAction(copy.quick[1])"
+              >{{ copy.quick[1].label }}</button>
+              <div class="stagearea">
+                <div class="assistant-aura" :class="{ listening: isTalking }">
+                  <div class="assistant-bot" :class="'mood-' + mascotState">
+                    <div class="bot-antenna"></div>
+                    <div class="bot-ear left"></div>
+                    <div class="bot-ear right"></div>
+                    <div class="bot-face" :class="'mood-' + mascotState">
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="bot-blush left"></div>
+                    <div class="bot-blush right"></div>
+                  </div>
+                </div>
+                <div v-if="isTalking" class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div v-if="answerVisible" class="answer-panel">
+                  <div v-if="thinking && !answerDisplay" class="answer-typing"><span></span><span></span><span></span></div>
+                  <div v-else class="answer-text">{{ answerDisplay }}<span v-if="answerRevealing" class="type-cursor"></span></div>
+                </div>
+                <transition name="panel-fade">
+                  <div
+                    v-if="answerVisible && !answerRevealing && !thinking && followupChips.length"
+                    class="followup-chips"
+                  >
+                    <button
+                      v-for="chip in followupChips"
+                      :key="chip.query"
+                      type="button"
+                      @click="askQuick(chip.query)"
+                    >{{ chip.label }}</button>
+                  </div>
+                </transition>
+              </div>
+              <button
+                v-if="!isTalking && copy.quick[2]"
+                class="think-box think-box-bl"
+                type="button"
+                @click="handleQuickAction(copy.quick[2])"
+              >{{ copy.quick[2].label }}</button>
+              <button
+                v-if="!isTalking && copy.quick[3]"
+                class="think-box think-box-br"
+                type="button"
+                @click="handleQuickAction(copy.quick[3])"
+              >{{ copy.quick[3].label }}</button>
+            </div>
+            <h2>Mukujo</h2>
+            <p>{{ copy.homeSubtitle }}</p>
+          </div>
+
+          <button class="ask-pill" :class="{ active: isTalking }" type="button" @click="handleAskButton">
+            <span class="ask-pill-icon material-symbols-rounded" aria-hidden="true">{{ micState === "recording" ? "stop_circle" : "mic" }}</span>
+            <strong>{{ askButtonLabel }}</strong>
+          </button>
+
+          <div v-if="answerVisible && questionDisplay" class="question-chip">
+            &ldquo;{{ questionDisplay }}<span v-if="questionRevealing" class="type-cursor"></span>&rdquo;
+          </div>
+
+          <div class="home-langbar" aria-label="Language">
+            <button :class="{ active: language === 'th' }" type="button" @click="setLanguage('th')">ไทย</button>
+            <button :class="{ active: language === 'en' }" type="button" @click="setLanguage('en')">English</button>
+          </div>
+
+          <!-- Detail popup: festivals, promotions, and products answer with facts a visitor
+               has to READ (a date window, a discount, a price), which a spoken sentence and a
+               photo-only card both lose. -->
+          <transition name="panel-fade">
+            <div v-if="detailPopup" class="detail-sheet">
+              <div class="detail-sheet-head">
+                <strong>{{ detailPopup.label }}</strong>
+                <button class="suggestion-popup-close" type="button" @click="closeDetailPopup" aria-label="Close">
+                  <span class="material-symbols-rounded">close</span>
+                </button>
+              </div>
+              <div class="detail-cards">
+                <article
+                  v-for="(card, index) in detailPopup.cards"
+                  :key="card.type + '_' + index"
+                  class="detail-card"
+                  :class="'detail-card-' + card.type"
+                >
+                  <div
+                    v-if="card.image"
+                    class="detail-card-photo"
+                    :style="{ backgroundImage: 'url(&quot;' + card.image + '&quot;)' }"
+                  ></div>
+                  <div class="detail-card-body">
+                    <div class="detail-card-top">
+                      <span class="detail-chip" :class="'detail-chip-' + card.type">{{ detailChipLabel(card) }}</span>
+                      <span v-if="card.status === 'now'" class="detail-chip detail-chip-now">
+                        {{ copy.detailHappeningNow }}
+                      </span>
+                      <span v-if="card.thai_chuay_thai" class="detail-chip detail-chip-tct">
+                        {{ copy.detailThaiChuayThai }}
+                      </span>
+                    </div>
+                    <h3 class="detail-card-title">{{ card.title }}</h3>
+                    <!-- At a participating shop the scheme price leads and the list price is
+                         struck through beside it: the visitor needs the amount they will pay,
+                         and the original is what makes the saving legible. -->
+                    <p v-if="card.price_thai_chuay_thai" class="detail-card-price">
+                      {{ card.price_thai_chuay_thai }}
+                      <s class="detail-card-price-was">{{ card.price }}</s>
+                    </p>
+                    <p v-else-if="card.price" class="detail-card-price">{{ card.price }}</p>
+                    <p v-if="card.text" class="detail-card-text">{{ card.text }}</p>
+                    <dl class="detail-card-facts">
+                      <!-- A promotion card is titled with the shop name already; repeating it
+                           as a fact reads like a bug. Products need it — their title is the item. -->
+                      <div v-if="card.shop && card.shop !== card.title">
+                        <dt>{{ copy.detailShop }}</dt>
+                        <dd>{{ card.shop }}</dd>
+                      </div>
+                      <div v-if="card.when">
+                        <dt>{{ copy.detailWhen }}</dt>
+                        <dd>{{ card.when }}</dd>
+                      </div>
+                      <div v-if="card.where">
+                        <dt>{{ copy.detailWhere }}</dt>
+                        <dd>{{ card.where }}</dd>
+                      </div>
+                      <div v-if="card.floor">
+                        <dt>{{ copy.udLocation }}</dt>
+                        <dd>{{ copy.floor }} {{ card.floor }}</dd>
+                      </div>
+                      <div v-if="card.opening_hours">
+                        <dt>{{ copy.udHours }}</dt>
+                        <dd>{{ card.opening_hours }}</dd>
+                      </div>
+                    </dl>
+                    <button
+                      v-if="card.place_id"
+                      class="detail-card-route"
+                      type="button"
+                      @click="routeFromDetail(card)"
+                    >
+                      <span class="material-symbols-rounded">directions_walk</span>
+                      {{ copy.getDirection }}
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </transition>
+
+          <transition name="panel-fade">
+            <div v-if="suggestionPopup" class="suggestion-tray">
+              <div class="suggestion-tray-head">
+                <strong>{{ suggestionPopup.label }}</strong>
+                <div class="suggestion-tray-head-actions">
+                  <button class="suggestion-popup-viewall" type="button" @click="viewAllSuggestions">
+                    {{ copy.suggestionViewAll }}
+                  </button>
+                  <button class="suggestion-popup-close" type="button" @click="closeSuggestionPopup" aria-label="Close">
+                    <span class="material-symbols-rounded">close</span>
+                  </button>
+                </div>
+              </div>
+              <div class="suggestion-cards-row">
+                <button
+                  class="suggestion-scroll-btn suggestion-scroll-left"
+                  type="button"
+                  @click="scrollSuggestions(-1)"
+                  aria-label="Scroll left"
+                >
+                  <span class="material-symbols-rounded">chevron_left</span>
+                </button>
+                <div
+                  class="suggestion-cards"
+                  ref="suggestionCardsEl"
+                  @pointerdown="startSuggestionDrag"
+                  @pointermove="onSuggestionDrag"
+                  @pointerup="endSuggestionDrag"
+                  @pointerleave="endSuggestionDrag"
+                  @pointercancel="endSuggestionDrag"
+                >
+                  <button
+                    v-for="unit in suggestionPopup.units"
+                    :key="unit.id"
+                    class="suggestion-card"
+                    type="button"
+                    @click="chooseSuggestionMaybe(unit)"
+                  >
+                    <div class="suggestion-card-photo" :style="{ backgroundImage: 'url(&quot;' + suggestionCardImage(unit) + '&quot;)' }"></div>
+                    <span class="suggestion-card-name">{{ unit.name }}</span>
+                  </button>
+                </div>
+                <button
+                  class="suggestion-scroll-btn suggestion-scroll-right"
+                  type="button"
+                  @click="scrollSuggestions(1)"
+                  aria-label="Scroll right"
+                >
+                  <span class="material-symbols-rounded">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </transition>
+        </section>
+
+        <section v-show="screen === 'units'" class="screen-page units-page">
+          <div class="units-heading">
+            <div>
+              <h2>{{ unitsTitle }}</h2>
+              <p v-if="!activeUnitList">{{ copy.unitsSubtitle }}</p>
+            </div>
+            <button v-if="activeUnitList" class="units-back" type="button" @click="unitsBack">
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+              {{ copy.unitsBack }}
+            </button>
+          </div>
+
+          <div v-if="!activeUnitList" class="category-grid">
+            <button
+              v-for="category in directoryCategories"
+              :key="category.key"
+              class="category-card"
+              type="button"
+              @click="openCategory(category)"
+            >
+              <span class="category-icon" aria-hidden="true">{{ category.icon }}</span>
+              <strong>{{ category.label }}</strong>
+              <small>{{ category.count }} {{ copy.unitsCount }}</small>
+            </button>
+          </div>
+
+          <div v-else class="unit-list">
+            <button
+              v-for="unit in activeUnitList"
+              :key="unit.id"
+              class="unit-row"
+              type="button"
+              @click="chooseUnit(unit)"
+            >
+              <div class="unit-row-main">
+                <strong>{{ unit.name }}</strong>
+                <small>
+                  <span v-if="unit.level">{{ copy.unitsFloor }} {{ unit.level }}</span>
+                </small>
+              </div>
+              <span v-if="unit.kind !== 'activity'" class="material-symbols-rounded unit-row-go" aria-hidden="true">directions</span>
+            </button>
+          </div>
+        </section>
+
+        <section v-show="screen === 'wayfind'" class="screen-page wayfind-page" :class="{ 'preview-mode': routePreviewMode, 'page-fading': pageFading }">
+          <div class="wayfind-heading">
+            <div>
+              <p>{{ copy.modeLabel }}</p>
+              <h2>{{ routeDestinationName }}</h2>
+            </div>
+            <button class="ghost-button" type="button" @click="fitMap">{{ copy.fitMap }}</button>
+          </div>
+
+          <section class="destination-card">
+            <div class="destination-icon">{{ selectedPlace?.kind === "facility" ? "WC" : "M" }}</div>
+            <div>
+              <h3>{{ routeDestinationName }}</h3>
+              <p>{{ routeDestinationMeta }}</p>
+            </div>
+            <div class="eta-box">
+              <strong>{{ routeEta }}</strong>
+              <span>{{ routeDistance }}</span>
+            </div>
+          </section>
+
+          <section class="map-card">
+            <canvas id="sceneCanvas"></canvas>
+            <div class="map-label">3D MAP · {{ copy.floor }} {{ selectedPlace?.level || "G" }}</div>
+
+            <transition name="card-slide">
+              <div v-if="routePreview" class="route-preview-card">
+                <button class="route-preview-close" type="button" @click="dismissRoutePreview" :aria-label="copy.previewClose">
+                  <span class="material-symbols-rounded" aria-hidden="true">close</span>
+                </button>
+                <div class="rp-main">
+                  <div class="rp-info">
+                    <div class="rp-eta">{{ routePreviewSummary }}</div>
+                    <div class="rp-fromto">
+                      <span class="rp-word">{{ copy.previewFrom }}</span>
+                      <strong>{{ copy.previewYourLocation }}</strong>
+                      <span class="rp-chip rp-chip-from">{{ routePreviewFromName }}</span>
+                      <span class="rp-word">{{ copy.previewTo }}</span>
+                      <strong>{{ routePreview.place.name }}</strong>
+                    </div>
+                  </div>
+                  <div v-if="routePreviewQrUrl" class="rp-qr">
+                    <img :src="routePreviewQrUrl" alt="QR" />
+                    <div class="rp-qr-caption">
+                      <strong>{{ copy.previewScanHere }}</strong>
+                      <span>{{ copy.previewForMobile }}</span>
+                    </div>
+                  </div>
+                </div>
+                <ol v-if="routePreview.stepsExpanded" class="rp-steps">
+                  <li v-for="(step, index) in routePreview.route.description.steps" :key="index">{{ step }}</li>
+                </ol>
+                <div class="rp-actions">
+                  <button class="rp-step-btn" type="button" @click="toggleRoutePreviewSteps">
+                    <span class="material-symbols-rounded" aria-hidden="true">format_list_bulleted</span>
+                    {{ copy.previewSteps }}
+                  </button>
+                  <button class="rp-start-btn" type="button" @click="startRoutePreview">
+                    <span class="material-symbols-rounded" aria-hidden="true">navigation</span>
+                    {{ copy.previewStart }}
+                  </button>
+                </div>
+              </div>
+            </transition>
+          </section>
+
+          <transition name="panel-fade">
+          <section v-if="selectedPlace && unitDetailVisible" class="unit-detail-panel">
+            <button class="ud-close" type="button" @click="closeUnitDetail" :aria-label="copy.previewClose">
+              <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+            <div class="ud-left">
+              <div class="ud-brand">
+                <div class="ud-logo">{{ (selectedPlace.name || "M").slice(0, 1).toUpperCase() }}</div>
+                <div>
+                  <h3>{{ selectedPlace.name }}</h3>
+                  <p v-if="selectedPlace.name_th" class="ud-thai-name">{{ selectedPlace.name_th }}</p>
+                </div>
+              </div>
+              <p class="ud-description">{{ selectedDescription }}</p>
+              <div class="ud-photos">
+                <div class="ud-photo" :style="unitImageStyle"></div>
+              </div>
+              <button v-if="selectedPlace.can_route" class="ud-direction-btn" type="button" @click="routeInPage(selectedPlace)">
+                {{ copy.getDirection }}
+              </button>
+            </div>
+            <div class="ud-right">
+              <div class="ud-fact">
+                <span>{{ copy.udLocation }}</span>
+                <strong>{{ copy.floor }} {{ selectedPlace.level || "G" }}</strong>
+              </div>
+              <div class="ud-fact">
+                <span>{{ copy.udCategory }}</span>
+                <strong>{{ selectedPlace.subcategory_en || selectedPlace.category }}</strong>
+              </div>
+              <div class="ud-fact">
+                <span>{{ copy.udHours }}</span>
+                <strong>{{ selectedPlace.opening_hours || "-" }}</strong>
+              </div>
+              <div v-if="selectedPlace.can_route" class="ud-qr">
+                <img :src="mobileRouteQrUrl" :alt="copy.qrTitle">
+                <strong>{{ copy.previewScanHere }}</strong>
+                <span>{{ copy.previewForMobile }}</span>
+              </div>
+            </div>
+          </section>
+          </transition>
+
+          <section class="wayfind-search">
+            <div class="ws-locked">
+              <span class="material-symbols-rounded" aria-hidden="true">my_location</span>
+              <div>
+                <small>{{ copy.start }}</small>
+                <strong>{{ routePreviewFromName }}</strong>
+              </div>
+              <span class="material-symbols-rounded ws-lock" aria-hidden="true">lock</span>
+            </div>
+            <div class="ws-form">
+              <input
+                id="searchInput"
+                v-model="searchText"
+                type="search"
+                autocomplete="off"
+                :placeholder="copy.searchPlaceholder"
+                @keydown.enter="runSearch"
+              >
+              <button type="button" @click="runSearch">{{ copy.searchButton }}</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- Attract mode: ambient promo loop shown after the kiosk sits idle; any touch wakes it. -->
+        <transition name="attract-fade">
+          <div v-if="attractMode" class="attract-overlay" @pointerdown="wakeFromAttract">
+            <div class="attract-bot-stage">
+              <div class="attract-bubble">{{ copy.attractTry }}</div>
+              <div class="assistant-aura">
+                <div class="assistant-bot">
+                  <div class="bot-antenna"></div>
+                  <div class="bot-ear left"></div>
+                  <div class="bot-ear right"></div>
+                  <div class="bot-face"><span></span><span></span></div>
+                  <div class="bot-blush left"></div>
+                  <div class="bot-blush right"></div>
+                </div>
+              </div>
+            </div>
+            <h2 class="attract-title">Mukujo</h2>
+            <p class="attract-subtitle">{{ copy.homeSubtitle }}</p>
+            <transition name="attract-card" mode="out-in">
+              <div v-if="attractCurrent" :key="attractIndex" class="attract-card">
+                <div class="attract-card-photo" :style="{ backgroundImage: 'url(&quot;' + suggestionCardImage(attractCurrent) + '&quot;)' }"></div>
+                <div class="attract-card-info">
+                  <span class="attract-card-tag">{{ copy.attractPromoTag }}</span>
+                  <strong>{{ attractCurrent.name }}</strong>
+                  <p>{{ attractPromoText }}</p>
+                </div>
+              </div>
+            </transition>
+            <div v-if="attractItems.length" class="attract-dots">
+              <i v-for="(item, i) in attractItems" :key="item.id" :class="{ active: i === attractIndex % attractItems.length }"></i>
+            </div>
+            <div class="attract-hint">
+              <span class="material-symbols-rounded" aria-hidden="true">touch_app</span>
+              {{ copy.attractHintTouch }}
+            </div>
+          </div>
+        </transition>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./kiosk-vue.js"></script>
+</body>
+</html>

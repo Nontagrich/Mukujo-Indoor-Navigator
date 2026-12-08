@@ -1,0 +1,105 @@
+# Mukujo kiosk — full stack.
+#
+#   docker compose up --build
+#       Default: GPU-less. PostgreSQL/pgvector + the API, with the LLM and STT served by
+#       OpenRouter. Needs an OpenRouter key (see `env_file` below).
+#
+#   MUKUJO_KIOSK_LLM_PROVIDER=ollama MUKUJO_KIOSK_USE_EMBEDDINGS=1 \
+#     docker compose --profile local up --build
+#       Everything local: adds the ollama service and points the API at it. No API key and
+#       no internet needed, but the machine must have the RAM/VRAM for the models.
+#
+# Semantic search caveat: pgvector stores the tenant vectors, but embedding the visitor's
+# *query* still needs an embedding model, and OpenRouter serves none at all. So semantic
+# search requires the `local` profile (bge-m3 via ollama). Without it the kiosk falls back
+# to keyword + fuzzy search, which handles every named-shop question — only free-form
+# desire queries ("I want to eat some sea food") lose their extra recall.
+
+name: mukujo-kiosk
+
+services:
+  postgres:
+    # pgvector's own image, not stock postgres: content_db creates the `vector` extension at
+    # startup and degrades to the .npy index if it isn't there, which would look like working
+    # software with silently worse retrieval.
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: mukujo
+      POSTGRES_PASSWORD: mukujo
+      POSTGRES_DB: mukujo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Published so the test suite and the migration scripts can be run from the host against
+    # this database — see the command in tests/conftest.py. 15432 rather than 5432 because a
+    # machine with its own PostgreSQL service already owns 5432, and that clash surfaces as a
+    # confusing container start failure. Override with MUKUJO_PG_PORT if 15432 is taken too.
+    ports:
+      - "${MUKUJO_PG_PORT:-15432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mukujo -d mukujo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8765:8765"
+    # Lets the container reach an Ollama already installed on the host, which is usually
+    # better than the `local` profile: no second multi-GB copy of the models, and on a
+    # workstation the host Ollama is the one with the GPU. Point the two URLs below at
+    # http://host.docker.internal:11434/... to use it. (Docker Desktop resolves this name
+    # on its own; the mapping is what makes it work on plain Linux.)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # The OpenRouter key is read from the gitignored repo-root file. Both the SCREAMING_CASE
+    # and the repo's CamelCase spelling are accepted (see kiosk_llm.openrouter_api_key).
+    env_file:
+      - path: ../.env.local
+        required: false
+    environment:
+      # PostgreSQL is content_db.py's default too; set this to an empty string for the SQLite
+      # file instead. One variable is the whole switch, in both directions.
+      MUKUJO_KIOSK_DATABASE_URL: postgresql://mukujo:mukujo@postgres:5432/mukujo
+      MUKUJO_KIOSK_LLM_PROVIDER: ${MUKUJO_KIOSK_LLM_PROVIDER:-openrouter}
+      MUKUJO_KIOSK_STT_PROVIDER: ${MUKUJO_KIOSK_STT_PROVIDER:-openrouter}
+      MUKUJO_KIOSK_USE_OLLAMA: "1"   # "LLM answering is on"; the provider above picks who serves it
+      MUKUJO_KIOSK_USE_STT: "1"
+      # Off by default because it needs ollama; the `local` profile turns it on.
+      MUKUJO_KIOSK_USE_EMBEDDINGS: ${MUKUJO_KIOSK_USE_EMBEDDINGS:-}
+      # Swap `ollama` for `host.docker.internal` to use an Ollama already on the host.
+      MUKUJO_KIOSK_OLLAMA_URL: ${MUKUJO_KIOSK_OLLAMA_URL:-http://ollama:11434/api/chat}
+      MUKUJO_KIOSK_EMBED_URL: ${MUKUJO_KIOSK_EMBED_URL:-http://ollama:11434/api/embeddings}
+      # Thai TTS (F5-TTS-THAI) is deliberately absent: it needs a GPU and its own torch venv
+      # (measured RTF 245 on CPU — see AI_BENCHMARK_REPORT.md). The kiosk runs text-only here.
+      # English-only voice IS possible on CPU via Kokoro (82M ONNX). To enable it, add
+      # kokoro-onnx to requirements-docker.txt, set MUKUJO_KIOSK_USE_TTS=1, and mount the
+      # 337 MB model (too big to bake into the image):
+      #   volumes: ["./models/kokoro:/app/Routing_Map_Prototype/models/kokoro:ro"]
+      MUKUJO_KIOSK_USE_TTS: ""
+      # The QR hand-off encodes a URL a *phone* must reach. Inside a container the auto-detected
+      # address is the docker bridge IP, which no phone can route to — set this to the host's
+      # LAN address, e.g. MUKUJO_KIOSK_PUBLIC_BASE_URL=http://192.168.1.20:8765
+      MUKUJO_KIOSK_PUBLIC_BASE_URL: ${MUKUJO_KIOSK_PUBLIC_BASE_URL:-}
+    restart: unless-stopped
+
+  ollama:
+    profiles: ["local"]
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+    # Models are not baked into the image (several GB); pull them once into the volume:
+    #   docker compose --profile local exec ollama ollama pull qwen3:4b-instruct
+    #   docker compose --profile local exec ollama ollama pull bge-m3
+
+volumes:
+  pgdata:
+  ollama:

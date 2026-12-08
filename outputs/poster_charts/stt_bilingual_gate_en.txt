@@ -1,0 +1,57 @@
+STT - the bilingual gate
+========================
+What the chart shows
+  Four local speech-to-text candidates on two axes at once:
+    horizontal  Thai character error rate, lower is better
+    vertical    share of English questions correctly identified as English
+
+  The dashed line at 95% is a documented pass mark, not a reading aid.
+  BENCHMARK_PLAN.md sets language identification as a hard gate, because the
+  detected language chooses the answer language AND the speech voice. Get it
+  wrong and the whole turn is wrong, however good the transcript is.
+
+The result
+  large-v3-turbo    Thai CER 0.147, English identified 96% (27 of 28)
+                    -> the only candidate above the gate; the production choice
+  large-v3          Thai CER 0.091, English identified 68% (19 of 28)
+                    -> disqualified
+  medium            Thai CER 0.141, English identified 61% (17 of 28)
+                    -> disqualified
+  typhoon-whisper   Thai CER 0.082, the BEST Thai transcription in the field,
+                    and no language field at all
+                    -> disqualified
+
+Why the best Thai transcriber loses
+  The two failures are different, which is the point. large-v3 hears
+  Thai-accented English as Malay, Indonesian, Korean or Thai, and then
+  translates rather than transcribes:
+    "Are there any promotions today?"  ->  "Adakah ada promosi hari ini?"
+    "I am looking for a pharmacy."     ->  "Saya sedang mencari Parmasi."
+
+  typhoon-whisper does not get the language wrong - it returns none at all.
+  Through the transformers pipeline `detected_language` is None on every one of
+  the 365 clips, so the kiosk has nothing to switch its answer language or its
+  voice on. It is drawn hollow, at zero, because the value is an absence rather
+  than a score. On English input it writes Thai script instead (CER 0.989):
+    "Are there shops having a sale?"  ->  "วิชชอปส์อะแฮร์ริ่งอะเซลล์"
+
+  All four identify Thai well (43-44 of 44 for the Whisper family). The
+  bilingual gate is entirely an English-side problem, which is why it stayed
+  invisible until the clip set contained English at all. The previous version of
+  this chart reported 100% language identification for all three models it then
+  held; it was measured on five clips that were all Thai, and all of them
+  recordings of the kiosk's own voice rather than a visitor's.
+
+Also measured, not plotted
+  biodatlab-whisper-th: Thai CER 0.281, no language field, and it degenerates
+  into a repeat loop on short input - "toilet" produced 586 characters of
+  "ต้องต้องต้อง...". It loses on both axes rather than trading one against the
+  other, and plotting CER 0.281 would stretch the scale until the four models
+  that DO trade off were squashed into the left third. It is in the report.
+
+  Cloud candidates are absent for a different reason: they were measured on the
+  retired 5-clip set, and two test sets on one pair of axes compare nothing.
+
+Measured on 365 clips: 120 recordings of visitors asking the kiosk, 4 speakers,
+40 distinct questions, plus copies at 15 dB and 5 dB signal-to-noise.
+Source: AI_BENCHMARK_REPORT.md section 1.

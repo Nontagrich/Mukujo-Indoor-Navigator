@@ -1,0 +1,31 @@
+STT - the gate, whole field
+===========================
+What the chart shows
+  All eight local speech-to-text candidates on the two axes that decided the choice:
+    horizontal  Thai character error rate, lower is better, on a LOG scale
+    vertical    share of English questions correctly identified as English
+
+  The dashed line at 95% is the documented pass mark from BENCHMARK_PLAN.md, set
+  before measuring. Language identification is a gate rather than a score because
+  the detected language chooses the answer language AND the speech voice.
+
+The result
+  Exactly one candidate is above the line: large-v3-turbo, at 96% (27 of 28).
+
+  The four smaller Whisper sizes sit to the right of it - worse Thai - without
+  sitting any higher. small 71%, base 79%, tiny 75%: better than large-v3's 68% on
+  English, and still nowhere near the gate, while Thai CER runs from 0.227 to 0.619.
+  Shrinking the model does not buy the gate.
+
+  The two Thai-specialised models sit on the floor, and that is an absence rather
+  than a score: through the transformers pipeline they return no language field on
+  any of the 365 clips, so the kiosk has nothing to switch on.
+
+Why a log axis
+  Thai CER spans 0.082 to 0.619 here. Drawn linearly, the four models that trade off
+  against each other compress into the left eighth of the plot with overlapping
+  labels. The log axis spreads the whole field, at the cost of asking the reader to
+  read equal spacing as equal ratio - which is why the linear four-model version is
+  kept as the poster figure and this one is for a narrated slide.
+
+Sources: AI_BENCHMARK_REPORT.md section 1, outputs/stt_benchmark_20260819_114203.md.

@@ -1,0 +1,16 @@
+# Keep the build context small and keep secrets/state out of the image.
+.env
+.env.local
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+analytics/
+benchmarks/
+outputs/
+models/
+prototype_images/
+tmp/
+*.log

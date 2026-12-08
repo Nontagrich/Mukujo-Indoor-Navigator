@@ -1,0 +1,33 @@
+TTS — replied instead of read
+=============================
+What the chart shows
+  Ten kiosk sentences were sent to each speech engine to be read aloud. The bar
+  counts how many came back as speech of the text that was sent (green) and how
+  many came back as the engine's own reply to that text instead (red).
+
+The result
+  F5-TTS-THAI (th, local GPU)   10 of 10 read correctly, warm median 2.11 s
+  Kokoro-82M (en, CPU)          10 of 10 read correctly, warm median 1.11 s
+  gpt-audio-mini (th, cloud)     7 of 10 read, 3 of 10 answered instead
+
+Why this chart exists at all
+  On average quality the cloud engine looks competitive, and on English brand-name
+  retention it is actually better than the local engine — 90% against 50-60%. A
+  chart of median character error rate would have recommended it.
+
+  The failure is not in the average. Three sentences in ten were not read at all:
+  the engine treated the text as a question and replied to it. One of those replies
+  invented a lift, describing a route the router had never produced — which breaks
+  the rule the entire project is built on.
+
+  The failures are also not random. They land on sentences that read like assistant
+  output: recommendations, promotions, statements of location. Those are precisely
+  the sentences this kiosk generates most often, so 30% is a floor, not a worst case.
+
+The consequence
+  Thai speech synthesis is the only component of the stack with no clean CPU or
+  cloud answer, and it is therefore the single deciding factor in whether a
+  production rollout needs a GPU at all.
+
+Measured with the disk cache disabled.
+Source: AI_BENCHMARK_REPORT.md section 3.

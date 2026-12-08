@@ -1,0 +1,21 @@
+# Runtime dependencies for the containerised, GPU-less kiosk (see docker-compose.yml).
+#
+# Deliberately NOT requirements.txt: that file installs faster-whisper, which pulls
+# ctranslate2 + onnxruntime (~300 MB) for a local STT model this image can never run fast
+# enough anyway (measured 10.8 s per utterance on CPU vs 0.58 s on an RTX 4060 — see
+# AI_BENCHMARK_REPORT.md). The container defaults to MUKUJO_KIOSK_STT_PROVIDER=openrouter,
+# so it only needs an audio decoder, not an acoustic model.
+#
+# To run the local providers instead, build with the full requirements.txt and point
+# MUKUJO_KIOSK_OLLAMA_URL / MUKUJO_KIOSK_EMBED_URL at the ollama service.
+
+fastapi>=0.111
+uvicorn[standard]>=0.30
+requests>=2.31
+python-multipart>=0.0.9
+pythainlp>=5.0
+qrcode>=8.0
+pillow>=10.0            # qrcode.make() renders through PIL
+numpy>=1.26             # .npy fallback index when pgvector is unavailable
+psycopg[binary]>=3.1    # PostgreSQL driver for content_db._PostgresBackend
+av>=11.0                # decodes the browser's webm/ogg upload to wav for cloud STT

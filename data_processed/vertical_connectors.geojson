@@ -1,0 +1,166 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.696177,
+              48.1365113
+            ],
+            [
+              -1.6961544,
+              48.1365202
+            ],
+            [
+              -1.6961452,
+              48.1365237
+            ],
+            [
+              -1.6961581,
+              48.1365384
+            ],
+            [
+              -1.6961687,
+              48.1365505
+            ],
+            [
+              -1.696173,
+              48.1365555
+            ],
+            [
+              -1.6962049,
+              48.1365431
+            ],
+            [
+              -1.696177,
+              48.1365113
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "vc_001",
+        "osm_id": "way/360691631",
+        "name": "Unnamed Elevator",
+        "category": "elevator",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "highway": "elevator",
+          "indoor": "room",
+          "level": "0",
+          "room": "elevator"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 4.0,
+        "min_zoom": 17,
+        "label_priority": 9,
+        "render_order": 50,
+        "display_color": "#8EC5A2",
+        "outline_color": "#766F66",
+        "is_selectable": true,
+        "is_searchable": true,
+        "type": "elevator",
+        "levels": [
+          "0"
+        ],
+        "node_ids": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -1.6965541,
+            48.1370256
+          ],
+          [
+            -1.6965063,
+            48.1371567
+          ]
+        ]
+      },
+      "properties": {
+        "id": "vc_002",
+        "osm_id": "way/1018287078",
+        "name": "Unnamed Escalator",
+        "category": "escalator",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "conveying": "forward",
+          "highway": "steps",
+          "incline": "down",
+          "level": "0;1"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 4.0,
+        "min_zoom": 17,
+        "label_priority": 9,
+        "render_order": 50,
+        "display_color": "#8EC5A2",
+        "outline_color": "#766F66",
+        "is_selectable": true,
+        "is_searchable": true,
+        "type": "escalator",
+        "levels": [
+          "0"
+        ],
+        "node_ids": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -1.6965362,
+            48.1371615
+          ],
+          [
+            -1.6965851,
+            48.1370306
+          ]
+        ]
+      },
+      "properties": {
+        "id": "vc_003",
+        "osm_id": "way/1018287079",
+        "name": "Unnamed Escalator",
+        "category": "escalator",
+        "level": "0",
+        "building_id": "grand_quartier",
+        "source": "osm",
+        "original_tags": {
+          "conveying": "forward",
+          "highway": "steps",
+          "incline": "up",
+          "level": "0;1"
+        },
+        "floor_z": 0.0,
+        "extrude_height": 4.0,
+        "min_zoom": 17,
+        "label_priority": 9,
+        "render_order": 50,
+        "display_color": "#8EC5A2",
+        "outline_color": "#766F66",
+        "is_selectable": true,
+        "is_searchable": true,
+        "type": "escalator",
+        "levels": [
+          "0"
+        ],
+        "node_ids": []
+      }
+    }
+  ]
+}

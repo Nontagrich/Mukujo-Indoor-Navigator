@@ -1,0 +1,1010 @@
+{
+  "comment": "Language data for the Mukujo kiosk search and intent layer. Edit here, no code change needed.",
+  "query_synonyms": {
+    "ห้องน้ำ": "toilet restroom wc bathroom",
+    "สุขา": "toilet restroom wc bathroom",
+    "restaurant": "restaurant fast_food food cafe",
+    "food": "restaurant fast_food food cafe",
+    "ร้านอาหาร": "restaurant fast_food food cafe",
+    "อาหาร": "restaurant fast_food food cafe",
+    "หิว": "restaurant fast_food food cafe",
+    "หิวข้าว": "restaurant fast_food food cafe",
+    "ข้าว": "restaurant food thai rice",
+    "hungry": "restaurant fast_food food cafe",
+    "eat": "restaurant fast_food food cafe",
+    "dine": "restaurant fast_food food cafe",
+    "กิน": "restaurant fast_food food cafe",
+    "อยากกิน": "restaurant food cafe dessert",
+    "ของหวาน": "dessert bakery sweet snack cafe",
+    "cafe": "cafe coffee",
+    "กาแฟ": "cafe coffee",
+    "คาเฟ่": "cafe coffee",
+    "ขนม": "dessert bakery snack food",
+    "เบเกอรี่": "bakery dessert cafe",
+    "เสื้อผ้า": "fashion apparel clothes",
+    "แฟชั่น": "fashion apparel clothes",
+    "กางเกง": "fashion apparel clothes pants trousers เสื้อผ้า",
+    "กระโปรง": "fashion apparel clothes skirt เสื้อผ้า",
+    "เดรส": "fashion apparel clothes dress เสื้อผ้า",
+    "ยีนส์": "fashion apparel clothes jeans denim เสื้อผ้า",
+    "ชุดทำงาน": "fashion apparel clothes workwear เสื้อผ้า",
+    "รองเท้า": "shoes sneaker footwear",
+    "เครื่องสำอาง": "beauty cosmetics skincare",
+    "สกินแคร์": "beauty cosmetics skincare",
+    "น้ำหอม": "beauty perfume fragrance",
+    "ธนาคาร": "bank banking finance atm",
+    "แว่น": "optical glasses eyewear",
+    "มือถือ": "telecom phone mobile",
+    "โทรศัพท์": "telecom phone mobile",
+    "เด็ก": "kids children family toys baby kids apparel",
+    "ลูกสาว": "kids children family toys kids apparel books stationery young fashion gift",
+    "ลูกชาย": "kids children family toys sports books stationery kids apparel gift",
+    "เด็กผู้หญิง": "kids children family toys kids apparel books stationery young fashion gift",
+    "เด็กผู้ชาย": "kids children family toys sports books stationery kids apparel gift",
+    "ของขวัญ": "gift present kids children toys books stationery sweets jewelry accessories",
+    "ของขวัญเด็ก": "kids children family toys baby kids apparel books stationery gift",
+    "กีฬา": "sport sports outdoor",
+    "หนังสือ": "book books stationery",
+    "ซูเปอร์": "supermarket grocery market",
+    "ร้านยา": "pharmacy health medicine",
+    "ยา": "pharmacy health medicine",
+    "บริการลูกค้า": "concierge information customer service",
+    "ประชาสัมพันธ์": "concierge information customer service",
+    "ลิฟต์": "elevator lift",
+    "lift": "elevator lift",
+    "elevator": "elevator lift",
+    "บันไดเลื่อน": "escalator",
+    "ทางออก": "entrance exit entree",
+    "entrance": "entrance exit entree",
+    "แซลมอน": "salmon sushi japanese seafood restaurant",
+    "salmon": "sushi japanese seafood restaurant food"
+  },
+  "name_aliases": {
+    "sephora": [
+      "sefora",
+      "sepora",
+      "sephra",
+      "sefola",
+      "sephora cosmetics beauty makeup"
+    ],
+    "accueil": [
+      "reception information welcome concierge help desk entrance"
+    ],
+    "columbus cafe": [
+      "columbus coffee cafe"
+    ],
+    "brico depot": [
+      "bricodepot brico hardware"
+    ],
+    "credit agricole": [
+      "bank banque agricultural credit"
+    ],
+    "generale d optique": [
+      "optique optic glasses eyewear"
+    ],
+    "pok": [
+      "poke pokewaiana pokevaiana food"
+    ],
+    "n ocibe": [
+      "nocibe perfume beauty"
+    ]
+  },
+  "category_aliases": {
+    "restaurant": [
+      "food dining eat meal"
+    ],
+    "fast_food": [
+      "food dining eat snack"
+    ],
+    "cafe": [
+      "coffee cafe drink"
+    ],
+    "shop": [
+      "store retail shopping"
+    ],
+    "elevator": [
+      "lift vertical connector"
+    ],
+    "escalator": [
+      "moving stairs vertical connector"
+    ],
+    "room": [
+      "service room"
+    ],
+    "photo_booth": [
+      "photo booth photomaton"
+    ],
+    "device_charging_station": [
+      "charger charging phone battery"
+    ],
+    "toilets": [
+      "toilet restroom wc bathroom washroom ห้องน้ำ สุขา"
+    ],
+    "toilet": [
+      "toilet restroom wc bathroom washroom ห้องน้ำ สุขา"
+    ],
+    "beauty": [
+      "cosmetics skincare perfume makeup เครื่องสำอาง สกินแคร์ น้ำหอม"
+    ],
+    "fashion": [
+      "apparel clothes shoes bags เสื้อผ้า แฟชั่น รองเท้า กางเกง กระโปรง เดรส ยีนส์"
+    ],
+    "banking": [
+      "bank finance atm ธนาคาร การเงิน"
+    ],
+    "service": [
+      "service repair customer care บริการ ซ่อม"
+    ],
+    "telecom": [
+      "phone mobile sim internet มือถือ โทรศัพท์"
+    ],
+    "electronics": [
+      "gadget game phone charger electronics"
+    ],
+    "health": [
+      "pharmacy medicine wellness clinic ร้านยา สุขภาพ"
+    ],
+    "supermarket": [
+      "market grocery supermarket groceries ซูเปอร์ ของใช้"
+    ],
+    "home": [
+      "home furniture decor living บ้าน เฟอร์นิเจอร์"
+    ],
+    "kids": [
+      "children family baby toys เด็ก ครอบครัว"
+    ],
+    "sports": [
+      "sport outdoor sneaker fitness กีฬา รองเท้า"
+    ],
+    "books": [
+      "book stationery learning หนังสือ เครื่องเขียน"
+    ],
+    "jewelry": [
+      "gold jewelry watch accessories เครื่องประดับ ทอง นาฬิกา"
+    ],
+    "optical": [
+      "glasses eyewear lens optician แว่น เลนส์"
+    ],
+    "information": [
+      "concierge reception information help desk accueil entrance"
+    ]
+  },
+  "connector_alias": "lift elevator escalator entrance exit",
+  "intent_words": {
+    "route": [
+      "route",
+      "direction",
+      "navigate",
+      "go to",
+      "way to",
+      "take me",
+      "bring me",
+      "how do i get",
+      "how to get",
+      "where is",
+      "where's",
+      "which floor",
+      "พาไป",
+      "ไปยังไง",
+      "เส้นทาง",
+      "นำทาง",
+      "เดินไป",
+      "ไปทางไหน",
+      "อยู่ไหน",
+      "อยู่ตรงไหน",
+      "อยู่ชั้นไหน",
+      "ชั้นไหน"
+    ],
+    "tenant_info": [
+      "เปิดกี่โมง",
+      "ปิดกี่โมง",
+      "กี่โมง",
+      "เวลาเปิด",
+      "เวลาปิด",
+      "มีบริการ",
+      "บริการอะไร",
+      "ขายอะไร",
+      "เกี่ยวกับร้าน",
+      "opening hours",
+      "what time",
+      "open until",
+      "is it open",
+      "services",
+      "tell me about"
+    ],
+    "recommendation": [
+      "hungry",
+      "looking for",
+      "recommend",
+      "suggest",
+      "where can i buy",
+      "where can i find",
+      "which shop has",
+      "ที่ไหนดี",
+      "ที่ไหนมี",
+      "น่ากิน",
+      "น่าสนใจ",
+      "มีขาย",
+      "ร้านไหนดี",
+      "ร้านไหนมี",
+      "หาซื้อ",
+      "หิว",
+      "อยากกิน",
+      "อยากซื้อ",
+      "อยากได้",
+      "อันไหนดี",
+      "แนะนำ"
+    ],
+    "facility": [
+      "ห้องน้ำ",
+      "สุขา",
+      "toilet",
+      "restroom",
+      "ลิฟต์",
+      "elevator",
+      "lift",
+      "escalator",
+      "บันไดเลื่อน"
+    ],
+    "report_issue": [
+      "complain",
+      "complaint",
+      "feedback",
+      "lost and found",
+      "lost item",
+      "lost my",
+      "report a problem",
+      "report an issue",
+      "report issue",
+      "ของหาย",
+      "ข้อเสนอแนะ",
+      "ติชม",
+      "ร้องเรียน",
+      "ลืมของ",
+      "เสนอแนะ",
+      "แจ้งปัญหา",
+      "แจ้งเรื่อง"
+    ],
+    "greeting": [
+      "สวัสดี",
+      "หวัดดี",
+      "hello",
+      "hi",
+      "hey",
+      "good morning",
+      "good afternoon",
+      "good evening"
+    ],
+    "thanks": [
+      "ขอบคุณ",
+      "ขอบใจ",
+      "thank you",
+      "thanks",
+      "thx"
+    ],
+    "capabilities": [
+      "ทำอะไรได้",
+      "ช่วยอะไรได้",
+      "ใช้ยังไง",
+      "ใช้งานยังไง",
+      "คุณคือใคร",
+      "what can you do",
+      "how do you work",
+      "who are you",
+      "help me"
+    ],
+    "promotion": [
+      "โปรโมชั่น",
+      "โปรโมชัน",
+      "มีโปร",
+      "โปรอะไร",
+      "โปรมั้ย",
+      "โปรไหม",
+      "จัดโปร",
+      "โปรโมชั่นอะไร",
+      "ลดราคา",
+      "ส่วนลด",
+      "เซล",
+      "promotion",
+      "promotions",
+      "promo",
+      "sale",
+      "discount",
+      "deal",
+      "deals"
+    ],
+    "activity": [
+      "กิจกรรม",
+      "อีเวนต์",
+      "อีเว้นท์",
+      "เวิร์กช็อป",
+      "เวิร์คช็อป",
+      "คอนเสิร์ต",
+      "activity",
+      "activities",
+      "event",
+      "events",
+      "workshop",
+      "concert"
+    ],
+    "product": [
+      "ขายไหม",
+      "มีขายไหม",
+      "มีขาย",
+      "ขายอะไร",
+      "ขายอะไรบ้าง",
+      "มีสินค้าอะไร",
+      "สินค้าอะไรบ้าง",
+      "ราคาเท่าไหร่",
+      "ราคาเท่าไร",
+      "กี่บาท",
+      "ราคากี่บาท",
+      "ซื้อได้ที่ไหน",
+      "หาซื้อได้ที่ไหน",
+      "do you sell",
+      "do they sell",
+      "who sells",
+      "which shop sells",
+      "which store sells",
+      "how much is",
+      "how much does",
+      "price of",
+      "what do they sell",
+      "what products",
+      "sell any"
+    ],
+    "festival": [
+      "เทศกาล",
+      "งานเทศกาล",
+      "มีเทศกาล",
+      "เทศกาลอะไร",
+      "งานประจำปี",
+      "สงกรานต์",
+      "ลอยกระทง",
+      "ตรุษจีน",
+      "คริสต์มาส",
+      "วันแม่",
+      "วาเลนไทน์",
+      "กินเจ",
+      "festival",
+      "festivals",
+      "seasonal event",
+      "songkran",
+      "loy krathong",
+      "chinese new year",
+      "christmas",
+      "valentine",
+      "mother's day",
+      "vegetarian festival"
+    ],
+    "thai_chuay_thai": [
+      "ไทยช่วยไทย",
+      "ไทยช่วยชาติ",
+      "โครงการไทยช่วย",
+      "thai chuay thai",
+      "thaichuaythai",
+      "thai helping thai",
+      "thai help thai",
+      "คนละครึ่ง",
+      "ร่วมจ่าย",
+      "รัฐช่วยจ่าย",
+      "โครงการรัฐ",
+      "สิทธิ์รัฐ",
+      "สิทธิรัฐ",
+      "co-payment",
+      "co payment",
+      "government subsidy",
+      "government scheme",
+      "state subsidy",
+      "ใช้สิทธิ์",
+      "ใช้สิทธิ",
+      "สิทธิ์ส่วนลด",
+      "ลดครึ่งราคา",
+      "ร่วมโครงการ",
+      "เข้าร่วมโครงการ",
+      "ร่วมรายการ",
+      "take part in the scheme",
+      "in the scheme",
+      "participating shop"
+    ]
+  },
+  "venue_words": [
+    "ห้าง",
+    "ศูนย์การค้า",
+    "แกรนด์ควอเทียร์",
+    "mall",
+    "grand quartier",
+    "ที่นี่",
+    "this place"
+  ],
+  "venue_topics": {
+    "hours": [
+      "เปิดกี่โมง",
+      "ปิดกี่โมง",
+      "กี่โมง",
+      "เวลาเปิด",
+      "เวลาปิด",
+      "เปิดถึง",
+      "opening hours",
+      "what time",
+      "open",
+      "close"
+    ],
+    "parking": [
+      "ที่จอดรถ",
+      "จอดรถ",
+      "ลานจอด",
+      "parking",
+      "park my car"
+    ],
+    "wifi": [
+      "wifi",
+      "ไวไฟ",
+      "อินเทอร์เน็ต",
+      "internet"
+    ],
+    "contact": [
+      "ติดต่อ",
+      "เบอร์โทร",
+      "phone number",
+      "contact"
+    ]
+  },
+  "venue_standalone_topics": [
+    "parking",
+    "wifi",
+    "contact"
+  ],
+  "venue_info": {
+    "th": {
+      "hours": "Grand Quartier เปิดให้บริการทุกวัน เวลา 10:00-22:00 ครับ",
+      "parking": "มีที่จอดรถให้บริการฟรี 3 ชั่วโมงแรกที่ชั้นใต้ดิน B1-B2 ครับ ประทับตราที่ร้านค้าเพื่อรับสิทธิ์เพิ่มได้",
+      "wifi": "มี Wi-Fi ฟรีครับ เชื่อมต่อเครือข่าย GrandQuartier_Free แล้วลงทะเบียนด้วยเบอร์โทรได้เลย",
+      "contact": "ติดต่อเคาน์เตอร์ประชาสัมพันธ์ได้ที่ Customer Care Center ชั้น G หรือโทร 02-000-0000 ครับ",
+      "default": "Grand Quartier เปิดทุกวัน 10:00-22:00 มีที่จอดรถ Wi-Fi ฟรี และเคาน์เตอร์ประชาสัมพันธ์ที่ชั้น G ครับ"
+    },
+    "en": {
+      "hours": "Grand Quartier is open daily from 10:00 to 22:00.",
+      "parking": "Parking is free for the first 3 hours on basement levels B1-B2. Validate your ticket at any shop for extra hours.",
+      "wifi": "Free Wi-Fi is available. Connect to GrandQuartier_Free and register with your phone number.",
+      "contact": "You can reach the information counter at the Customer Care Center on floor G, or call 02-000-0000.",
+      "default": "Grand Quartier is open daily 10:00-22:00, with free parking, free Wi-Fi, and an information counter on floor G."
+    }
+  },
+  "canned_answers": {
+    "greeting": {
+      "th": "สวัสดีครับ ผมคือ Mukujo ผู้ช่วยของ Grand Quartier ถามหาร้านค้า เส้นทาง โปรโมชั่น หรือบริการต่าง ๆ ได้เลยครับ",
+      "en": "Hello! I am Mukujo, the Grand Quartier assistant. Ask me about shops, directions, promotions, or services."
+    },
+    "thanks": {
+      "th": "ยินดีครับ ขอให้เที่ยวห้างให้สนุกนะครับ ถ้าต้องการความช่วยเหลือเพิ่มเติมถามได้เสมอครับ",
+      "en": "You're welcome! Enjoy your visit, and ask me anytime if you need anything else."
+    },
+    "capabilities": {
+      "th": "ผมช่วยได้ 4 อย่างหลัก ๆ ครับ: ค้นหาร้านค้า, นำทางในห้างด้วยแผนที่ 3 มิติ, บอกเวลาเปิด-ปิดและโปรโมชั่นของร้าน, และข้อมูลห้างอย่างที่จอดรถหรือ Wi-Fi ลองถามได้เลยครับ",
+      "en": "I can help with 4 things: finding shops, indoor navigation with a 3D map, shop hours and promotions, and mall info like parking or Wi-Fi. Just ask!"
+    },
+    "report_issue": {
+      "th": "รับทราบครับ สำหรับการแจ้งปัญหาหรือของหาย ติดต่อเจ้าหน้าที่ได้ที่ Customer Care Center ชั้น G ได้เลยครับ เดี๋ยวผมแสดงตำแหน่งให้ครับ",
+      "en": "Understood. For issues or lost items, please contact our staff at the Customer Care Center on floor G. Here is where to find it."
+    },
+    "no_match": {
+      "th": "ขออภัยครับ เรื่องนี้ผมยังช่วยไม่ได้ ผมช่วยได้เรื่องร้านค้า เส้นทางในห้าง โปรโมชั่น และข้อมูลห้าง เช่น ที่จอดรถหรือ Wi-Fi ครับ",
+      "en": "Sorry, I can't help with that. I can help with shops, indoor directions, promotions, and mall info like parking or Wi-Fi."
+    },
+    "alias_bridge": {
+      "th": "{alias} ที่ Grand Quartier คือ {name} ครับ ",
+      "en": "{alias} at Grand Quartier is {name}. "
+    },
+    "empty": {
+      "th": "พิมพ์หรือพูดคำถามได้เลยครับ เช่น พาไป Sephora, ร้านกาแฟอยู่ไหน หรือ มีโปรโมชั่นอะไรบ้าง",
+      "en": "Type or say a question, for example: take me to Sephora, where is the coffee shop, or what promotions are on."
+    },
+    "ask_destination": {
+      "th": "อยากไปร้านไหนครับ ลองพิมพ์ชื่อร้าน หรือเลือกจากร้านยอดนิยมด้านล่างได้เลยครับ",
+      "en": "Which shop would you like to go to? Type a shop name, or pick one of the popular places below."
+    },
+    "activity_intro": {
+      "th": "กิจกรรมใน Grand Quartier ช่วงนี้ครับ:",
+      "en": "Here's what's on at Grand Quartier:"
+    }
+  },
+  "explicit_route_words": [
+    "พาไป",
+    "นำทาง",
+    "ขอเส้นทาง",
+    "เส้นทางไป",
+    "เดินไปยัง",
+    "ไปยังไง",
+    "ไปทางไหน",
+    "take me to",
+    "bring me to",
+    "navigate to",
+    "directions to",
+    "guide me to",
+    "how do i get to",
+    "how to get to"
+  ],
+  "route_destination_markers": [
+    "พาไป",
+    "ไปที่",
+    "route to",
+    "navigate to",
+    "go to",
+    "way to",
+    "take me to",
+    "bring me to",
+    "how do i get to",
+    "how to get to",
+    "where is",
+    "where's"
+  ],
+  "facility_categories": [
+    {
+      "keywords": [
+        "ห้องน้ำ",
+        "สุขา",
+        "toilet",
+        "restroom"
+      ],
+      "category": "toilet restroom wc bathroom"
+    },
+    {
+      "keywords": [
+        "ลิฟต์",
+        "lift",
+        "elevator"
+      ],
+      "category": "elevator lift"
+    },
+    {
+      "keywords": [
+        "บันไดเลื่อน",
+        "escalator"
+      ],
+      "category": "escalator"
+    }
+  ],
+  "spoken_replacements": {
+    "comment": "Rewrites applied to text on its way to a TTS engine only -- the answer on screen keeps its original spelling. Latin abbreviations inside a Thai sentence are the main case: F5-TTS-THAI reads 'QR' as a Thai syllable and says 'คุโค้ด'. Longest key first; ASCII keys match case-insensitively.",
+    "th": {
+      "QR code": "คิว อา โค้ดที",
+      "QR โค้ด": "คิว อา โค้ดที",
+      "QR-code": "คิว อา โค้ดที",
+      "QRcode": "คิว อา โค้ดที",
+      "QR": "คิว อา โค้ดที"
+    },
+    "en": {}
+  },
+  "contextual_followup": {
+    "comment": "Words that mean 'the thing we were just talking about'. Split by number, because the two ask for different answers: singular points at one shop, plural at every shop in the previous turn's results. A plural question answered about only the first shop reads as if the kiosk stopped listening after the first name.",
+    "singular": [
+      "ร้านนี้",
+      "อันนี้",
+      "ที่นี่",
+      "this shop",
+      "this store",
+      "this place"
+    ],
+    "plural": [
+      "ร้านพวกนี้",
+      "ร้านเหล่านี้",
+      "พวกนี้",
+      "เหล่านี้",
+      "ทั้งหมดนี้",
+      "these shops",
+      "these stores",
+      "these places",
+      "all of them",
+      "any of them"
+    ]
+  },
+  "info_query_strip": [
+    "เปิดกี่โมง",
+    "ปิดกี่โมง",
+    "กี่โมง",
+    "เวลาเปิด",
+    "เวลาปิด",
+    "เปิดไหม",
+    "เปิดหรือยัง",
+    "โปรโมชั่น",
+    "โปรโมชัน",
+    "มีโปร",
+    "ส่วนลด",
+    "มีบริการอะไรบ้าง",
+    "มีบริการ",
+    "บริการอะไร",
+    "ขายอะไร",
+    "อะไรบ้าง",
+    "บ้าง",
+    "ไหม",
+    "หรือเปล่า",
+    "ร้านนี้",
+    "ครับ",
+    "ค่ะ",
+    "คะ",
+    "ล่ะ",
+    "แล้ว",
+    "opening hours",
+    "what time does",
+    "what time",
+    "when does",
+    "open until",
+    "is it open",
+    "promotions",
+    "promotion",
+    "discount",
+    "services",
+    "tell me about",
+    "about",
+    "does",
+    "the",
+    "open",
+    "close",
+    "have",
+    "any",
+    "มี",
+    "อะไร",
+    "ยังไง",
+    "promo",
+    "sale",
+    "deal",
+    "deals"
+  ],
+  "thai_stopwords": [
+    "ฉัน",
+    "ผม",
+    "ดิฉัน",
+    "เรา",
+    "อยาก",
+    "จะ",
+    "ได้",
+    "ไหม",
+    "มั้ย",
+    "พอ",
+    "หน่อย",
+    "ครับ",
+    "ค่ะ",
+    "คะ",
+    "นะ",
+    "ล่ะ",
+    "แล้ว",
+    "ช่วย",
+    "ขอ",
+    "ให้",
+    "ที่",
+    "อยู่",
+    "ไหน",
+    "บ้าง",
+    "อะไร",
+    "ก็",
+    "ว่า",
+    "และ",
+    "หรือ",
+    "เป็น",
+    "คือ",
+    "นี้",
+    "นั้น",
+    "ร้าน",
+    "โซน",
+    "ชั้น",
+    "มี",
+    "ของ",
+    "ใน",
+    "ไป",
+    "มา",
+    "หา",
+    "ซื้อ",
+    "หาซื้อ",
+    "อยากได้",
+    "อยากซื้อ",
+    "ต้องการ",
+    "ที่ไหน",
+    "ตรงไหน",
+    "แนะนำ",
+    "สถานที่",
+    "ใกล้",
+    "ใกล้ที่สุด",
+    "ที่สุด",
+    "แถวนี้",
+    "บริเวณนี้"
+  ],
+  "english_stopwords": [
+    "the",
+    "a",
+    "an",
+    "is",
+    "are",
+    "am",
+    "i",
+    "im",
+    "i'm",
+    "you",
+    "your",
+    "me",
+    "my",
+    "we",
+    "it",
+    "its",
+    "it's",
+    "this",
+    "that",
+    "there",
+    "what",
+    "what's",
+    "where",
+    "where's",
+    "when",
+    "how",
+    "want",
+    "to",
+    "for",
+    "of",
+    "in",
+    "on",
+    "at",
+    "do",
+    "does",
+    "can",
+    "could",
+    "would",
+    "please",
+    "today",
+    "now",
+    "was",
+    "s",
+    "m",
+    "re",
+    "and",
+    "or",
+    "with",
+    "some",
+    "any",
+    "buy",
+    "buying",
+    "find",
+    "get",
+    "got",
+    "have",
+    "has",
+    "need",
+    "look",
+    "looking",
+    "sell",
+    "sells",
+    "selling",
+    "like",
+    "know",
+    "tell",
+    "show",
+    "recommend",
+    "suggest",
+    "place",
+    "places",
+    "somewhere",
+    "anywhere",
+    "something",
+    "anything",
+    "near",
+    "nearest",
+    "closest",
+    "nearby",
+    "around",
+    "here"
+  ],
+  "language_detect": {
+    "english_cues": [
+      "where",
+      "what",
+      "when",
+      "how",
+      "who",
+      "which",
+      "is",
+      "are",
+      "do",
+      "does",
+      "can",
+      "could",
+      "please",
+      "the",
+      "to",
+      "me",
+      "my",
+      "i",
+      "you",
+      "a",
+      "an",
+      "any",
+      "there",
+      "take",
+      "go",
+      "find",
+      "open",
+      "close",
+      "closed",
+      "time",
+      "recommend",
+      "want",
+      "need",
+      "looking",
+      "hello",
+      "hi",
+      "hey",
+      "thanks",
+      "thank",
+      "help",
+      "toilet",
+      "restroom",
+      "parking",
+      "wifi",
+      "promotion"
+    ]
+  },
+  "category_labels": {
+    "restaurant": {
+      "th": "ร้านอาหาร",
+      "en": "Restaurants",
+      "icon": "🍜"
+    },
+    "cafe": {
+      "th": "คาเฟ่",
+      "en": "Cafes",
+      "icon": "☕"
+    },
+    "fast_food": {
+      "th": "ฟาสต์ฟู้ด",
+      "en": "Fast Food",
+      "icon": "🍔"
+    },
+    "fashion": {
+      "th": "ร้านแฟชั่น",
+      "en": "Fashion",
+      "icon": "👗"
+    },
+    "beauty": {
+      "th": "ความงาม",
+      "en": "Beauty",
+      "icon": "💄"
+    },
+    "sports": {
+      "th": "กีฬา",
+      "en": "Sports",
+      "icon": "⚽"
+    },
+    "jewelry": {
+      "th": "จิวเวลรี่",
+      "en": "Jewelry",
+      "icon": "💍"
+    },
+    "kids": {
+      "th": "เด็กและของเล่น",
+      "en": "Kids & Toys",
+      "icon": "🧸"
+    },
+    "home": {
+      "th": "บ้านและของแต่งบ้าน",
+      "en": "Home & Living",
+      "icon": "🛋️"
+    },
+    "optical": {
+      "th": "แว่นตา",
+      "en": "Optical",
+      "icon": "👓"
+    },
+    "telecom": {
+      "th": "มือถือและสื่อสาร",
+      "en": "Telecom",
+      "icon": "📱"
+    },
+    "electronics": {
+      "th": "อิเล็กทรอนิกส์",
+      "en": "Electronics",
+      "icon": "🔌"
+    },
+    "books": {
+      "th": "หนังสือและเครื่องเขียน",
+      "en": "Books & Stationery",
+      "icon": "📚"
+    },
+    "service": {
+      "th": "บริการ",
+      "en": "Services",
+      "icon": "🛠️"
+    },
+    "information": {
+      "th": "จุดบริการข้อมูล",
+      "en": "Information",
+      "icon": "ℹ️"
+    },
+    "banking": {
+      "th": "ธนาคาร",
+      "en": "Banking",
+      "icon": "🏦"
+    },
+    "health": {
+      "th": "สุขภาพและยา",
+      "en": "Health & Pharmacy",
+      "icon": "💊"
+    },
+    "supermarket": {
+      "th": "ซูเปอร์มาร์เก็ต",
+      "en": "Supermarket",
+      "icon": "🛒"
+    }
+  },
+  "activities": [
+    {
+      "name_th": "เวิร์กช็อป DIY กระเป๋าผ้า",
+      "name_en": "DIY Tote Bag Workshop",
+      "where_th": "ลานกิจกรรม ชั้น G",
+      "where_en": "Event Plaza, Level G",
+      "when_th": "เสาร์-อาทิตย์นี้ 14:00-16:00 น.",
+      "when_en": "this Sat-Sun 14:00-16:00"
+    },
+    {
+      "name_th": "มินิคอนเสิร์ตศิลปินอินดี้",
+      "name_en": "Indie Artist Mini Concert",
+      "where_th": "ลานน้ำพุ ชั้น G",
+      "where_en": "Fountain Court, Level G",
+      "when_th": "ศุกร์นี้ 18:00 น.",
+      "when_en": "this Friday 18:00"
+    },
+    {
+      "name_th": "ตลาดนัดของทำมือ",
+      "name_en": "Handmade Craft Market",
+      "where_th": "ทางเดินหลัก ชั้น G",
+      "where_en": "Main Walkway, Level G",
+      "when_th": "ทุกวัน 11:00-20:00 น.",
+      "when_en": "daily 11:00-20:00"
+    }
+  ],
+  "product_query_strip": [
+    "มีสินค้าอะไรบ้าง",
+    "สินค้าอะไรบ้าง",
+    "หาซื้อได้ที่ไหน",
+    "ซื้อได้ที่ไหน",
+    "ราคาเท่าไหร่",
+    "ราคาเท่าไร",
+    "ราคากี่บาท",
+    "มีขายไหม",
+    "ขายอะไรบ้าง",
+    "กี่บาท",
+    "มีขาย",
+    "ขายไหม",
+    "ขายอะไร",
+    "ราคา",
+    "อยากซื้อ",
+    "อยากได้",
+    "ที่ไหน",
+    "มี",
+    "ไหม",
+    "บ้าง",
+    "ครับ",
+    "ค่ะ",
+    "which shop sells",
+    "which store sells",
+    "what do they sell",
+    "where can i buy a",
+    "how much does",
+    "do you sell",
+    "do they sell",
+    "what products",
+    "how much is",
+    "price of",
+    "who sells",
+    "sell any",
+    "where can i buy",
+    "i want to buy",
+    "looking for a",
+    "cost",
+    "?",
+    "ขาย",
+    "ซื้อ",
+    "หา",
+    "sell",
+    "sells",
+    "buy",
+    "want"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "hf.co/scb10x/typhoon2.1-gemma3-4b-gguf:Q4_K_M",
+  "first_call_seconds": 8.37,
+  "llm_calls": 7,
+  "warm_mean_seconds": 1.31,
+  "warm_max_seconds": 1.54,
+  "results": [
+    {
+      "question": "Beauty Hall เปิดกี่โมง",
+      "language": "th",
+      "seconds": 1.02,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Beauty Hall เปิดให้บริการตั้งแต่ 10:00 ถึง 22:00 น. ครับ มีโปรโมชันเดโมให้ทดลองสินค้าใหม่และรับห่อของขวัญฟรีด้วยนะครับ ครับ"
+    },
+    {
+      "question": "Sephora มีโปรโมชั่นอะไรไหม",
+      "language": "th",
+      "seconds": 1.23,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Beauty Hall มีโปรโมชันเดโม: ทดลองสินค้าใหม่และรับห่อของขวัญฟรีครับ ครับ"
+    },
+    {
+      "question": "พาไป Sephora",
+      "language": "th",
+      "seconds": 1.46,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "เส้นทางจาก Mukujo Concierge ไป Beauty Hall คือระยะประมาณ 106 เมตร ใช้เวลาเดินราว 2 นาทีครับ ครับ Beauty Hall เปิดให้บริการตั้งแต่ 10:00 ถึง 22:00 น. และมีโปรโมชันเดโม: ทดลองสินค้าใหม่และรับห่อของขวัญฟรีด้วยนะครับ ครับ"
+    },
+    {
+      "question": "ห้องน้ำอยู่ไหน",
+      "language": "th",
+      "seconds": 1.27,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "ห้องน้ำ C อยู่ด้านหลัง Columbus Cafe ครับ เดินตรงไปประมาณ 25 เมตร แล้วเลี้ยวขวาครับ ครับ"
+    },
+    {
+      "question": "what time does Beauty Hall open?",
+      "language": "en",
+      "seconds": 1.19,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Beauty Hall opens at 10:00 AM and closes at 10:00 PM. It offers a demo promotion: try new arrivals and get free gift wrapping."
+    },
+    {
+      "question": "take me to Sephora",
+      "language": "en",
+      "seconds": 1.45,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "The route from Mukujo Concierge to Beauty Hall is about 106 meters, around 2 minutes walk. Beauty Hall opens at 10:00 AM and closes at 10:00 PM, and it offers a demo promotion: try new arrivals and get free gift wrapping."
+    },
+    {
+      "question": "tell me about Cultura Books",
+      "language": "en",
+      "seconds": 1.54,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Cultura Books is a bookstore and stationery shop for readers, learners, and gifts. It is located on Level G, Zone D, and is open from 10:00 AM to 10:00 PM. They offer book recommendations, stationery, and gift wrapping services."
+    }
+  ]
+}

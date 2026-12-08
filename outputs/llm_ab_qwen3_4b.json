@@ -1,0 +1,65 @@
+{
+  "model": "qwen3:4b",
+  "first_call_seconds": 8.66,
+  "llm_calls": 7,
+  "warm_mean_seconds": 3.6,
+  "warm_max_seconds": 3.98,
+  "results": [
+    {
+      "question": "Beauty Hall เปิดกี่โมง",
+      "language": "th",
+      "seconds": 3.5,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Okay, let's see. The user is asking \"Beauty Hall เปิดกี่โมง\" which translates to \"When does Beauty Hall open?\" So I need to find the opening hours from the"
+    },
+    {
+      "question": "Sephora มีโปรโมชั่นอะไรไหม",
+      "language": "th",
+      "seconds": 3.98,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Okay, let's tackle this. The user is asking if Sephora has any promotions. But looking at the"
+    },
+    {
+      "question": "พาไป Sephora",
+      "language": "th",
+      "seconds": 3.45,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "Okay, let's see. The user asked \"พาไป Sephora\" which translates to \"Take me to Sephora\". But looking at the"
+    },
+    {
+      "question": "ห้องน้ำอยู่ไหน",
+      "language": "th",
+      "seconds": 3.83,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "Okay, let's break this down. The user asked \"ห้องน้ำอยู่ไหน\" which means \"Where is the restroom?\" in Thai.\n\nLooking at the"
+    },
+    {
+      "question": "what time does Beauty Hall open?",
+      "language": "en",
+      "seconds": 3.52,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Okay, let's see. The user asked \"what time does Beauty Hall open?\" in Thai, but the question is in English here. Wait, the user's message is \"what time does Beauty Hall open?\" so I need to answer based on the"
+    },
+    {
+      "question": "take me to Sephora",
+      "language": "en",
+      "seconds": 3.41,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "Okay, let's see. The user asked \"take me to Sephora\". But looking at the"
+    },
+    {
+      "question": "tell me about Cultura Books",
+      "language": "en",
+      "seconds": 3.49,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Okay, let's see. The user is asking about Cultura Books. I need to use the"
+    }
+  ]
+}

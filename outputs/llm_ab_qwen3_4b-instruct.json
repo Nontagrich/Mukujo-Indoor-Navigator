@@ -1,0 +1,65 @@
+{
+  "model": "qwen3:4b-instruct",
+  "first_call_seconds": 5.62,
+  "llm_calls": 7,
+  "warm_mean_seconds": 1.66,
+  "warm_max_seconds": 5.33,
+  "results": [
+    {
+      "question": "Beauty Hall เปิดกี่โมง",
+      "language": "th",
+      "seconds": 0.92,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "บิวตี้ ฮอลล์ เปิดให้บริการจากเวลา 10:00 ถึง 22:00 ครับ"
+    },
+    {
+      "question": "Sephora มีโปรโมชั่นอะไรไหม",
+      "language": "th",
+      "seconds": 1.17,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "ยังไม่มีข้อมูลเกี่ยวกับโปรโมชันของ Sephora ครับ"
+    },
+    {
+      "question": "พาไป Sephora",
+      "language": "th",
+      "seconds": 0.93,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "สามารถพาไปที่บิวตี้ ฮอลล์ ได้ ซึ่งอยู่ในโซน B ชั้น G ครับ"
+    },
+    {
+      "question": "ห้องน้ำอยู่ไหน",
+      "language": "th",
+      "seconds": 1.13,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "ห้องน้ำอยู่ที่ห้องน้ำ C ชั้น G ครับ"
+    },
+    {
+      "question": "what time does Beauty Hall open?",
+      "language": "en",
+      "seconds": 0.78,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Beauty Hall opens from 10:00 to 22:00."
+    },
+    {
+      "question": "take me to Sephora",
+      "language": "en",
+      "seconds": 5.33,
+      "llm_used": true,
+      "intent": "route",
+      "answer": "Sephora is located in Beauty Hall, Zone B, Level G.  \nRoute from Mukujo Concierge to Beauty Hall: about 106 meters, around 2 minutes walk.  \nStart at Mukujo Concierge, walk straight for 25 meters, turn right at Columbus Cafe, then walk about 80 meters to arrive at Beauty Hall."
+    },
+    {
+      "question": "tell me about Cultura Books",
+      "language": "en",
+      "seconds": 1.35,
+      "llm_used": true,
+      "intent": "tenant_info",
+      "answer": "Cultura Books is a bookstore and stationery shop for readers and learners, located in Zone D, Level G.  \nIt opens from 10:00 to 22:00 and offers book recommendations, stationery, and gift wrapping.  \nMonthly demo promotion: featured recommended reads."
+    }
+  ]
+}

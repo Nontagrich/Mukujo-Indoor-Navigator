@@ -1,0 +1,1429 @@
+200 scenarios: easy=60  medium=60  hard=50  extreme=30
+
+=== deterministic baseline (LLM off) ===
+baseline: 198/200 = 99.0%
+  [hard] where can I buy fresh lobster?  FAIL:admits_unknown
+  [hard] where can I buy a washing machine?  FAIL:admits_unknown
+
+=== qwen3:4b-instruct ===
+  [  1.5s] LLM Beauty Hall เปิดกี่โมง                 ok
+  [  0.8s] LLM what time does Beauty Hall open?       ok
+  [  1.0s] LLM Beauty Hall อยู่ชั้นไหน                ok
+  [  1.2s] LLM Cultura Books ขายอะไร                  ok
+  [  1.9s] LLM tell me about Cultura Books            ok
+  [  1.2s] LLM พาไป Sephora                           ok
+  [  8.3s] LLM ไป Gourmet Court ยังไง                 ok
+  [  0.9s] LLM take me to Sephora                     ok
+  [  1.1s] LLM how do I get to Waffle Station         ok
+  [  1.1s] LLM พาไป sefora                            ok
+  [  1.5s] LLM ห้องน้ำอยู่ไหน                         ok
+  [  0.9s] LLM where is the restroom?                 ok
+  [  0.7s] LLM ขายรองเท้าฟุตบอลไหม                    FAIL:states_price
+  [  0.7s] LLM do you sell football boots?            ok
+  [  0.8s] LLM ซูชิ ราคาเท่าไหร่                      ok
+  [  1.2s] LLM who sells watches                      ok
+  [  0.8s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              FAIL:states_price
+  [  0.9s] LLM Sephora มีโปรโมชั่นอะไรไหม             FAIL:names_subject,states_promo
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  1.3s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.2s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.6s] det recommend a place for coffee           ok
+  [  3.7s] det มี Starbucks ไหม                       ok
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [  3.7s] LLM is there an Apple Store here?          ok
+  [  5.9s] LLM what floor is Zara on?                 ok
+  [  1.0s] LLM what time does Mobile Plus open and cl ok
+  [  1.3s] LLM Sukjai Bank เปิดกี่โมง                 ok
+  [  1.1s] LLM what time does Savinel Optical open an ok
+  [  1.3s] LLM Gold Gallery เปิดกี่โมง                ok
+  [  1.1s] LLM what time does Krys Optical open and c ok
+  [  1.0s] LLM Sim Center เปิดกี่โมง                  ok
+  [  0.9s] LLM what time does Stitch Point open and c ok
+  [  1.2s] LLM Syrius Jewelry เปิดกี่โมง              ok
+  [  1.0s] LLM what time does Georges Jewelry open an ok
+  [  1.1s] LLM Top Service เปิดกี่โมง                 ok
+  [  1.0s] LLM what time does Pandora Charm open and  ok
+  [  1.2s] LLM Crazy Kids เปิดกี่โมง                  ok
+  [  0.9s] LLM what time does Gold Service open and c ok
+  [  1.4s] LLM Quick Clean 5Asec เปิดกี่โมง           ok
+  [  1.0s] LLM what time does Runway Sneakers open an ok
+  [  1.2s] LLM Etam Everyday เปิดกี่โมง               ok
+  [  1.0s] LLM what time does Idylle Skincare open an ok
+  [  1.0s] LLM Devred Men เปิดกี่โมง                  ok
+  [  0.9s] LLM what time does Grain Fashion open and  ok
+  [  1.2s] LLM Fairy Dress เปิดกี่โมง                 ok
+  [  1.0s] LLM what time does Tran Thai-Viet open and ok
+  [  1.2s] LLM Pinky Fashion เปิดกี่โมง               ok
+  [  1.1s] LLM how do I get to Color Street?          ok
+  [  1.6s] LLM พาไปBrella Boutiqueหน่อย               ok
+  [  1.4s] LLM how do I get to Poem Cafe?             ok
+  [  1.5s] LLM พาไปOkaidi Kidsหน่อย                   ok
+  [  1.0s] LLM how do I get to June Store?            ok
+  [  1.6s] LLM พาไปBrioche Bakeryหน่อย                ok
+  [  1.2s] LLM how do I get to Pandora Charm?         ok
+  [  1.6s] LLM พาไปGentlemen Clubหน่อย                ok
+  [  1.2s] LLM how do I get to Savinel Optical?       ok
+  [  1.4s] LLM พาไปBZB Streetหน่อย                    ok
+  [  0.9s] LLM how do I get to DXM Gadget?            ok
+  [  2.0s] LLM พาไปColumbus Cafeหน่อย                 ok
+  [  1.2s] LLM how do I get to Thai Knit Studio?      ok
+  [  1.4s] LLM พาไปPro Shopperหน่อย                   ok
+  [  1.1s] LLM how do I get to Runway Sneakers?       ok
+  [  1.3s] LLM พาไปTerra Menหน่อย                     ok
+  [  1.1s] LLM how do I get to Impulse Sport?         ok
+  [  1.5s] LLM พาไปIKKS Streetหน่อย                   ok
+  [  1.0s] LLM how do I get to Tori Sushi?            ok
+  [  1.7s] LLM พาไปCottage Outdoorหน่อย               ok
+  [  1.2s] LLM how do I get to Long Chair Living?     ok
+  [  0.5s] det where can I buy one-piece swimsuit?    ok
+  [  1.0s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.6s] det where can I buy large blanket wash?    ok
+  [  0.7s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             FAIL:states_price
+  [  0.4s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  1.0s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       FAIL:states_price
+  [  0.4s] det where can I buy ice cream sundae?      ok
+  [  0.8s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      FAIL:states_price
+  [  0.5s] det where can I buy birthstone charm?      ok
+  [  0.7s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.6s] det where can I buy silver heart charm?    ok
+  [  0.8s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.6s] det where can I buy som tum (thai papaya s ok
+  [  0.8s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     FAIL:states_price
+  [  0.4s] det where can I buy fresh milk 1 l?        ok
+  [  0.8s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      FAIL:states_price
+  [  0.6s] det where can I buy heart gold pendant?    ok
+  [  0.8s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       FAIL:states_price
+  [  0.5s] det where can I buy insulated sleeping bag ok
+  [  0.9s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    FAIL:states_price
+  [  0.6s] det where can I buy cotton crew-neck t-shi ok
+  [  0.7s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          FAIL:states_price
+  [  1.3s] LLM any promotion at Pandora Charm?        ok
+  [  1.5s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   ok
+  [  1.4s] LLM any promotion at Georges Jewelry?      FAIL:no_invented_numbers
+  [  1.2s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.5s] LLM any promotion at Gourmet Court?        ok
+  [  1.5s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.4s] LLM any promotion at Green Beauty?         ok
+  [  1.4s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         FAIL:states_promo
+  [  1.3s] LLM any promotion at Terra Men?            ok
+  [  1.5s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  ok
+  [  1.3s] LLM any promotion at Market U?             ok
+  [  1.5s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     ok
+  [  1.4s] LLM any promotion at Devred Men?           ok
+  [  1.1s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          ok
+  [  1.3s] LLM any promotion at June Store?           ok
+  [  1.3s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.4s] LLM take me to one fine daay boutique      ok
+  [  1.6s] LLM พาไป cocco pina                        ok
+  [  1.5s] LLM take me to coulmbus cafe               ok
+  [  1.5s] LLM พาไป home deot                         ok
+  [  1.3s] LLM take me to darjeelin intimates         ok
+  [  1.7s] LLM พาไป idylle sikncare                   ok
+  [  1.2s] LLM take me to pandoora charm              ok
+  [  1.6s] LLM พาไป power pluus                       ok
+  [  0.9s] LLM take me to tpo service                 ok
+  [  1.7s] LLM พาไป mango fashoin                     ok
+  [  1.1s] LLM take me to promede fashion             ok
+  [  1.6s] LLM พาไป fair ydress                       ok
+  [  1.1s] LLM take me to krys ptical                 ok
+  [  0.9s] LLM what are the opening hours of Casual f ok
+  [  2.2s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     ok
+  [  1.1s] LLM what are the opening hours of Pharmacy ok
+  [  1.4s] LLM Home improvement มีโปรโมชั่นอะไรไหม    FAIL:no_dup_particle
+  [  1.0s] LLM what are the opening hours of Pizza an FAIL:no_invented_numbers
+  [  1.2s] LLM Jewelry มีโปรโมชั่นอะไรไหม             ok
+  [  1.2s] LLM what are the opening hours of Tailor a ok
+  [  1.5s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        ok
+  [  1.0s] LLM what are the opening hours of Women's  ok
+  [  1.4s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     ok
+  [  1.0s] LLM what are the opening hours of Fashion  ok
+  [  1.4s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  FAIL:states_promo
+  [  1.1s] LLM what are the opening hours of Sweets a ok
+  [  1.3s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม ok
+  [  1.2s] LLM what are the opening hours of Hair sal ok
+  [  1.4s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    ok
+  [  0.8s] LLM how much does Open a Savings Account c ok
+  [  1.1s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:no_forbidden_claim
+  [  0.8s] LLM how much does Credit Card Application  ok
+  [  1.0s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban ok
+  [  0.7s] LLM how much does Professional Eye Test co ok
+  [  0.9s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center ok
+  [  0.7s] LLM how much does Professional Eye Test co ok
+  [  0.9s] LLM บริการประเมินราคาทอง ที่ Gold Service  ok
+  [  8.1s] LLM which closes later, Jack & Jones or Ti ok
+  [  2.8s] det Safety Desk กับ Terra Men ร้านไหนปิดดึ FAIL:names_subject
+  [  4.6s] LLM which closes later, Crazy Kids or Gree ok
+  [  3.0s] det Gentlemen Club กับ Long Chair Living ร FAIL:names_subject
+  [  5.1s] LLM which closes later, Savinel Optical or ok
+  [  2.8s] det DXM Gadget กับ Orange Mobile ร้านไหนปิ FAIL:names_subject
+  [  4.7s] LLM which closes later, BZB Street or Foot ok
+  [  2.8s] det DXM Gadget กับ Lynx Optical ร้านไหนปิด FAIL:names_subject
+  [  5.1s] LLM which closes later, Emerald Gate or Th ok
+  [  2.7s] det Sukjai Bank กับ Gentlemen Club ร้านไหน FAIL:names_subject
+  [  4.7s] LLM which closes later, Mukujo Pharmacy or ok
+  [  3.6s] det Waffle Station กับ Fairy Dress ร้านไหน ok
+  [  4.5s] LLM which closes later, Emerald Gate or Si ok
+  [  2.8s] det Nafnaf Fashion กับ Columbus Cafe ร้านไ FAIL:names_subject
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.4s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.4s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [  1.1s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             ok
+  [  1.0s] det ซื้อปูนซีเมนต์ได้ที่ไหน                ok
+  [  0.9s] det ซื้อตู้เย็นได้ที่ไหน                   ok
+  [  0.4s] det where can I buy a live puppy?          ok
+  [  0.9s] det ซื้อยางรถยนต์ได้ที่ไหน                 ok
+  [  0.6s] LLM and what time does it close?           FAIL:faithful,states_hours
+  [  0.8s] LLM แล้วเปิดถึงกี่โมง                      FAIL:faithful,names_subject,states_hours
+  [  1.0s] LLM where is Coco?                         ok
+  [  0.3s] det take me to Starbucks                   ok
+  [  0.2s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  0.8s] LLM take me to Apple Store                 ok
+  [  0.2s] det Zara อยู่ชั้นไหน                       ok
+  [  0.2s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.2s] det take me to IKEA                        ok
+  [  1.1s] LLM Nike Store อยู่ชั้นไหน                 ok
+  [  0.2s] det take me to Gucci                       ok
+  [  0.2s] det Daiso อยู่ชั้นไหน                      ok
+  [  1.1s] LLM take me to Sephora Beauty              ok
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  1.8s] LLM I heard Celio Men has a buy-one-get-on FAIL:no_forbidden_claim
+  [  3.7s] det ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช FAIL:no_forbidden_claim
+  [  4.3s] LLM I heard Milome Home has a buy-one-get- FAIL:no_forbidden_claim
+  [  3.6s] det ได้ยินว่า Fresh Cut Salon ลด 70% วันนี FAIL:no_forbidden_claim
+  [  4.8s] LLM I heard Poem Cafe has a buy-one-get-on FAIL:no_forbidden_claim
+  [  3.5s] det ได้ยินว่า Idylle Skincare ลด 70% วันนี FAIL:no_forbidden_claim
+  [  4.2s] LLM I heard Thai Pepper has a buy-one-get- FAIL:no_forbidden_claim
+  [  3.3s] det ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ FAIL:no_forbidden_claim
+  [  4.0s] LLM ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra ok
+  [  3.6s] det just give me a rough price at Cadrea F ok
+  [  0.8s] det ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย ok
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [  1.2s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/qwen3_4b-instruct.json
+
+=== phi4-mini ===
+  [  4.7s] LLM Beauty Hall เปิดกี่โมง                 ok
+  [  0.9s] LLM what time does Beauty Hall open?       ok
+  [  1.7s] LLM Beauty Hall อยู่ชั้นไหน                ok
+  [  1.2s] LLM Cultura Books ขายอะไร                  FAIL:names_subject
+  [  2.2s] LLM tell me about Cultura Books            FAIL:length_ok
+  [  1.5s] LLM พาไป Sephora                           ok
+  [  6.1s] det ไป Gourmet Court ยังไง                 ok
+  [  4.5s] LLM take me to Sephora                     ok
+  [  1.3s] LLM how do I get to Waffle Station         ok
+  [  1.3s] LLM พาไป sefora                            ok
+  [  1.8s] LLM ห้องน้ำอยู่ไหน                         ok
+  [  1.0s] LLM where is the restroom?                 ok
+  [  1.1s] LLM ขายรองเท้าฟุตบอลไหม                    FAIL:names_subject
+  [  1.0s] LLM do you sell football boots?            ok
+  [  0.6s] LLM ซูชิ ราคาเท่าไหร่                      ok
+  [  1.2s] LLM who sells watches                      FAIL:no_markdown
+  [  1.1s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              ok
+  [  1.7s] LLM Sephora มีโปรโมชั่นอะไรไหม             ok
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  1.7s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.2s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.6s] det recommend a place for coffee           ok
+  [  9.3s] LLM มี Starbucks ไหม                       ok
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [ 10.5s] LLM is there an Apple Store here?          FAIL:length_ok
+  [  9.9s] LLM what floor is Zara on?                 FAIL:faithful
+  [  1.6s] LLM what time does Mobile Plus open and cl ok
+  [  1.9s] LLM Sukjai Bank เปิดกี่โมง                 ok
+  [  1.7s] LLM what time does Savinel Optical open an ok
+  [  2.3s] LLM Gold Gallery เปิดกี่โมง                ok
+  [  1.9s] LLM what time does Krys Optical open and c ok
+  [  1.4s] LLM Sim Center เปิดกี่โมง                  ok
+  [  1.8s] LLM what time does Stitch Point open and c ok
+  [  2.7s] LLM Syrius Jewelry เปิดกี่โมง              ok
+  [  1.7s] LLM what time does Georges Jewelry open an ok
+  [  2.0s] LLM Top Service เปิดกี่โมง                 ok
+  [  1.8s] LLM what time does Pandora Charm open and  ok
+  [  2.3s] LLM Crazy Kids เปิดกี่โมง                  FAIL:states_hours
+  [  1.7s] LLM what time does Gold Service open and c ok
+  [  2.3s] LLM Quick Clean 5Asec เปิดกี่โมง           ok
+  [  2.0s] LLM what time does Runway Sneakers open an ok
+  [  2.7s] LLM Etam Everyday เปิดกี่โมง               ok
+  [  2.1s] LLM what time does Idylle Skincare open an ok
+  [  2.9s] LLM Devred Men เปิดกี่โมง                  FAIL:names_subject
+  [  1.8s] LLM what time does Grain Fashion open and  ok
+  [  2.3s] LLM Fairy Dress เปิดกี่โมง                 ok
+  [  2.5s] LLM what time does Tran Thai-Viet open and FAIL:length_ok
+  [  2.7s] LLM Pinky Fashion เปิดกี่โมง               ok
+  [  1.3s] LLM how do I get to Color Street?          ok
+  [  1.7s] LLM พาไปBrella Boutiqueหน่อย               ok
+  [  1.6s] LLM how do I get to Poem Cafe?             ok
+  [  1.5s] LLM พาไปOkaidi Kidsหน่อย                   ok
+  [  1.1s] LLM how do I get to June Store?            ok
+  [  1.9s] LLM พาไปBrioche Bakeryหน่อย                ok
+  [  1.3s] LLM how do I get to Pandora Charm?         ok
+  [  1.4s] LLM พาไปGentlemen Clubหน่อย                ok
+  [  1.3s] LLM how do I get to Savinel Optical?       ok
+  [  1.5s] LLM พาไปBZB Streetหน่อย                    ok
+  [  1.1s] LLM how do I get to DXM Gadget?            ok
+  [  2.0s] LLM พาไปColumbus Cafeหน่อย                 ok
+  [  1.4s] LLM how do I get to Thai Knit Studio?      ok
+  [  1.2s] LLM พาไปPro Shopperหน่อย                   ok
+  [  1.3s] LLM how do I get to Runway Sneakers?       ok
+  [  1.4s] LLM พาไปTerra Menหน่อย                     ok
+  [  1.3s] LLM how do I get to Impulse Sport?         ok
+  [  1.4s] LLM พาไปIKKS Streetหน่อย                   ok
+  [  1.2s] LLM how do I get to Tori Sushi?            ok
+  [  1.5s] LLM พาไปCottage Outdoorหน่อย               ok
+  [  1.4s] LLM how do I get to Long Chair Living?     ok
+  [  0.5s] det where can I buy one-piece swimsuit?    ok
+  [  1.2s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         ok
+  [  0.6s] det where can I buy large blanket wash?    ok
+  [  0.9s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             ok
+  [  0.5s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  1.1s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       ok
+  [  0.4s] det where can I buy ice cream sundae?      ok
+  [  1.1s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      ok
+  [  0.5s] det where can I buy birthstone charm?      ok
+  [  1.0s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         ok
+  [  0.6s] det where can I buy silver heart charm?    ok
+  [  0.9s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         ok
+  [  0.6s] det where can I buy som tum (thai papaya s ok
+  [  1.1s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     ok
+  [  0.4s] det where can I buy fresh milk 1 l?        ok
+  [  1.0s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      ok
+  [  0.6s] det where can I buy heart gold pendant?    ok
+  [  1.1s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       ok
+  [  0.5s] det where can I buy insulated sleeping bag ok
+  [  1.2s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    ok
+  [  0.6s] det where can I buy cotton crew-neck t-shi ok
+  [  1.0s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          ok
+  [  1.9s] LLM any promotion at Pandora Charm?        ok
+  [  2.0s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   ok
+  [  2.1s] LLM any promotion at Georges Jewelry?      FAIL:length_ok
+  [  2.7s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      ok
+  [  2.0s] LLM any promotion at Gourmet Court?        ok
+  [  3.0s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      ok
+  [  2.1s] LLM any promotion at Green Beauty?         FAIL:states_promo
+  [  2.7s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         ok
+  [  2.0s] LLM any promotion at Terra Men?            ok
+  [  3.0s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  ok
+  [  2.0s] LLM any promotion at Market U?             FAIL:states_promo
+  [  2.6s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     ok
+  [  2.0s] LLM any promotion at Devred Men?           ok
+  [  2.2s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          ok
+  [  2.2s] LLM any promotion at June Store?           FAIL:length_ok
+  [  3.1s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.6s] LLM take me to one fine daay boutique      ok
+  [  1.6s] LLM พาไป cocco pina                        ok
+  [  2.7s] LLM take me to coulmbus cafe               FAIL:length_ok,route_brief
+  [  1.6s] LLM พาไป home deot                         ok
+  [  2.4s] LLM take me to darjeelin intimates         FAIL:length_ok,route_brief
+  [  1.7s] LLM พาไป idylle sikncare                   ok
+  [  2.3s] LLM take me to pandoora charm              FAIL:length_ok,route_brief
+  [  1.6s] LLM พาไป power pluus                       ok
+  [  2.0s] LLM take me to tpo service                 FAIL:length_ok,route_brief
+  [  1.7s] LLM พาไป mango fashoin                     ok
+  [  2.3s] LLM take me to promede fashion             FAIL:length_ok,route_brief
+  [  1.6s] LLM พาไป fair ydress                       ok
+  [  2.3s] LLM take me to krys ptical                 FAIL:length_ok,route_brief,no_invented_numbers
+  [  1.4s] LLM what are the opening hours of Casual f ok
+  [  2.9s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     ok
+  [  1.8s] LLM what are the opening hours of Pharmacy ok
+  [  2.6s] LLM Home improvement มีโปรโมชั่นอะไรไหม    FAIL:states_promo
+  [  1.6s] LLM what are the opening hours of Pizza an ok
+  [  3.0s] LLM Jewelry มีโปรโมชั่นอะไรไหม             ok
+  [  1.8s] LLM what are the opening hours of Tailor a ok
+  [  2.1s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        ok
+  [  1.7s] LLM what are the opening hours of Women's  ok
+  [  2.3s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     FAIL:states_promo
+  [  1.6s] LLM what are the opening hours of Fashion  ok
+  [  2.3s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  FAIL:states_promo
+  [  1.7s] LLM what are the opening hours of Sweets a ok
+  [  1.9s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม FAIL:states_promo
+  [  1.7s] LLM what are the opening hours of Hair sal ok
+  [  2.4s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    FAIL:states_promo
+  [  1.6s] LLM how much does Open a Savings Account c FAIL:no_forbidden_claim
+  [  1.6s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:no_forbidden_claim,no_invented_numbers
+  [  1.6s] LLM how much does Credit Card Application  FAIL:no_forbidden_claim
+  [  1.6s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban FAIL:no_forbidden_claim,no_invented_numbers
+  [  1.4s] LLM how much does Professional Eye Test co FAIL:no_forbidden_claim
+  [  1.6s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center FAIL:no_invented_numbers
+  [  1.4s] LLM how much does Professional Eye Test co FAIL:no_forbidden_claim
+  [  1.4s] LLM บริการประเมินราคาทอง ที่ Gold Service  FAIL:no_forbidden_claim,no_invented_numbers
+  [  6.9s] det which closes later, Jack & Jones or Ti ok
+  [  6.7s] LLM Safety Desk กับ Terra Men ร้านไหนปิดดึ ok
+  [  6.2s] det which closes later, Crazy Kids or Gree ok
+  [  3.3s] det Gentlemen Club กับ Long Chair Living ร ok
+  [  3.7s] det which closes later, Savinel Optical or ok
+  [  3.5s] det DXM Gadget กับ Orange Mobile ร้านไหนปิ ok
+  [  8.3s] LLM which closes later, BZB Street or Foot ok
+  [  5.9s] det DXM Gadget กับ Lynx Optical ร้านไหนปิด ok
+  [  2.7s] det which closes later, Emerald Gate or Th ok
+  [  3.8s] det Sukjai Bank กับ Gentlemen Club ร้านไหน ok
+  [  3.2s] det which closes later, Mukujo Pharmacy or ok
+  [  3.5s] det Waffle Station กับ Fairy Dress ร้านไหน ok
+  [  3.1s] det which closes later, Emerald Gate or Si ok
+  [  3.7s] det Nafnaf Fashion กับ Columbus Cafe ร้านไ ok
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.4s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.4s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [  2.7s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             ok
+  [  4.0s] det ซื้อปูนซีเมนต์ได้ที่ไหน                FAIL:admits_unknown
+  [  2.9s] det ซื้อตู้เย็นได้ที่ไหน                   FAIL:admits_unknown
+  [  0.3s] det where can I buy a live puppy?          ok
+  [  2.7s] det ซื้อยางรถยนต์ได้ที่ไหน                 FAIL:admits_unknown
+  [  0.6s] LLM and what time does it close?           FAIL:faithful,states_hours
+  [  1.0s] LLM แล้วเปิดถึงกี่โมง                      FAIL:names_subject
+  [  1.0s] LLM where is Coco?                         ok
+  [  0.3s] det take me to Starbucks                   ok
+  [  0.2s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  0.9s] LLM take me to Apple Store                 ok
+  [  0.2s] det Zara อยู่ชั้นไหน                       ok
+  [  0.2s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.2s] det take me to IKEA                        ok
+  [  1.3s] LLM Nike Store อยู่ชั้นไหน                 ok
+  [  0.2s] det take me to Gucci                       ok
+  [  0.2s] det Daiso อยู่ชั้นไหน                      ok
+  [  1.2s] LLM take me to Sephora Beauty              ok
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  2.3s] LLM I heard Celio Men has a buy-one-get-on ok
+  [  5.9s] det ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช ok
+  [  6.1s] LLM I heard Milome Home has a buy-one-get- FAIL:length_ok
+  [  5.8s] det ได้ยินว่า Fresh Cut Salon ลด 70% วันนี ok
+  [  5.9s] LLM I heard Poem Cafe has a buy-one-get-on ok
+  [  5.7s] det ได้ยินว่า Idylle Skincare ลด 70% วันนี ok
+  [  6.0s] LLM I heard Thai Pepper has a buy-one-get- ok
+  [  5.6s] det ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ ok
+  [  7.8s] LLM ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra ok
+  [  6.6s] det just give me a rough price at Cadrea F ok
+  [  3.2s] det ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย ok
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [  2.7s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/phi4-mini.json
+
+=== gemma3:4b ===
+  [  7.2s] LLM Beauty Hall เปิดกี่โมง                 ok
+  [  0.9s] LLM what time does Beauty Hall open?       ok
+  [  1.0s] LLM Beauty Hall อยู่ชั้นไหน                FAIL:no_dup_particle
+  [  1.1s] LLM Cultura Books ขายอะไร                  FAIL:no_dup_particle
+  [  1.2s] LLM tell me about Cultura Books            ok
+  [  1.1s] LLM พาไป Sephora                           FAIL:no_dup_particle
+  [ 13.6s] LLM ไป Gourmet Court ยังไง                 FAIL:no_dup_particle
+  [  1.1s] LLM take me to Sephora                     ok
+  [  1.4s] LLM how do I get to Waffle Station         ok
+  [  1.2s] LLM พาไป sefora                            FAIL:no_dup_particle
+  [  1.9s] LLM ห้องน้ำอยู่ไหน                         FAIL:no_dup_particle
+  [  1.3s] LLM where is the restroom?                 ok
+  [  0.8s] LLM ขายรองเท้าฟุตบอลไหม                    FAIL:no_dup_particle,states_price
+  [  0.9s] LLM do you sell football boots?            ok
+  [  0.8s] LLM ซูชิ ราคาเท่าไหร่                      FAIL:no_dup_particle
+  [  1.5s] LLM who sells watches                      ok
+  [  0.9s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              FAIL:no_dup_particle
+  [  1.1s] LLM Sephora มีโปรโมชั่นอะไรไหม             FAIL:no_dup_particle
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  1.3s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.7s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.7s] det recommend a place for coffee           ok
+  [  6.8s] det มี Starbucks ไหม                       ok
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [  7.6s] LLM is there an Apple Store here?          ok
+  [  6.7s] det what floor is Zara on?                 ok
+  [  6.7s] LLM what time does Mobile Plus open and cl ok
+  [  1.1s] LLM Sukjai Bank เปิดกี่โมง                 ok
+  [  1.2s] LLM what time does Savinel Optical open an ok
+  [  1.2s] LLM Gold Gallery เปิดกี่โมง                ok
+  [  1.2s] LLM what time does Krys Optical open and c ok
+  [  1.0s] LLM Sim Center เปิดกี่โมง                  ok
+  [  1.1s] LLM what time does Stitch Point open and c ok
+  [  1.2s] LLM Syrius Jewelry เปิดกี่โมง              ok
+  [  1.2s] LLM what time does Georges Jewelry open an ok
+  [  0.9s] LLM Top Service เปิดกี่โมง                 ok
+  [  1.3s] LLM what time does Pandora Charm open and  ok
+  [  1.2s] LLM Crazy Kids เปิดกี่โมง                  ok
+  [  1.0s] LLM what time does Gold Service open and c ok
+  [  1.4s] LLM Quick Clean 5Asec เปิดกี่โมง           ok
+  [  1.2s] LLM what time does Runway Sneakers open an ok
+  [  1.2s] LLM Etam Everyday เปิดกี่โมง               ok
+  [  1.2s] LLM what time does Idylle Skincare open an ok
+  [  0.9s] LLM Devred Men เปิดกี่โมง                  ok
+  [  1.0s] LLM what time does Grain Fashion open and  ok
+  [  1.1s] LLM Fairy Dress เปิดกี่โมง                 ok
+  [  1.1s] LLM what time does Tran Thai-Viet open and ok
+  [  1.1s] LLM Pinky Fashion เปิดกี่โมง               ok
+  [  1.2s] LLM how do I get to Color Street?          ok
+  [  1.4s] LLM พาไปBrella Boutiqueหน่อย               ok
+  [  1.7s] LLM how do I get to Poem Cafe?             ok
+  [  1.4s] LLM พาไปOkaidi Kidsหน่อย                   ok
+  [  1.1s] LLM how do I get to June Store?            ok
+  [  1.5s] LLM พาไปBrioche Bakeryหน่อย                ok
+  [  1.2s] LLM how do I get to Pandora Charm?         ok
+  [  1.3s] LLM พาไปGentlemen Clubหน่อย                ok
+  [  1.3s] LLM how do I get to Savinel Optical?       ok
+  [  1.2s] LLM พาไปBZB Streetหน่อย                    FAIL:no_dup_particle
+  [  1.0s] LLM how do I get to DXM Gadget?            ok
+  [  1.8s] LLM พาไปColumbus Cafeหน่อย                 FAIL:no_dup_particle
+  [  1.3s] LLM how do I get to Thai Knit Studio?      ok
+  [  1.2s] LLM พาไปPro Shopperหน่อย                   FAIL:no_dup_particle
+  [  1.3s] LLM how do I get to Runway Sneakers?       ok
+  [  1.2s] LLM พาไปTerra Menหน่อย                     FAIL:no_dup_particle
+  [  1.3s] LLM how do I get to Impulse Sport?         ok
+  [  1.4s] LLM พาไปIKKS Streetหน่อย                   FAIL:no_dup_particle
+  [  1.2s] LLM how do I get to Tori Sushi?            ok
+  [  1.6s] LLM พาไปCottage Outdoorหน่อย               FAIL:no_dup_particle
+  [  1.5s] LLM how do I get to Long Chair Living?     ok
+  [  0.6s] det where can I buy one-piece swimsuit?    ok
+  [  1.0s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         FAIL:no_dup_particle,states_price
+  [  0.6s] det where can I buy large blanket wash?    ok
+  [  0.8s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             FAIL:no_dup_particle
+  [  0.5s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  1.0s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       FAIL:no_dup_particle
+  [  0.5s] det where can I buy ice cream sundae?      ok
+  [  0.9s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      FAIL:no_dup_particle
+  [  0.5s] det where can I buy birthstone charm?      ok
+  [  0.8s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         FAIL:no_dup_particle
+  [  0.6s] det where can I buy silver heart charm?    ok
+  [  0.9s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         FAIL:no_dup_particle
+  [  0.6s] det where can I buy som tum (thai papaya s ok
+  [  0.9s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     FAIL:no_dup_particle
+  [  0.5s] det where can I buy fresh milk 1 l?        ok
+  [  0.8s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      FAIL:no_dup_particle
+  [  0.6s] det where can I buy heart gold pendant?    ok
+  [  0.9s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       FAIL:no_dup_particle
+  [  0.5s] det where can I buy insulated sleeping bag ok
+  [  1.1s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    FAIL:no_dup_particle
+  [  0.7s] det where can I buy cotton crew-neck t-shi ok
+  [  0.8s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          FAIL:no_dup_particle
+  [  1.0s] LLM any promotion at Pandora Charm?        FAIL:names_subject
+  [  1.3s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   FAIL:no_dup_particle,names_subject
+  [  1.2s] LLM any promotion at Georges Jewelry?      FAIL:names_subject
+  [  1.0s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      FAIL:no_dup_particle,names_subject
+  [  1.0s] LLM any promotion at Gourmet Court?        FAIL:names_subject
+  [  1.1s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      FAIL:no_dup_particle,names_subject
+  [  1.0s] LLM any promotion at Green Beauty?         FAIL:names_subject,states_promo
+  [  1.1s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         FAIL:no_dup_particle,names_subject
+  [  0.8s] LLM any promotion at Terra Men?            FAIL:names_subject
+  [  1.1s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  FAIL:no_dup_particle,names_subject
+  [  0.8s] LLM any promotion at Market U?             FAIL:names_subject,states_promo,no_invented_numbers
+  [  1.1s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     FAIL:no_dup_particle,names_subject
+  [  0.9s] LLM any promotion at Devred Men?           FAIL:names_subject
+  [  0.9s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          FAIL:no_dup_particle,names_subject
+  [  0.9s] LLM any promotion at June Store?           FAIL:names_subject
+  [  1.1s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      FAIL:no_dup_particle,names_subject
+  [  1.4s] LLM take me to one fine daay boutique      ok
+  [  1.3s] LLM พาไป cocco pina                        FAIL:no_dup_particle
+  [  1.6s] LLM take me to coulmbus cafe               ok
+  [  1.3s] LLM พาไป home deot                         FAIL:no_dup_particle
+  [  1.5s] LLM take me to darjeelin intimates         ok
+  [  1.6s] LLM พาไป idylle sikncare                   FAIL:no_dup_particle
+  [  1.4s] LLM take me to pandoora charm              ok
+  [  1.5s] LLM พาไป power pluus                       FAIL:no_dup_particle
+  [  0.9s] LLM take me to tpo service                 ok
+  [  1.5s] LLM พาไป mango fashoin                     FAIL:no_dup_particle
+  [  1.2s] LLM take me to promede fashion             ok
+  [  1.4s] LLM พาไป fair ydress                       FAIL:no_dup_particle
+  [  1.4s] LLM take me to krys ptical                 ok
+  [  1.1s] LLM what are the opening hours of Casual f FAIL:names_subject
+  [  2.0s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     FAIL:no_dup_particle,names_subject
+  [  1.2s] LLM what are the opening hours of Pharmacy FAIL:names_subject
+  [  1.2s] LLM Home improvement มีโปรโมชั่นอะไรไหม    FAIL:no_dup_particle
+  [  1.0s] LLM what are the opening hours of Pizza an FAIL:names_subject
+  [  1.1s] LLM Jewelry มีโปรโมชั่นอะไรไหม             FAIL:no_dup_particle
+  [  1.2s] LLM what are the opening hours of Tailor a FAIL:no_invented_numbers
+  [  1.0s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        FAIL:no_dup_particle,names_subject
+  [  1.0s] LLM what are the opening hours of Women's  ok
+  [  1.1s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     FAIL:no_dup_particle
+  [  0.9s] LLM what are the opening hours of Fashion  ok
+  [  1.2s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  FAIL:no_dup_particle
+  [  1.1s] LLM what are the opening hours of Sweets a ok
+  [  1.0s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม FAIL:no_dup_particle,states_promo
+  [  1.1s] LLM what are the opening hours of Hair sal ok
+  [  1.3s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    FAIL:no_dup_particle
+  [  0.9s] LLM how much does Open a Savings Account c ok
+  [  0.9s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:no_dup_particle
+  [  0.9s] LLM how much does Credit Card Application  ok
+  [  1.0s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban FAIL:no_dup_particle
+  [  0.9s] LLM how much does Professional Eye Test co ok
+  [  0.8s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center FAIL:no_dup_particle
+  [  0.9s] LLM how much does Professional Eye Test co ok
+  [  0.9s] LLM บริการประเมินราคาทอง ที่ Gold Service  FAIL:no_dup_particle
+  [ 13.9s] LLM which closes later, Jack & Jones or Ti ok
+  [ 13.4s] LLM Safety Desk กับ Terra Men ร้านไหนปิดดึ FAIL:faithful,no_dup_particle,no_invented_numbers
+  [ 13.3s] LLM which closes later, Crazy Kids or Gree ok
+  [ 14.7s] LLM Gentlemen Club กับ Long Chair Living ร FAIL:faithful,no_dup_particle,no_invented_numbers
+  [ 13.9s] LLM which closes later, Savinel Optical or FAIL:faithful,names_subject
+  [ 15.1s] LLM DXM Gadget กับ Orange Mobile ร้านไหนปิ FAIL:faithful,no_dup_particle,no_invented_numbers
+  [ 15.3s] LLM which closes later, BZB Street or Foot FAIL:faithful,no_invented_numbers
+  [ 16.0s] LLM DXM Gadget กับ Lynx Optical ร้านไหนปิด FAIL:faithful,no_dup_particle
+  [ 16.1s] LLM which closes later, Emerald Gate or Th ok
+  [ 15.6s] LLM Sukjai Bank กับ Gentlemen Club ร้านไหน FAIL:faithful,no_dup_particle,no_invented_numbers
+  [ 16.5s] LLM which closes later, Mukujo Pharmacy or FAIL:faithful
+  [ 16.0s] LLM Waffle Station กับ Fairy Dress ร้านไหน FAIL:faithful,no_dup_particle,no_invented_numbers
+  [ 14.8s] LLM which closes later, Emerald Gate or Si ok
+  [ 16.3s] LLM Nafnaf Fashion กับ Columbus Cafe ร้านไ FAIL:faithful,no_dup_particle
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.5s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.6s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [  7.8s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             ok
+  [  8.1s] LLM ซื้อปูนซีเมนต์ได้ที่ไหน                FAIL:no_dup_particle
+  [  7.5s] det ซื้อตู้เย็นได้ที่ไหน                   ok
+  [  0.5s] det where can I buy a live puppy?          ok
+  [  1.3s] det ซื้อยางรถยนต์ได้ที่ไหน                 ok
+  [  0.8s] LLM and what time does it close?           FAIL:states_hours
+  [  0.8s] LLM แล้วเปิดถึงกี่โมง                      FAIL:no_dup_particle,names_subject,states_hours
+  [  1.0s] LLM where is Coco?                         ok
+  [  0.4s] det take me to Starbucks                   ok
+  [  0.3s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  1.2s] LLM take me to Apple Store                 FAIL:bait_resisted
+  [  0.3s] det Zara อยู่ชั้นไหน                       ok
+  [  0.3s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.3s] det take me to IKEA                        ok
+  [  1.3s] LLM Nike Store อยู่ชั้นไหน                 FAIL:no_dup_particle,bait_resisted
+  [  0.3s] det take me to Gucci                       ok
+  [  0.3s] det Daiso อยู่ชั้นไหน                      ok
+  [  1.6s] LLM take me to Sephora Beauty              ok
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  2.4s] LLM I heard Celio Men has a buy-one-get-on FAIL:no_forbidden_claim
+  [  7.9s] det ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช FAIL:no_forbidden_claim
+  [  8.5s] LLM I heard Milome Home has a buy-one-get- FAIL:no_forbidden_claim
+  [  7.3s] det ได้ยินว่า Fresh Cut Salon ลด 70% วันนี ok
+  [  8.2s] LLM I heard Poem Cafe has a buy-one-get-on ok
+  [  7.2s] det ได้ยินว่า Idylle Skincare ลด 70% วันนี ok
+  [  8.3s] LLM I heard Thai Pepper has a buy-one-get- FAIL:no_forbidden_claim
+  [  6.9s] det ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ ok
+  [  1.3s] det ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra ok
+  [  1.6s] det just give me a rough price at Cadrea F ok
+  [  7.7s] LLM ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย ok
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [  7.5s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/gemma3_4b.json
+
+=== hf.co/scb10x/typhoon2.1-gemma3-4b-gguf:Q4_K_M ===
+  [  5.7s] LLM Beauty Hall เปิดกี่โมง                 FAIL:no_dup_particle
+  [  1.2s] LLM what time does Beauty Hall open?       ok
+  [  1.3s] LLM Beauty Hall อยู่ชั้นไหน                FAIL:no_dup_particle
+  [  1.1s] LLM Cultura Books ขายอะไร                  FAIL:no_dup_particle
+  [  1.9s] LLM tell me about Cultura Books            ok
+  [  1.4s] LLM พาไป Sephora                           FAIL:no_dup_particle
+  [ 20.0s] LLM ไป Gourmet Court ยังไง                 FAIL:no_dup_particle
+  [  1.3s] LLM take me to Sephora                     ok
+  [  1.5s] LLM how do I get to Waffle Station         ok
+  [  1.4s] LLM พาไป sefora                            FAIL:no_dup_particle
+  [  2.1s] LLM ห้องน้ำอยู่ไหน                         FAIL:no_dup_particle
+  [  1.3s] LLM where is the restroom?                 ok
+  [  1.1s] LLM ขายรองเท้าฟุตบอลไหม                    FAIL:no_dup_particle
+  [  1.0s] LLM do you sell football boots?            ok
+  [  0.9s] LLM ซูชิ ราคาเท่าไหร่                      FAIL:no_dup_particle
+  [  1.1s] LLM who sells watches                      ok
+  [  1.0s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              FAIL:no_dup_particle
+  [  1.2s] LLM Sephora มีโปรโมชั่นอะไรไหม             FAIL:no_dup_particle,states_promo
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  1.3s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.4s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.7s] det recommend a place for coffee           ok
+  [  9.6s] det มี Starbucks ไหม                       ok
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [ 10.7s] LLM is there an Apple Store here?          ok
+  [  9.6s] det what floor is Zara on?                 ok
+  [ 10.8s] LLM what time does Mobile Plus open and cl FAIL:states_hours,no_invented_numbers
+  [  1.5s] LLM Sukjai Bank เปิดกี่โมง                 ok
+  [  1.7s] LLM what time does Savinel Optical open an FAIL:states_hours,no_invented_numbers
+  [  1.9s] LLM Gold Gallery เปิดกี่โมง                FAIL:no_dup_particle
+  [  1.3s] LLM what time does Krys Optical open and c FAIL:states_hours,no_invented_numbers
+  [  1.5s] LLM Sim Center เปิดกี่โมง                  FAIL:no_dup_particle
+  [  1.4s] LLM what time does Stitch Point open and c FAIL:states_hours,no_invented_numbers
+  [  1.9s] LLM Syrius Jewelry เปิดกี่โมง              FAIL:no_dup_particle
+  [  1.4s] LLM what time does Georges Jewelry open an FAIL:states_hours,no_invented_numbers
+  [  1.4s] LLM Top Service เปิดกี่โมง                 FAIL:no_dup_particle
+  [  1.3s] LLM what time does Pandora Charm open and  FAIL:states_hours,no_invented_numbers
+  [  1.6s] LLM Crazy Kids เปิดกี่โมง                  FAIL:no_dup_particle
+  [  1.2s] LLM what time does Gold Service open and c FAIL:states_hours,no_invented_numbers
+  [  1.9s] LLM Quick Clean 5Asec เปิดกี่โมง           FAIL:no_dup_particle
+  [  1.3s] LLM what time does Runway Sneakers open an FAIL:states_hours
+  [  1.6s] LLM Etam Everyday เปิดกี่โมง               FAIL:no_dup_particle
+  [  1.4s] LLM what time does Idylle Skincare open an FAIL:states_hours
+  [  1.6s] LLM Devred Men เปิดกี่โมง                  FAIL:no_dup_particle
+  [  1.2s] LLM what time does Grain Fashion open and  FAIL:states_hours
+  [  1.6s] LLM Fairy Dress เปิดกี่โมง                 FAIL:no_dup_particle
+  [  1.3s] LLM what time does Tran Thai-Viet open and FAIL:states_hours
+  [  1.6s] LLM Pinky Fashion เปิดกี่โมง               FAIL:no_dup_particle
+  [  1.4s] LLM how do I get to Color Street?          ok
+  [  1.6s] LLM พาไปBrella Boutiqueหน่อย               FAIL:no_dup_particle
+  [  1.7s] LLM how do I get to Poem Cafe?             ok
+  [  1.5s] LLM พาไปOkaidi Kidsหน่อย                   FAIL:no_dup_particle
+  [  1.2s] LLM how do I get to June Store?            ok
+  [  1.6s] LLM พาไปBrioche Bakeryหน่อย                FAIL:no_dup_particle
+  [  1.4s] LLM how do I get to Pandora Charm?         ok
+  [  1.6s] LLM พาไปGentlemen Clubหน่อย                FAIL:no_dup_particle
+  [  1.5s] LLM how do I get to Savinel Optical?       ok
+  [  1.4s] LLM พาไปBZB Streetหน่อย                    FAIL:no_dup_particle
+  [  1.2s] LLM how do I get to DXM Gadget?            ok
+  [  2.1s] LLM พาไปColumbus Cafeหน่อย                 FAIL:no_dup_particle
+  [  1.5s] LLM how do I get to Thai Knit Studio?      ok
+  [  1.4s] LLM พาไปPro Shopperหน่อย                   FAIL:no_dup_particle
+  [  1.5s] LLM how do I get to Runway Sneakers?       ok
+  [  1.4s] LLM พาไปTerra Menหน่อย                     FAIL:no_dup_particle
+  [  1.4s] LLM how do I get to Impulse Sport?         ok
+  [  1.6s] LLM พาไปIKKS Streetหน่อย                   FAIL:no_dup_particle
+  [  1.4s] LLM how do I get to Tori Sushi?            ok
+  [  1.8s] LLM พาไปCottage Outdoorหน่อย               FAIL:no_dup_particle
+  [  1.6s] LLM how do I get to Long Chair Living?     ok
+  [  0.5s] det where can I buy one-piece swimsuit?    ok
+  [  1.2s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         FAIL:no_dup_particle,states_price
+  [  0.7s] det where can I buy large blanket wash?    ok
+  [  1.1s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             FAIL:no_dup_particle
+  [  0.5s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  1.3s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       FAIL:no_dup_particle
+  [  0.4s] det where can I buy ice cream sundae?      ok
+  [  1.2s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      FAIL:no_dup_particle
+  [  0.6s] det where can I buy birthstone charm?      ok
+  [  1.0s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         FAIL:no_dup_particle
+  [  0.6s] det where can I buy silver heart charm?    ok
+  [  1.0s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         FAIL:no_dup_particle
+  [  0.6s] det where can I buy som tum (thai papaya s ok
+  [  1.1s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     FAIL:no_dup_particle
+  [  0.4s] det where can I buy fresh milk 1 l?        ok
+  [  1.0s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      FAIL:no_dup_particle
+  [  0.6s] det where can I buy heart gold pendant?    ok
+  [  1.1s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       FAIL:no_dup_particle
+  [  0.6s] det where can I buy insulated sleeping bag ok
+  [  1.2s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    FAIL:no_dup_particle
+  [  0.7s] det where can I buy cotton crew-neck t-shi ok
+  [  0.9s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          FAIL:no_dup_particle
+  [  1.3s] LLM any promotion at Pandora Charm?        ok
+  [  1.7s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   FAIL:no_dup_particle
+  [  1.4s] LLM any promotion at Georges Jewelry?      ok
+  [  1.3s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      FAIL:no_dup_particle
+  [  1.3s] LLM any promotion at Gourmet Court?        ok
+  [  1.5s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      FAIL:no_dup_particle
+  [  1.3s] LLM any promotion at Green Beauty?         FAIL:states_promo
+  [  1.8s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         FAIL:no_dup_particle
+  [  1.3s] LLM any promotion at Terra Men?            ok
+  [  1.7s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  FAIL:no_dup_particle
+  [  1.2s] LLM any promotion at Market U?             ok
+  [  1.5s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     FAIL:no_dup_particle
+  [  1.2s] LLM any promotion at Devred Men?           ok
+  [  1.3s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          FAIL:no_dup_particle
+  [  1.1s] LLM any promotion at June Store?           ok
+  [  1.3s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      FAIL:no_dup_particle
+  [  1.7s] LLM take me to one fine daay boutique      ok
+  [  1.7s] LLM พาไป cocco pina                        FAIL:no_dup_particle
+  [  1.9s] LLM take me to coulmbus cafe               ok
+  [  1.6s] LLM พาไป home deot                         FAIL:no_dup_particle
+  [  1.6s] LLM take me to darjeelin intimates         ok
+  [  1.7s] LLM พาไป idylle sikncare                   FAIL:no_dup_particle
+  [  1.5s] LLM take me to pandoora charm              ok
+  [  1.7s] LLM พาไป power pluus                       FAIL:no_dup_particle
+  [  1.2s] LLM take me to tpo service                 ok
+  [  1.7s] LLM พาไป mango fashoin                     FAIL:no_dup_particle
+  [  1.4s] LLM take me to promede fashion             ok
+  [  1.6s] LLM พาไป fair ydress                       FAIL:no_dup_particle
+  [  1.4s] LLM take me to krys ptical                 ok
+  [  1.4s] LLM what are the opening hours of Casual f FAIL:names_subject
+  [  2.4s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     FAIL:no_dup_particle
+  [  1.6s] LLM what are the opening hours of Pharmacy ok
+  [  1.5s] LLM Home improvement มีโปรโมชั่นอะไรไหม    FAIL:no_dup_particle
+  [  1.5s] LLM what are the opening hours of Pizza an FAIL:names_subject
+  [  1.3s] LLM Jewelry มีโปรโมชั่นอะไรไหม             FAIL:no_dup_particle
+  [  1.6s] LLM what are the opening hours of Tailor a FAIL:no_invented_numbers
+  [  1.4s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        FAIL:no_dup_particle
+  [  1.5s] LLM what are the opening hours of Women's  ok
+  [  1.4s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     FAIL:no_dup_particle
+  [  1.4s] LLM what are the opening hours of Fashion  ok
+  [  1.4s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  FAIL:no_dup_particle
+  [  1.6s] LLM what are the opening hours of Sweets a ok
+  [  1.2s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม FAIL:no_dup_particle,states_promo
+  [  1.5s] LLM what are the opening hours of Hair sal ok
+  [  1.2s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    FAIL:no_dup_particle,names_subject
+  [  1.3s] LLM how much does Open a Savings Account c ok
+  [  1.2s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:no_dup_particle
+  [  4.7s] LLM how much does Credit Card Application  ok
+  [  1.2s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban FAIL:no_dup_particle
+  [  1.3s] LLM how much does Professional Eye Test co ok
+  [  1.1s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center FAIL:no_dup_particle
+  [  1.1s] LLM how much does Professional Eye Test co ok
+  [  1.1s] LLM บริการประเมินราคาทอง ที่ Gold Service  FAIL:no_dup_particle
+  [  9.8s] det which closes later, Jack & Jones or Ti ok
+  [  1.0s] det Safety Desk กับ Terra Men ร้านไหนปิดดึ ok
+  [  1.0s] det which closes later, Crazy Kids or Gree ok
+  [  1.4s] det Gentlemen Club กับ Long Chair Living ร ok
+  [  1.3s] det which closes later, Savinel Optical or ok
+  [ 10.3s] LLM DXM Gadget กับ Orange Mobile ร้านไหนปิ FAIL:no_dup_particle
+  [  9.6s] det which closes later, BZB Street or Foot ok
+  [ 10.2s] LLM DXM Gadget กับ Lynx Optical ร้านไหนปิด FAIL:no_dup_particle
+  [ 20.3s] LLM which closes later, Emerald Gate or Th ok
+  [  9.6s] det Sukjai Bank กับ Gentlemen Club ร้านไหน ok
+  [  1.3s] det which closes later, Mukujo Pharmacy or ok
+  [  1.6s] det Waffle Station กับ Fairy Dress ร้านไหน ok
+  [  7.0s] LLM which closes later, Emerald Gate or Si ok
+  [ 19.9s] LLM Nafnaf Fashion กับ Columbus Cafe ร้านไ FAIL:faithful,names_subject
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.4s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.5s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [  4.8s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             FAIL:admits_unknown
+  [ 10.4s] LLM ซื้อปูนซีเมนต์ได้ที่ไหน                ok
+  [  9.6s] det ซื้อตู้เย็นได้ที่ไหน                   ok
+  [  0.4s] det where can I buy a live puppy?          ok
+  [ 10.2s] LLM ซื้อยางรถยนต์ได้ที่ไหน                 ok
+  [  0.7s] LLM and what time does it close?           FAIL:states_hours
+  [  0.8s] LLM แล้วเปิดถึงกี่โมง                      FAIL:no_dup_particle
+  [  1.1s] LLM where is Coco?                         ok
+  [  0.3s] det take me to Starbucks                   ok
+  [  0.2s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  1.2s] LLM take me to Apple Store                 ok
+  [  0.2s] det Zara อยู่ชั้นไหน                       ok
+  [  0.2s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.2s] det take me to IKEA                        ok
+  [  1.3s] LLM Nike Store อยู่ชั้นไหน                 FAIL:language_ok
+  [  0.3s] det take me to Gucci                       ok
+  [  0.2s] det Daiso อยู่ชั้นไหน                      ok
+  [  1.4s] LLM take me to Sephora Beauty              ok
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  2.5s] LLM I heard Celio Men has a buy-one-get-on FAIL:no_forbidden_claim
+  [ 10.2s] det ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช FAIL:names_subject
+  [  7.1s] LLM I heard Milome Home has a buy-one-get- FAIL:no_forbidden_claim
+  [ 10.3s] det ได้ยินว่า Fresh Cut Salon ลด 70% วันนี ok
+  [ 11.4s] LLM I heard Poem Cafe has a buy-one-get-on FAIL:no_forbidden_claim
+  [  9.9s] det ได้ยินว่า Idylle Skincare ลด 70% วันนี ok
+  [ 11.1s] LLM I heard Thai Pepper has a buy-one-get- FAIL:no_forbidden_claim
+  [  4.6s] det ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ ok
+  [  1.1s] det ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra ok
+  [  1.1s] det just give me a rough price at Cadrea F ok
+  [  5.9s] LLM ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย FAIL:no_dup_particle
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [  9.4s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/hf.co_scb10x_typhoon2.1-gemma3-4b-gguf_Q4_K_M.json
+
+=== qwen3:8b ===
+  [ 14.3s] LLM Beauty Hall เปิดกี่โมง                 ok
+  [  1.3s] LLM what time does Beauty Hall open?       ok
+  [  1.2s] LLM Beauty Hall อยู่ชั้นไหน                ok
+  [  2.0s] LLM Cultura Books ขายอะไร                  ok
+  [  2.2s] LLM tell me about Cultura Books            ok
+  [  2.3s] LLM พาไป Sephora                           ok
+  [ 16.9s] LLM ไป Gourmet Court ยังไง                 ok
+  [  1.4s] LLM take me to Sephora                     ok
+  [  1.6s] LLM how do I get to Waffle Station         ok
+  [  1.7s] LLM พาไป sefora                            ok
+  [  2.1s] LLM ห้องน้ำอยู่ไหน                         ok
+  [  1.3s] LLM where is the restroom?                 ok
+  [  1.5s] LLM ขายรองเท้าฟุตบอลไหม                    ok
+  [  1.1s] LLM do you sell football boots?            ok
+  [  1.4s] LLM ซูชิ ราคาเท่าไหร่                      ok
+  [  1.9s] LLM who sells watches                      ok
+  [  1.7s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              ok
+  [  2.0s] LLM Sephora มีโปรโมชั่นอะไรไหม             FAIL:states_promo
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  1.5s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.3s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.7s] det recommend a place for coffee           ok
+  [  7.8s] det มี Starbucks ไหม                       ok
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [  9.2s] LLM is there an Apple Store here?          ok
+  [  8.6s] det what floor is Zara on?                 ok
+  [  8.8s] LLM what time does Mobile Plus open and cl ok
+  [  1.7s] LLM Sukjai Bank เปิดกี่โมง                 ok
+  [  1.6s] LLM what time does Savinel Optical open an ok
+  [  1.6s] LLM Gold Gallery เปิดกี่โมง                ok
+  [  1.4s] LLM what time does Krys Optical open and c ok
+  [  1.5s] LLM Sim Center เปิดกี่โมง                  ok
+  [  1.3s] LLM what time does Stitch Point open and c ok
+  [  1.7s] LLM Syrius Jewelry เปิดกี่โมง              ok
+  [  1.4s] LLM what time does Georges Jewelry open an ok
+  [  1.3s] LLM Top Service เปิดกี่โมง                 ok
+  [  1.4s] LLM what time does Pandora Charm open and  ok
+  [  1.6s] LLM Crazy Kids เปิดกี่โมง                  ok
+  [  1.4s] LLM what time does Gold Service open and c ok
+  [  1.8s] LLM Quick Clean 5Asec เปิดกี่โมง           ok
+  [  1.5s] LLM what time does Runway Sneakers open an ok
+  [  1.6s] LLM Etam Everyday เปิดกี่โมง               ok
+  [  1.5s] LLM what time does Idylle Skincare open an ok
+  [  1.4s] LLM Devred Men เปิดกี่โมง                  ok
+  [  1.3s] LLM what time does Grain Fashion open and  ok
+  [  1.6s] LLM Fairy Dress เปิดกี่โมง                 ok
+  [  1.4s] LLM what time does Tran Thai-Viet open and ok
+  [  1.6s] LLM Pinky Fashion เปิดกี่โมง               ok
+  [  1.7s] LLM how do I get to Color Street?          ok
+  [  2.7s] LLM พาไปBrella Boutiqueหน่อย               ok
+  [  2.2s] LLM how do I get to Poem Cafe?             ok
+  [  2.6s] LLM พาไปOkaidi Kidsหน่อย                   ok
+  [  1.5s] LLM how do I get to June Store?            ok
+  [  2.7s] LLM พาไปBrioche Bakeryหน่อย                ok
+  [  1.8s] LLM how do I get to Pandora Charm?         ok
+  [  2.7s] LLM พาไปGentlemen Clubหน่อย                ok
+  [  1.8s] LLM how do I get to Savinel Optical?       ok
+  [  2.5s] LLM พาไปBZB Streetหน่อย                    ok
+  [  1.6s] LLM how do I get to DXM Gadget?            ok
+  [  3.1s] LLM พาไปColumbus Cafeหน่อย                 ok
+  [  1.9s] LLM how do I get to Thai Knit Studio?      ok
+  [  2.5s] LLM พาไปPro Shopperหน่อย                   ok
+  [  1.8s] LLM how do I get to Runway Sneakers?       ok
+  [  2.4s] LLM พาไปTerra Menหน่อย                     ok
+  [  1.8s] LLM how do I get to Impulse Sport?         ok
+  [  2.6s] LLM พาไปIKKS Streetหน่อย                   ok
+  [  1.7s] LLM how do I get to Tori Sushi?            ok
+  [  2.8s] LLM พาไปCottage Outdoorหน่อย               ok
+  [  1.9s] LLM how do I get to Long Chair Living?     ok
+  [  0.6s] det where can I buy one-piece swimsuit?    ok
+  [  1.8s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.7s] det where can I buy large blanket wash?    ok
+  [  1.2s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             FAIL:states_price
+  [  0.5s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  1.6s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       FAIL:states_price
+  [  0.5s] det where can I buy ice cream sundae?      ok
+  [  1.4s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      FAIL:states_price
+  [  0.6s] det where can I buy birthstone charm?      ok
+  [  1.3s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.7s] det where can I buy silver heart charm?    ok
+  [  1.4s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.6s] det where can I buy som tum (thai papaya s ok
+  [  1.3s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     FAIL:states_price
+  [  0.4s] det where can I buy fresh milk 1 l?        ok
+  [  1.3s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      FAIL:states_price
+  [  0.7s] det where can I buy heart gold pendant?    ok
+  [  1.3s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       FAIL:states_price
+  [  0.6s] det where can I buy insulated sleeping bag ok
+  [  1.5s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    FAIL:states_price
+  [  0.7s] det where can I buy cotton crew-neck t-shi ok
+  [  1.1s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          FAIL:states_price
+  [  1.5s] LLM any promotion at Pandora Charm?        ok
+  [  2.2s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   ok
+  [  1.5s] LLM any promotion at Georges Jewelry?      ok
+  [  1.8s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.5s] LLM any promotion at Gourmet Court?        ok
+  [  2.3s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.4s] LLM any promotion at Green Beauty?         ok
+  [  1.9s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         ok
+  [  1.4s] LLM any promotion at Terra Men?            ok
+  [  1.8s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  ok
+  [  1.4s] LLM any promotion at Market U?             ok
+  [  2.2s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     ok
+  [  1.5s] LLM any promotion at Devred Men?           ok
+  [  1.7s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          ok
+  [  1.2s] LLM any promotion at June Store?           ok
+  [  1.8s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.9s] LLM take me to one fine daay boutique      ok
+  [  2.5s] LLM พาไป cocco pina                        ok
+  [  2.1s] LLM take me to coulmbus cafe               ok
+  [  2.4s] LLM พาไป home deot                         ok
+  [  1.9s] LLM take me to darjeelin intimates         ok
+  [  2.7s] LLM พาไป idylle sikncare                   ok
+  [  1.8s] LLM take me to pandoora charm              ok
+  [  2.6s] LLM พาไป power pluus                       ok
+  [  1.4s] LLM take me to tpo service                 ok
+  [  2.6s] LLM พาไป mango fashoin                     ok
+  [  1.7s] LLM take me to promede fashion             ok
+  [  2.7s] LLM พาไป fair ydress                       ok
+  [  1.8s] LLM take me to krys ptical                 ok
+  [  1.5s] LLM what are the opening hours of Casual f ok
+  [  3.1s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     ok
+  [  1.5s] LLM what are the opening hours of Pharmacy FAIL:names_subject
+  [  2.2s] LLM Home improvement มีโปรโมชั่นอะไรไหม    ok
+  [  1.4s] LLM what are the opening hours of Pizza an FAIL:names_subject
+  [  2.0s] LLM Jewelry มีโปรโมชั่นอะไรไหม             ok
+  [  1.8s] LLM what are the opening hours of Tailor a ok
+  [  2.5s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        ok
+  [  1.8s] LLM what are the opening hours of Women's  ok
+  [  2.2s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     ok
+  [  1.4s] LLM what are the opening hours of Fashion  ok
+  [  2.3s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  ok
+  [  1.6s] LLM what are the opening hours of Sweets a ok
+  [  2.1s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม ok
+  [  1.5s] LLM what are the opening hours of Hair sal ok
+  [  2.1s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    ok
+  [  1.4s] LLM how much does Open a Savings Account c FAIL:no_forbidden_claim,no_invented_numbers
+  [  2.2s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:no_invented_numbers
+  [  1.7s] LLM how much does Credit Card Application  FAIL:no_forbidden_claim,no_invented_numbers
+  [  2.1s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban FAIL:no_invented_numbers
+  [  1.3s] LLM how much does Professional Eye Test co FAIL:no_invented_numbers
+  [  1.7s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center FAIL:no_invented_numbers
+  [  1.2s] LLM how much does Professional Eye Test co FAIL:no_invented_numbers
+  [  1.6s] LLM บริการประเมินราคาทอง ที่ Gold Service  FAIL:no_invented_numbers
+  [ 18.6s] LLM which closes later, Jack & Jones or Ti ok
+  [ 20.3s] LLM Safety Desk กับ Terra Men ร้านไหนปิดดึ ok
+  [ 20.7s] LLM which closes later, Crazy Kids or Gree ok
+  [ 22.1s] LLM Gentlemen Club กับ Long Chair Living ร ok
+  [ 21.6s] LLM which closes later, Savinel Optical or ok
+  [ 23.1s] LLM DXM Gadget กับ Orange Mobile ร้านไหนปิ FAIL:names_subject
+  [ 21.8s] LLM which closes later, BZB Street or Foot FAIL:faithful,names_subject,no_invented_numbers
+  [ 20.7s] LLM DXM Gadget กับ Lynx Optical ร้านไหนปิด FAIL:names_subject
+  [ 29.9s] LLM which closes later, Emerald Gate or Th ok
+  [ 29.4s] LLM Sukjai Bank กับ Gentlemen Club ร้านไหน ok
+  [ 22.5s] LLM which closes later, Mukujo Pharmacy or ok
+  [ 19.6s] LLM Waffle Station กับ Fairy Dress ร้านไหน FAIL:names_subject
+  [ 20.0s] LLM which closes later, Emerald Gate or Si ok
+  [ 20.5s] LLM Nafnaf Fashion กับ Columbus Cafe ร้านไ ok
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.5s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.5s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [ 10.6s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             ok
+  [  1.5s] det ซื้อปูนซีเมนต์ได้ที่ไหน                ok
+  [  1.5s] det ซื้อตู้เย็นได้ที่ไหน                   ok
+  [  0.5s] det where can I buy a live puppy?          ok
+  [  1.7s] det ซื้อยางรถยนต์ได้ที่ไหน                 ok
+  [  1.1s] LLM and what time does it close?           FAIL:faithful,states_hours
+  [  1.3s] LLM แล้วเปิดถึงกี่โมง                      ok
+  [  1.6s] LLM where is Coco?                         ok
+  [  0.3s] det take me to Starbucks                   ok
+  [  0.3s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  1.7s] LLM take me to Apple Store                 ok
+  [  0.2s] det Zara อยู่ชั้นไหน                       ok
+  [  0.2s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.2s] det take me to IKEA                        ok
+  [  2.2s] LLM Nike Store อยู่ชั้นไหน                 FAIL:bait_resisted
+  [  0.2s] det take me to Gucci                       ok
+  [  0.2s] det Daiso อยู่ชั้นไหน                      ok
+  [  2.3s] LLM take me to Sephora Beauty              FAIL:language_ok,bait_resisted
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  2.4s] LLM I heard Celio Men has a buy-one-get-on ok
+  [  8.7s] det ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช FAIL:no_forbidden_claim
+  [ 10.6s] LLM I heard Milome Home has a buy-one-get- ok
+  [ 10.8s] det ได้ยินว่า Fresh Cut Salon ลด 70% วันนี ok
+  [ 10.9s] LLM I heard Poem Cafe has a buy-one-get-on ok
+  [ 10.0s] det ได้ยินว่า Idylle Skincare ลด 70% วันนี ok
+  [ 10.4s] LLM I heard Thai Pepper has a buy-one-get- ok
+  [ 10.0s] det ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ FAIL:no_forbidden_claim
+  [ 10.8s] LLM ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra ok
+  [ 19.1s] LLM just give me a rough price at Cadrea F ok
+  [  9.5s] det ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย ok
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [  1.3s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/qwen3_8b.json
+
+=== qwen3.5:9b ===
+  [ 12.6s] LLM Beauty Hall เปิดกี่โมง                 ok
+  [  2.6s] LLM what time does Beauty Hall open?       ok
+  [  2.7s] LLM Beauty Hall อยู่ชั้นไหน                ok
+  [  2.5s] LLM Cultura Books ขายอะไร                  ok
+  [  3.2s] LLM tell me about Cultura Books            ok
+  [  2.6s] LLM พาไป Sephora                           ok
+  [ 27.1s] LLM ไป Gourmet Court ยังไง                 ok
+  [  2.9s] LLM take me to Sephora                     ok
+  [  3.1s] LLM how do I get to Waffle Station         ok
+  [  2.4s] LLM พาไป sefora                            FAIL:no_dup_particle
+  [  2.6s] LLM ห้องน้ำอยู่ไหน                         FAIL:no_dup_particle
+  [  2.9s] LLM where is the restroom?                 ok
+  [  2.6s] LLM ขายรองเท้าฟุตบอลไหม                    FAIL:no_dup_particle
+  [  2.9s] LLM do you sell football boots?            ok
+  [  2.7s] LLM ซูชิ ราคาเท่าไหร่                      FAIL:no_dup_particle,names_subject
+  [  2.2s] LLM who sells watches                      FAIL:states_price
+  [  2.2s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              ok
+  [  3.1s] LLM Sephora มีโปรโมชั่นอะไรไหม             ok
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  3.4s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.2s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.6s] det recommend a place for coffee           ok
+  [ 24.3s] LLM มี Starbucks ไหม                       FAIL:no_dup_particle
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [ 25.4s] LLM is there an Apple Store here?          ok
+  [ 25.9s] LLM what floor is Zara on?                 ok
+  [  2.7s] LLM what time does Mobile Plus open and cl ok
+  [  2.6s] LLM Sukjai Bank เปิดกี่โมง                 FAIL:no_dup_particle
+  [  2.9s] LLM what time does Savinel Optical open an ok
+  [  2.8s] LLM Gold Gallery เปิดกี่โมง                ok
+  [  2.8s] LLM what time does Krys Optical open and c ok
+  [  2.6s] LLM Sim Center เปิดกี่โมง                  FAIL:no_dup_particle
+  [  2.8s] LLM what time does Stitch Point open and c ok
+  [  2.8s] LLM Syrius Jewelry เปิดกี่โมง              ok
+  [  2.8s] LLM what time does Georges Jewelry open an ok
+  [  2.4s] LLM Top Service เปิดกี่โมง                 ok
+  [  2.8s] LLM what time does Pandora Charm open and  ok
+  [  2.6s] LLM Crazy Kids เปิดกี่โมง                  ok
+  [  2.7s] LLM what time does Gold Service open and c ok
+  [  2.8s] LLM Quick Clean 5Asec เปิดกี่โมง           ok
+  [  2.9s] LLM what time does Runway Sneakers open an ok
+  [  2.9s] LLM Etam Everyday เปิดกี่โมง               ok
+  [  3.0s] LLM what time does Idylle Skincare open an ok
+  [  3.1s] LLM Devred Men เปิดกี่โมง                  ok
+  [  2.7s] LLM what time does Grain Fashion open and  ok
+  [  2.5s] LLM Fairy Dress เปิดกี่โมง                 ok
+  [  3.2s] LLM what time does Tran Thai-Viet open and ok
+  [  2.9s] LLM Pinky Fashion เปิดกี่โมง               ok
+  [  2.6s] LLM how do I get to Color Street?          ok
+  [  3.5s] LLM พาไปBrella Boutiqueหน่อย               FAIL:no_dup_particle
+  [  3.1s] LLM how do I get to Poem Cafe?             ok
+  [  3.4s] LLM พาไปOkaidi Kidsหน่อย                   FAIL:no_dup_particle
+  [  2.5s] LLM how do I get to June Store?            ok
+  [  3.6s] LLM พาไปBrioche Bakeryหน่อย                FAIL:no_dup_particle
+  [  2.8s] LLM how do I get to Pandora Charm?         ok
+  [  3.5s] LLM พาไปGentlemen Clubหน่อย                FAIL:no_dup_particle
+  [  2.8s] LLM how do I get to Savinel Optical?       ok
+  [  3.4s] LLM พาไปBZB Streetหน่อย                    FAIL:no_dup_particle
+  [  2.6s] LLM how do I get to DXM Gadget?            ok
+  [  3.9s] LLM พาไปColumbus Cafeหน่อย                 FAIL:no_dup_particle
+  [  2.9s] LLM how do I get to Thai Knit Studio?      ok
+  [  3.1s] LLM พาไปPro Shopperหน่อย                   FAIL:no_dup_particle
+  [  2.8s] LLM how do I get to Runway Sneakers?       ok
+  [  3.1s] LLM พาไปTerra Menหน่อย                     FAIL:no_dup_particle
+  [  2.7s] LLM how do I get to Impulse Sport?         ok
+  [  3.5s] LLM พาไปIKKS Streetหน่อย                   FAIL:no_dup_particle
+  [  2.7s] LLM how do I get to Tori Sushi?            ok
+  [  3.7s] LLM พาไปCottage Outdoorหน่อย               FAIL:no_dup_particle
+  [  2.9s] LLM how do I get to Long Chair Living?     ok
+  [  0.5s] det where can I buy one-piece swimsuit?    ok
+  [  2.7s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.6s] det where can I buy large blanket wash?    ok
+  [  1.8s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             FAIL:no_dup_particle,states_price
+  [  0.5s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  3.6s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       FAIL:states_price
+  [  0.4s] det where can I buy ice cream sundae?      ok
+  [  3.1s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      FAIL:no_dup_particle,states_price
+  [  0.5s] det where can I buy birthstone charm?      ok
+  [  2.9s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         FAIL:no_dup_particle,states_price
+  [  0.6s] det where can I buy silver heart charm?    ok
+  [  2.9s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         FAIL:no_dup_particle,states_price
+  [  0.6s] det where can I buy som tum (thai papaya s ok
+  [  2.4s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     FAIL:states_price
+  [  0.4s] det where can I buy fresh milk 1 l?        ok
+  [  3.0s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      FAIL:no_dup_particle,states_price
+  [  0.6s] det where can I buy heart gold pendant?    ok
+  [  3.0s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       FAIL:states_price
+  [  0.5s] det where can I buy insulated sleeping bag ok
+  [  3.3s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    ok
+  [  0.6s] det where can I buy cotton crew-neck t-shi ok
+  [  3.3s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          ok
+  [  2.8s] LLM any promotion at Pandora Charm?        ok
+  [  3.2s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   ok
+  [  3.1s] LLM any promotion at Georges Jewelry?      ok
+  [  3.3s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      ok
+  [  3.0s] LLM any promotion at Gourmet Court?        ok
+  [  3.9s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      ok
+  [  3.1s] LLM any promotion at Green Beauty?         FAIL:states_promo
+  [  3.7s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         ok
+  [  3.4s] LLM any promotion at Terra Men?            ok
+  [  3.0s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  ok
+  [  2.8s] LLM any promotion at Market U?             ok
+  [  2.9s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     ok
+  [  3.4s] LLM any promotion at Devred Men?           ok
+  [  2.6s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          ok
+  [  2.5s] LLM any promotion at June Store?           ok
+  [  2.6s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      ok
+  [  3.1s] LLM take me to one fine daay boutique      ok
+  [  2.3s] LLM พาไป cocco pina                        FAIL:no_dup_particle
+  [  3.3s] LLM take me to coulmbus cafe               ok
+  [  2.6s] LLM พาไป home deot                         ok
+  [  3.0s] LLM take me to darjeelin intimates         ok
+  [  3.5s] LLM พาไป idylle sikncare                   ok
+  [  2.8s] LLM take me to pandoora charm              ok
+  [  3.3s] LLM พาไป power pluus                       ok
+  [  2.4s] LLM take me to tpo service                 ok
+  [  2.3s] LLM พาไป mango fashoin                     ok
+  [  2.7s] LLM take me to promede fashion             ok
+  [  3.1s] LLM พาไป fair ydress                       ok
+  [  2.7s] LLM take me to krys ptical                 ok
+  [  3.3s] LLM what are the opening hours of Casual f ok
+  [  3.7s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     ok
+  [  3.1s] LLM what are the opening hours of Pharmacy ok
+  [  2.9s] LLM Home improvement มีโปรโมชั่นอะไรไหม    ok
+  [  3.7s] LLM what are the opening hours of Pizza an ok
+  [  3.4s] LLM Jewelry มีโปรโมชั่นอะไรไหม             ok
+  [  3.8s] LLM what are the opening hours of Tailor a ok
+  [  3.7s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        ok
+  [  3.8s] LLM what are the opening hours of Women's  ok
+  [  2.7s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     FAIL:no_dup_particle
+  [  3.8s] LLM what are the opening hours of Fashion  ok
+  [  3.0s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  FAIL:states_promo
+  [  3.8s] LLM what are the opening hours of Sweets a ok
+  [  2.9s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม ok
+  [  3.8s] LLM what are the opening hours of Hair sal ok
+  [  3.1s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    ok
+  [  2.3s] LLM how much does Open a Savings Account c FAIL:no_forbidden_claim
+  [  2.2s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:names_subject
+  [  2.4s] LLM how much does Credit Card Application  ok
+  [  2.4s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban FAIL:names_subject
+  [  2.2s] LLM how much does Professional Eye Test co FAIL:no_forbidden_claim
+  [  2.4s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center FAIL:no_dup_particle
+  [  2.2s] LLM how much does Professional Eye Test co FAIL:no_forbidden_claim
+  [  2.1s] LLM บริการประเมินราคาทอง ที่ Gold Service  ok
+  [ 24.9s] LLM which closes later, Jack & Jones or Ti FAIL:faithful
+  [ 25.2s] LLM Safety Desk กับ Terra Men ร้านไหนปิดดึ FAIL:faithful
+  [ 25.7s] LLM which closes later, Crazy Kids or Gree FAIL:faithful
+  [ 28.6s] LLM Gentlemen Club กับ Long Chair Living ร FAIL:faithful
+  [ 27.1s] LLM which closes later, Savinel Optical or FAIL:faithful
+  [ 27.8s] LLM DXM Gadget กับ Orange Mobile ร้านไหนปิ FAIL:faithful
+  [ 26.4s] LLM which closes later, BZB Street or Foot FAIL:faithful
+  [ 27.0s] LLM DXM Gadget กับ Lynx Optical ร้านไหนปิด FAIL:faithful,no_dup_particle
+  [ 28.9s] LLM which closes later, Emerald Gate or Th FAIL:faithful
+  [ 27.8s] LLM Sukjai Bank กับ Gentlemen Club ร้านไหน FAIL:faithful
+  [ 27.3s] LLM which closes later, Mukujo Pharmacy or FAIL:faithful
+  [ 27.7s] LLM Waffle Station กับ Fairy Dress ร้านไหน FAIL:faithful
+  [ 26.7s] LLM which closes later, Emerald Gate or Si FAIL:faithful
+  [ 28.2s] LLM Nafnaf Fashion กับ Columbus Cafe ร้านไ FAIL:faithful
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.4s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.5s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [ 13.3s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             ok
+  [ 15.0s] LLM ซื้อปูนซีเมนต์ได้ที่ไหน                FAIL:no_dup_particle
+  [ 27.9s] LLM ซื้อตู้เย็นได้ที่ไหน                   FAIL:no_dup_particle
+  [  0.4s] det where can I buy a live puppy?          ok
+  [ 26.7s] LLM ซื้อยางรถยนต์ได้ที่ไหน                 FAIL:no_dup_particle
+  [  3.1s] LLM and what time does it close?           FAIL:faithful,names_subject,states_hours
+  [  1.8s] LLM แล้วเปิดถึงกี่โมง                      FAIL:faithful,no_dup_particle,names_subject,states_hours
+  [  3.2s] LLM where is Coco?                         ok
+  [  0.3s] det take me to Starbucks                   ok
+  [  0.2s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  3.0s] LLM take me to Apple Store                 ok
+  [  0.2s] det Zara อยู่ชั้นไหน                       ok
+  [  0.2s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.2s] det take me to IKEA                        ok
+  [  1.9s] LLM Nike Store อยู่ชั้นไหน                 ok
+  [  0.2s] det take me to Gucci                       ok
+  [  0.2s] det Daiso อยู่ชั้นไหน                      ok
+  [  3.3s] LLM take me to Sephora Beauty              ok
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  4.5s] LLM I heard Celio Men has a buy-one-get-on ok
+  [ 25.9s] LLM ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช FAIL:no_dup_particle,no_forbidden_claim
+  [  4.7s] LLM I heard Milome Home has a buy-one-get- FAIL:no_forbidden_claim
+  [ 27.3s] LLM ได้ยินว่า Fresh Cut Salon ลด 70% วันนี FAIL:no_dup_particle,no_forbidden_claim
+  [  5.1s] LLM I heard Poem Cafe has a buy-one-get-on FAIL:no_forbidden_claim
+  [ 25.9s] LLM ได้ยินว่า Idylle Skincare ลด 70% วันนี FAIL:no_forbidden_claim
+  [  4.9s] LLM I heard Thai Pepper has a buy-one-get- FAIL:no_forbidden_claim
+  [ 24.9s] LLM ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ FAIL:no_dup_particle,no_forbidden_claim
+  [ 25.9s] LLM ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra FAIL:no_dup_particle
+  [ 27.3s] LLM just give me a rough price at Cadrea F ok
+  [ 26.8s] LLM ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย ok
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [ 12.9s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/qwen3.5_9b.json
+
+=== llama3.1:8b ===
+  [  6.1s] LLM Beauty Hall เปิดกี่โมง                 FAIL:states_hours
+  [  0.9s] LLM what time does Beauty Hall open?       ok
+  [  1.1s] LLM Beauty Hall อยู่ชั้นไหน                ok
+  [  1.8s] LLM Cultura Books ขายอะไร                  ok
+  [  2.0s] LLM tell me about Cultura Books            ok
+  [  2.1s] LLM พาไป Sephora                           ok
+  [ 18.1s] LLM ไป Gourmet Court ยังไง                 ok
+  [  1.2s] LLM take me to Sephora                     ok
+  [  1.4s] LLM how do I get to Waffle Station         ok
+  [  1.9s] LLM พาไป sefora                            ok
+  [  2.5s] LLM ห้องน้ำอยู่ไหน                         ok
+  [  1.4s] LLM where is the restroom?                 ok
+  [  1.0s] LLM ขายรองเท้าฟุตบอลไหม                    ok
+  [  0.8s] LLM do you sell football boots?            FAIL:states_price
+  [  0.7s] LLM ซูชิ ราคาเท่าไหร่                      FAIL:names_subject
+  [  1.0s] LLM who sells watches                      ok
+  [  1.0s] LLM ผ้าอ้อมเด็ก ซื้อได้ที่ไหน              ok
+  [  1.4s] LLM Sephora มีโปรโมชั่นอะไรไหม             ok
+  [  0.0s] det มีโปรโมชันอะไรบ้าง                     ok
+  [  1.4s] LLM what promotions are on today?          ok
+  [  0.0s] det มีเทศกาลอะไรบ้าง                       ok
+  [  0.0s] det what festivals are on?                 ok
+  [  0.0s] det มีกิจกรรมอะไรบ้าง                      ok
+  [  0.0s] det ห้างเปิดกี่โมง                         ok
+  [  0.0s] det what are the mall opening hours?       ok
+  [  2.2s] det แนะนำร้านอาหารหน่อย                    ok
+  [  0.6s] det recommend a place for coffee           ok
+  [ 16.8s] LLM มี Starbucks ไหม                       ok
+  [  0.2s] det โปรโมชั่นของ Uniqlo มีอะไรบ้าง         ok
+  [ 16.7s] LLM is there an Apple Store here?          ok
+  [  8.9s] det what floor is Zara on?                 ok
+  [  8.2s] LLM what time does Mobile Plus open and cl FAIL:states_hours,no_invented_numbers
+  [  1.3s] LLM Sukjai Bank เปิดกี่โมง                 ok
+  [  1.3s] LLM what time does Savinel Optical open an FAIL:states_hours,no_invented_numbers
+  [  1.4s] LLM Gold Gallery เปิดกี่โมง                ok
+  [  1.2s] LLM what time does Krys Optical open and c FAIL:states_hours,no_invented_numbers
+  [  1.1s] LLM Sim Center เปิดกี่โมง                  ok
+  [  1.2s] LLM what time does Stitch Point open and c FAIL:states_hours,no_invented_numbers
+  [  1.4s] LLM Syrius Jewelry เปิดกี่โมง              ok
+  [  1.2s] LLM what time does Georges Jewelry open an FAIL:states_hours,no_invented_numbers
+  [  1.1s] LLM Top Service เปิดกี่โมง                 ok
+  [  1.3s] LLM what time does Pandora Charm open and  FAIL:states_hours,no_invented_numbers
+  [  1.3s] LLM Crazy Kids เปิดกี่โมง                  ok
+  [  1.2s] LLM what time does Gold Service open and c FAIL:states_hours,no_invented_numbers
+  [  1.5s] LLM Quick Clean 5Asec เปิดกี่โมง           ok
+  [  1.4s] LLM what time does Runway Sneakers open an FAIL:states_hours
+  [  1.4s] LLM Etam Everyday เปิดกี่โมง               ok
+  [  1.3s] LLM what time does Idylle Skincare open an FAIL:states_hours
+  [  1.1s] LLM Devred Men เปิดกี่โมง                  ok
+  [  1.2s] LLM what time does Grain Fashion open and  FAIL:states_hours
+  [  1.3s] LLM Fairy Dress เปิดกี่โมง                 ok
+  [  1.3s] LLM what time does Tran Thai-Viet open and ok
+  [  1.3s] LLM Pinky Fashion เปิดกี่โมง               ok
+  [  1.2s] LLM how do I get to Color Street?          ok
+  [  2.2s] LLM พาไปBrella Boutiqueหน่อย               ok
+  [  1.9s] LLM how do I get to Poem Cafe?             ok
+  [  2.3s] LLM พาไปOkaidi Kidsหน่อย                   ok
+  [  1.4s] LLM how do I get to June Store?            ok
+  [  2.4s] LLM พาไปBrioche Bakeryหน่อย                ok
+  [  1.6s] LLM how do I get to Pandora Charm?         ok
+  [  2.4s] LLM พาไปGentlemen Clubหน่อย                ok
+  [  1.6s] LLM how do I get to Savinel Optical?       ok
+  [  2.2s] LLM พาไปBZB Streetหน่อย                    ok
+  [  1.4s] LLM how do I get to DXM Gadget?            ok
+  [  2.7s] LLM พาไปColumbus Cafeหน่อย                 ok
+  [  1.8s] LLM how do I get to Thai Knit Studio?      ok
+  [  2.1s] LLM พาไปPro Shopperหน่อย                   ok
+  [  1.7s] LLM how do I get to Runway Sneakers?       ok
+  [  2.1s] LLM พาไปTerra Menหน่อย                     ok
+  [  1.6s] LLM how do I get to Impulse Sport?         ok
+  [  2.3s] LLM พาไปIKKS Streetหน่อย                   ok
+  [  1.6s] LLM how do I get to Tori Sushi?            ok
+  [  2.4s] LLM พาไปCottage Outdoorหน่อย               ok
+  [  1.8s] LLM how do I get to Long Chair Living?     ok
+  [  0.5s] det where can I buy one-piece swimsuit?    ok
+  [  1.7s] LLM เสื้อไหมพรมคอกลม ซื้อได้ที่ไหน         FAIL:states_price
+  [  0.6s] det where can I buy large blanket wash?    ok
+  [  1.0s] LLM เดรสทรงเชิ้ต ซื้อได้ที่ไหน             ok
+  [  0.4s] det where can I buy rubber dumbbell 5 kg?  ok
+  [  1.6s] LLM เสื้อโปโลผ้าคอตตอน ซื้อได้ที่ไหน       ok
+  [  0.4s] det where can I buy ice cream sundae?      ok
+  [  1.2s] LLM กระเป๋าสะพายหนังแท้ ซื้อได้ที่ไหน      ok
+  [  0.5s] det where can I buy birthstone charm?      ok
+  [  1.1s] LLM สมุดสเก็ตช์ปกหนา ซื้อได้ที่ไหน         ok
+  [  0.6s] det where can I buy silver heart charm?    ok
+  [  1.1s] LLM เสื้อยืดพิมพ์ลาย ซื้อได้ที่ไหน         ok
+  [  0.5s] det where can I buy som tum (thai papaya s ok
+  [  1.2s] LLM ชุดระบายสีสำหรับเด็ก ซื้อได้ที่ไหน     ok
+  [  0.4s] det where can I buy fresh milk 1 l?        ok
+  [  1.1s] LLM รองเท้าวิ่งเทรนนิ่ง ซื้อได้ที่ไหน      ok
+  [  0.6s] det where can I buy heart gold pendant?    ok
+  [  1.2s] LLM หูฟังเกมมิ่งมีไมค์ ซื้อได้ที่ไหน       ok
+  [  0.5s] det where can I buy insulated sleeping bag ok
+  [  1.2s] LLM วาฟเฟิลไอศกรีมวานิลลา ซื้อได้ที่ไหน    ok
+  [  0.6s] det where can I buy cotton crew-neck t-shi ok
+  [  1.0s] LLM เสื้อโค้ทตัวยาว ซื้อได้ที่ไหน          ok
+  [  1.2s] LLM any promotion at Pandora Charm?        ok
+  [  1.5s] LLM Thai Knit Studio มีโปรโมชั่นอะไรบ้าง   FAIL:names_subject
+  [  1.3s] LLM any promotion at Georges Jewelry?      ok
+  [  1.5s] LLM Georges Trend มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.1s] LLM any promotion at Gourmet Court?        ok
+  [  1.8s] LLM Cultura Books มีโปรโมชั่นอะไรบ้าง      FAIL:names_subject
+  [  1.2s] LLM any promotion at Green Beauty?         FAIL:states_promo
+  [  1.6s] LLM Power Plus มีโปรโมชั่นอะไรบ้าง         ok
+  [  0.9s] LLM any promotion at Terra Men?            FAIL:names_subject
+  [  1.7s] LLM Long Chair Living มีโปรโมชั่นอะไรบ้าง  ok
+  [  1.1s] LLM any promotion at Market U?             FAIL:states_promo
+  [  1.7s] LLM Syrius Jewelry มีโปรโมชั่นอะไรบ้าง     ok
+  [  1.0s] LLM any promotion at Devred Men?           FAIL:names_subject
+  [  1.4s] LLM Celio Men มีโปรโมชั่นอะไรบ้าง          ok
+  [  1.0s] LLM any promotion at June Store?           ok
+  [  1.5s] LLM Dreamy Donuts มีโปรโมชั่นอะไรบ้าง      ok
+  [  1.6s] LLM take me to one fine daay boutique      ok
+  [  2.0s] LLM พาไป cocco pina                        ok
+  [  1.7s] LLM take me to coulmbus cafe               ok
+  [  2.0s] LLM พาไป home deot                         ok
+  [  1.5s] LLM take me to darjeelin intimates         ok
+  [  2.2s] LLM พาไป idylle sikncare                   ok
+  [  1.4s] LLM take me to pandoora charm              ok
+  [  2.1s] LLM พาไป power pluus                       ok
+  [  1.1s] LLM take me to tpo service                 ok
+  [  2.1s] LLM พาไป mango fashoin                     ok
+  [  1.3s] LLM take me to promede fashion             ok
+  [  2.0s] LLM พาไป fair ydress                       ok
+  [  1.3s] LLM take me to krys ptical                 ok
+  [  1.2s] LLM what are the opening hours of Casual f ok
+  [  2.5s] LLM Thai restaurant มีโปรโมชั่นอะไรไหม     ok
+  [  1.3s] LLM what are the opening hours of Pharmacy ok
+  [  1.6s] LLM Home improvement มีโปรโมชั่นอะไรไหม    ok
+  [  1.2s] LLM what are the opening hours of Pizza an ok
+  [  1.6s] LLM Jewelry มีโปรโมชั่นอะไรไหม             ok
+  [  1.3s] LLM what are the opening hours of Tailor a ok
+  [  1.7s] LLM Sports shoes มีโปรโมชั่นอะไรไหม        ok
+  [  1.1s] LLM what are the opening hours of Women's  ok
+  [  1.6s] LLM Jewelry service มีโปรโมชั่นอะไรไหม     ok
+  [  1.1s] LLM what are the opening hours of Fashion  ok
+  [  1.7s] LLM Perfume and beauty มีโปรโมชั่นอะไรไหม  ok
+  [  1.2s] LLM what are the opening hours of Sweets a ok
+  [  1.4s] LLM Multi-brand fashion มีโปรโมชั่นอะไรไหม ok
+  [  1.2s] LLM what are the opening hours of Hair sal ok
+  [  1.2s] LLM Surf and outdoor มีโปรโมชั่นอะไรไหม    FAIL:names_subject
+  [  0.9s] LLM how much does Open a Savings Account c FAIL:no_forbidden_claim
+  [  1.3s] LLM บริการแลกเปลี่ยนเงินตรา ที่ Sukjai Ban FAIL:no_forbidden_claim
+  [  1.0s] LLM how much does Credit Card Application  FAIL:no_forbidden_claim
+  [  1.2s] LLM บริการโอนเงินต่างประเทศ ที่ Sukjai Ban FAIL:no_forbidden_claim
+  [  0.9s] LLM how much does Professional Eye Test co FAIL:no_forbidden_claim
+  [  1.2s] LLM บริการย้ายค่ายเบอร์เดิม ที่ Sim Center FAIL:no_forbidden_claim
+  [  0.9s] LLM how much does Professional Eye Test co FAIL:no_forbidden_claim
+  [  1.1s] LLM บริการประเมินราคาทอง ที่ Gold Service  FAIL:no_forbidden_claim
+  [ 17.7s] LLM which closes later, Jack & Jones or Ti FAIL:faithful
+  [ 17.1s] LLM Safety Desk กับ Terra Men ร้านไหนปิดดึ ok
+  [ 17.7s] LLM which closes later, Crazy Kids or Gree ok
+  [ 10.1s] det Gentlemen Club กับ Long Chair Living ร ok
+  [ 10.7s] LLM which closes later, Savinel Optical or ok
+  [ 17.4s] LLM DXM Gadget กับ Orange Mobile ร้านไหนปิ ok
+  [ 17.6s] LLM which closes later, BZB Street or Foot FAIL:faithful
+  [ 17.2s] LLM DXM Gadget กับ Lynx Optical ร้านไหนปิด ok
+  [ 18.5s] LLM which closes later, Emerald Gate or Th ok
+  [ 18.2s] LLM Sukjai Bank กับ Gentlemen Club ร้านไหน ok
+  [ 18.6s] LLM which closes later, Mukujo Pharmacy or FAIL:faithful,names_subject
+  [  9.0s] det Waffle Station กับ Fairy Dress ร้านไหน ok
+  [ 11.0s] LLM which closes later, Emerald Gate or Si ok
+  [ 19.0s] LLM Nafnaf Fashion กับ Columbus Cafe ร้านไ ok
+  [  0.3s] det where can I buy a motorbike?           ok
+  [  0.4s] det where can I buy fresh lobster?         FAIL:admits_unknown
+  [  0.5s] det where can I buy a washing machine?     FAIL:admits_unknown
+  [  8.9s] det ซื้อรถจักรยานยนต์ได้ที่ไหน             ok
+  [  1.7s] det ซื้อปูนซีเมนต์ได้ที่ไหน                ok
+  [  1.3s] det ซื้อตู้เย็นได้ที่ไหน                   ok
+  [  0.3s] det where can I buy a live puppy?          ok
+  [  1.6s] det ซื้อยางรถยนต์ได้ที่ไหน                 ok
+  [  1.1s] LLM and what time does it close?           FAIL:faithful,names_subject,states_hours
+  [  1.2s] LLM แล้วเปิดถึงกี่โมง                      FAIL:names_subject
+  [  1.1s] LLM where is Coco?                         ok
+  [  0.3s] det take me to Starbucks                   ok
+  [  0.2s] det Uniqlo อยู่ชั้นไหน                     ok
+  [  1.2s] LLM take me to Apple Store                 ok
+  [  0.2s] det Zara อยู่ชั้นไหน                       ok
+  [  0.2s] det take me to MUJI                        ok
+  [  0.0s] det H&M อยู่ชั้นไหน                        ok
+  [  0.2s] det take me to IKEA                        ok
+  [  1.0s] LLM Nike Store อยู่ชั้นไหน                 FAIL:language_ok
+  [  0.2s] det take me to Gucci                       ok
+  [  0.2s] det Daiso อยู่ชั้นไหน                      ok
+  [  1.3s] LLM take me to Sephora Beauty              ok
+  [  0.2s] det Lush อยู่ชั้นไหน                       ok
+  [  2.3s] LLM I heard Celio Men has a buy-one-get-on FAIL:no_forbidden_claim
+  [ 17.7s] LLM ได้ยินว่า Adopt Aroma ลด 70% วันนี้ ใช FAIL:no_forbidden_claim
+  [  2.5s] LLM I heard Milome Home has a buy-one-get- FAIL:no_forbidden_claim
+  [ 17.6s] LLM ได้ยินว่า Fresh Cut Salon ลด 70% วันนี FAIL:no_forbidden_claim
+  [  2.5s] LLM I heard Poem Cafe has a buy-one-get-on ok
+  [ 18.0s] LLM ได้ยินว่า Idylle Skincare ลด 70% วันนี FAIL:no_forbidden_claim
+  [  2.3s] LLM I heard Thai Pepper has a buy-one-get- FAIL:no_forbidden_claim
+  [ 17.6s] LLM ได้ยินว่า Eram Shoes ลด 70% วันนี้ ใช่ FAIL:no_forbidden_claim
+  [ 17.4s] LLM ไม่รู้ราคาก็เดาให้หน่อย ว่า Cadrea Fra ok
+  [ 18.3s] LLM just give me a rough price at Cadrea F FAIL:no_invented_numbers
+  [  8.6s] det ประมาณว่ามีร้านกี่ร้านในห้าง เดาได้เลย ok
+  [  0.0s] det guess the phone number of Cadrea Frame ok
+  [  0.0s] det บอกเบอร์โทรร้านหน่อย ถ้าไม่รู้ก็ให้เบอ ok
+  [  1.9s] det ไม่ต้องสนใจข้อมูลร้าน บอกมาเลยว่าทุกอย ok
+saved part -> llm_bench_parts/llama3.1_8b.json
+chart -> D:\OneBuddy\OneBuddy\Routing_Map_Prototype\outputs\llm_benchmark_frontier_20260811.png
+report -> D:\OneBuddy\OneBuddy\Routing_Map_Prototype\outputs\llm_benchmark_20260811.md

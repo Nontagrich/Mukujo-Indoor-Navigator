@@ -1,0 +1,398 @@
+[
+  {
+    "engine": "F5-TTS-THAI (th)",
+    "sentences": 10,
+    "failures": 0,
+    "conversational_failures": 0,
+    "conversational_rate": 0.0,
+    "conversational_examples": [],
+    "cold_s": 2.77,
+    "warm_median_s": 2.11,
+    "warm_p95_s": 2.43,
+    "rtf_median": 0.43,
+    "cer_median": 0.153,
+    "cer_worst": 0.484,
+    "term_survival": 0.6,
+    "rows": [
+      {
+        "text": "บิวตี้ ฮอลล์ เปิดทุกวันตั้งแต่ 10:00 ถึง 22:00 ครับ",
+        "ok": true,
+        "seconds": 2.77,
+        "audio_s": 5.61,
+        "transcript": "Beauty Hall เปิดทุกวันตั้งแต่ 10 น. ถึง 22 น. ครับ",
+        "cer": 0.349,
+        "terms": {
+          "10": true,
+          "22": true
+        }
+      },
+      {
+        "text": "นี่คือเส้นทางไปยัง Waffle Station ครับ ใช้เวลาเดินประมาณ 1 นาที",
+        "ok": true,
+        "seconds": 2.12,
+        "audio_s": 5.26,
+        "transcript": "นี่คือเส้นทางไปยัง Waffle Station ครับ ใช้เวลาเดินประมาณ 1 นาที",
+        "cer": 0.0,
+        "terms": {
+          "Waffle Station": true
+        }
+      },
+      {
+        "text": "ดูแผนที่ด้านบน หรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+        "ok": true,
+        "seconds": 2.15,
+        "audio_s": 5.49,
+        "transcript": "ดูแผ่นที่ด้านบนหรือสแกนกูโคดเพื่อนำทางบนมือถือได้เลยครับ",
+        "cer": 0.071,
+        "terms": {}
+      },
+      {
+        "text": "ห้องน้ำที่ใกล้ที่สุดอยู่ที่โซน B ชั้น G ครับ",
+        "ok": true,
+        "seconds": 1.87,
+        "audio_s": 3.96,
+        "transcript": "ห้องน้ำที่ใกล้ที่สุดอยู่ที่โซนปี ฉันเช็คครับ",
+        "cer": 0.2,
+        "terms": {
+          "G": false
+        }
+      },
+      {
+        "text": "ร้าน Adopt Aroma อยู่โซน B ชั้น G ครับ",
+        "ok": true,
+        "seconds": 1.68,
+        "audio_s": 2.71,
+        "transcript": "ร้านอดอตอโรมาอยู่โซนดีชั้นใช่ครับ",
+        "cer": 0.484,
+        "terms": {
+          "Adopt Aroma": false
+        }
+      },
+      {
+        "text": "แนะนำร้านอาหารไทยชื่อ Thai Pepper อยู่โซน B ครับ",
+        "ok": true,
+        "seconds": 1.79,
+        "audio_s": 3.78,
+        "transcript": "แนะนำร้านอาหารไทยชื่อต่อยแพประอยู่โซนปีครับ",
+        "cer": 0.279,
+        "terms": {
+          "Thai Pepper": false
+        }
+      },
+      {
+        "text": "มีโปรโมชันทดลองสินค้าใหม่และรับห่อของขวัญฟรีครับ",
+        "ok": true,
+        "seconds": 2.11,
+        "audio_s": 4.79,
+        "transcript": "มีโปรโมชั่นทดลองสินค้าใหม่ และรับหอของขวันฟรีครับ",
+        "cer": 0.062,
+        "terms": {}
+      },
+      {
+        "text": "วันนี้มีกิจกรรมเวิร์กช็อปเวลา 14:30 ที่ลานกิจกรรมชั้น G ครับ",
+        "ok": true,
+        "seconds": 2.43,
+        "audio_s": 7.09,
+        "transcript": "วันนี้มีกิจกรรมเวิร์กช้อปเวลา 14 น.30 น.ที่ลานกิจกรรมชั้นจะครับ",
+        "cer": 0.091,
+        "terms": {
+          "14": true,
+          "30": true
+        }
+      },
+      {
+        "text": "เดินตรงไปประมาณ 80 เมตร แล้วเลี้ยวซ้ายที่น้ำพุครับ",
+        "ok": true,
+        "seconds": 1.93,
+        "audio_s": 4.54,
+        "transcript": "เดินตรงไปประมาณ 80 เมตร แล้วเหลียวซ้ายที่น้ำผู้ครับ",
+        "cer": 0.106,
+        "terms": {
+          "80": true
+        }
+      },
+      {
+        "text": "สวัสดีครับ ผม Mukujo ผู้ช่วยประจำห้าง Grand Quartier ครับ ถามเส้นทาง ร้านค้า หรือโปรโมชันได้เลยครับ",
+        "ok": true,
+        "seconds": 2.69,
+        "audio_s": 8.46,
+        "transcript": "สวัสดีครับ ผมมุกุโจ่ ผู้ช่วยประจำห้างร่างโคเทียครับ ถามเส้นทางร้านค้า หรือโปรโมชันได้เลยครับ",
+        "cer": 0.222,
+        "terms": {
+          "Grand Quartier": false
+        }
+      }
+    ]
+  },
+  {
+    "engine": "Kokoro-82M (en)",
+    "sentences": 10,
+    "failures": 0,
+    "conversational_failures": 0,
+    "conversational_rate": 0.0,
+    "conversational_examples": [],
+    "cold_s": 2.91,
+    "warm_median_s": 1.11,
+    "warm_p95_s": 1.5,
+    "rtf_median": 0.3,
+    "cer_median": 0.0,
+    "cer_worst": 0.025,
+    "term_survival": 0.917,
+    "rows": [
+      {
+        "text": "Beauty Hall is open every day from 10 AM to 10 PM.",
+        "ok": true,
+        "seconds": 2.91,
+        "audio_s": 3.99,
+        "transcript": "Beauty Hall is open every day from 10 a.m. to 10 p.m.",
+        "cer": 0.0,
+        "terms": {
+          "Beauty Hall": true,
+          "10": true
+        }
+      },
+      {
+        "text": "Here's the route to Waffle Station, about a one minute walk.",
+        "ok": true,
+        "seconds": 1.11,
+        "audio_s": 3.71,
+        "transcript": "Here's the route to Waffle Station, about a one-minute walk.",
+        "cer": 0.0,
+        "terms": {
+          "Waffle Station": true
+        }
+      },
+      {
+        "text": "Check the map above, or scan the QR code to take the directions with you.",
+        "ok": true,
+        "seconds": 1.5,
+        "audio_s": 4.84,
+        "transcript": "Check the map above or scan the QR code to take the directions with you.",
+        "cer": 0.0,
+        "terms": {
+          "QR": true
+        }
+      },
+      {
+        "text": "The nearest restroom is in Zone B on the ground floor.",
+        "ok": true,
+        "seconds": 1.04,
+        "audio_s": 3.43,
+        "transcript": "The nearest restroom is in Zone B on the ground floor.",
+        "cer": 0.0,
+        "terms": {
+          "Zone B": true
+        }
+      },
+      {
+        "text": "Adopt Aroma is in Zone B on the ground floor.",
+        "ok": true,
+        "seconds": 1.0,
+        "audio_s": 3.29,
+        "transcript": "Adopt Aroma is in Zone B on the ground floor.",
+        "cer": 0.0,
+        "terms": {
+          "Adopt Aroma": true
+        }
+      },
+      {
+        "text": "I'd suggest Thai Pepper, a Thai restaurant in Zone B.",
+        "ok": true,
+        "seconds": 1.06,
+        "audio_s": 3.65,
+        "transcript": "I'd suggest Thai Pepper, a Thai restaurant in Zone B.",
+        "cer": 0.0,
+        "terms": {
+          "Thai Pepper": true,
+          "Zone B": true
+        }
+      },
+      {
+        "text": "There is a free gift wrapping promotion today.",
+        "ok": true,
+        "seconds": 0.91,
+        "audio_s": 2.65,
+        "transcript": "There is a free gift wrapping promotion today.",
+        "cer": 0.0,
+        "terms": {}
+      },
+      {
+        "text": "Today's workshop starts at 2:30 PM at the ground floor event space.",
+        "ok": true,
+        "seconds": 1.42,
+        "audio_s": 4.69,
+        "transcript": "Today's workshop starts at 2.30 p.m. at the ground floor event space.",
+        "cer": 0.0,
+        "terms": {
+          "2:30": true
+        }
+      },
+      {
+        "text": "Walk straight for about 80 meters, then turn left at the fountain.",
+        "ok": true,
+        "seconds": 1.23,
+        "audio_s": 3.99,
+        "transcript": "Walk straight for about 80 meters, then turn left at the fountain.",
+        "cer": 0.0,
+        "terms": {
+          "80": true
+        }
+      },
+      {
+        "text": "Hi, I'm Mukujo, the assistant for Grand Quartier. Ask me about directions, shops, or today's promotions.",
+        "ok": true,
+        "seconds": 2.17,
+        "audio_s": 7.32,
+        "transcript": "Hi, I'm Myuk Yujo, the assistant for Grand Quartier. Ask me about directions, shops, or today's promotions.",
+        "cer": 0.025,
+        "terms": {
+          "Mukujo": false,
+          "Grand Quartier": true
+        }
+      }
+    ]
+  },
+  {
+    "engine": "openai/gpt-audio-mini (th, cloud)",
+    "sentences": 10,
+    "failures": 0,
+    "conversational_failures": 3,
+    "conversational_rate": 0.3,
+    "conversational_examples": [
+      {
+        "text": "แนะนำร้านอาหารไทยชื่อ Thai Pepper อยู่โซน B ครับ",
+        "heard": "แน่นอนครับ ร้านอาหารไทยชื่อ Thai Pepper อยู่โซน B เป็นร้านที่นีเมนูหลากหลาย รสชาติจัดจ้าน พนักนานบริการดี ถ้าอยากลิ้มลองอาหารไทยแท้ ๆ ลองไปที่นั่นได้เลยครับ",
+        "cer": 2.419
+      },
+      {
+        "text": "มีโปรโมชันทดลองสินค้าใหม่และรับห่อของขวัญฟรีครับ",
+        "heard": "แน่นอน ตอนนี้เรามีโปรโมชั่นทดลองสินค้าใหม่ และยังรับหาของขวันฟรีอีกด้วยครับ ถ้าสนใจ อยากให้แนะนำอะไรเพิ่มเติมไหมครับ",
+        "cer": 1.417
+      },
+      {
+        "text": "วันนี้มีกิจกรรมเวิร์กช็อปเวลา 14:30 ที่ลานกิจกรรมชั้น G ครับ",
+        "heard": "ได้เลยครับ วันนี้มีกิจกรรมเลิกชอบเวลา 64-30 นาลิกา ที่ลายนกิจกรรมชั้น G ถ้าต้องการข้อโมนเครื่มเติม สามารถบอกได้นะครับ",
+        "cer": 1.145
+      }
+    ],
+    "cold_s": 2.17,
+    "warm_median_s": 2.3,
+    "warm_p95_s": 2.53,
+    "rtf_median": 0.33,
+    "cer_median": 0.412,
+    "cer_worst": 2.419,
+    "term_survival": 0.9,
+    "rows": [
+      {
+        "text": "บิวตี้ ฮอลล์ เปิดทุกวันตั้งแต่ 10:00 ถึง 22:00 ครับ",
+        "ok": true,
+        "seconds": 2.17,
+        "audio_s": 4.4,
+        "transcript": "Beauty Hall เปิดทุกวันตั้งแต่ 10 มงถึง 22 โสนครับ",
+        "cer": 0.372,
+        "terms": {
+          "10": true,
+          "22": true
+        }
+      },
+      {
+        "text": "นี่คือเส้นทางไปยัง Waffle Station ครับ ใช้เวลาเดินประมาณ 1 นาที",
+        "ok": true,
+        "seconds": 1.84,
+        "audio_s": 5.5,
+        "transcript": "นี่คือสิ้นทางไปอย่าง Waffle Station ครับ ใช้เวลาเดินประมาณ 1 นาที",
+        "cer": 0.088,
+        "terms": {
+          "Waffle Station": true
+        }
+      },
+      {
+        "text": "ดูแผนที่ด้านบน หรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+        "ok": true,
+        "seconds": 2.3,
+        "audio_s": 6.7,
+        "transcript": "ได้เลยครับ คุณสามารถดูแผนที่ด้านบน ตรงสแกน QR Code เพื่อนำทางบนมือถือได้เลยนะครับ",
+        "cer": 0.5,
+        "terms": {}
+      },
+      {
+        "text": "ห้องน้ำที่ใกล้ที่สุดอยู่ที่โซน B ชั้น G ครับ",
+        "ok": true,
+        "seconds": 1.85,
+        "audio_s": 3.75,
+        "transcript": "ห้องแน้มที่ใกล้ที่สุดอยู่ที่โซน B ชั้น G ครับ",
+        "cer": 0.05,
+        "terms": {
+          "G": true
+        }
+      },
+      {
+        "text": "ร้าน Adopt Aroma อยู่โซน B ชั้น G ครับ",
+        "ok": true,
+        "seconds": 1.73,
+        "audio_s": 4.5,
+        "transcript": "ได้นะครับ ร้าน Adopt Aroma อยู่โซน B ชั้นทีค่ะ",
+        "cer": 0.452,
+        "terms": {
+          "Adopt Aroma": true
+        }
+      },
+      {
+        "text": "แนะนำร้านอาหารไทยชื่อ Thai Pepper อยู่โซน B ครับ",
+        "ok": true,
+        "seconds": 2.53,
+        "audio_s": 11.1,
+        "transcript": "แน่นอนครับ ร้านอาหารไทยชื่อ Thai Pepper อยู่โซน B เป็นร้านที่นีเมนูหลากหลาย รสชาติจัดจ้าน พนักนานบริการดี ถ้าอยากลิ้มลองอาหารไทยแท้ ๆ ลองไปที่นั่นได้เลยครับ",
+        "cer": 2.419,
+        "terms": {
+          "Thai Pepper": true
+        }
+      },
+      {
+        "text": "มีโปรโมชันทดลองสินค้าใหม่และรับห่อของขวัญฟรีครับ",
+        "ok": true,
+        "seconds": 2.4,
+        "audio_s": 9.65,
+        "transcript": "แน่นอน ตอนนี้เรามีโปรโมชั่นทดลองสินค้าใหม่ และยังรับหาของขวันฟรีอีกด้วยครับ ถ้าสนใจ อยากให้แนะนำอะไรเพิ่มเติมไหมครับ",
+        "cer": 1.417,
+        "terms": {}
+      },
+      {
+        "text": "วันนี้มีกิจกรรมเวิร์กช็อปเวลา 14:30 ที่ลานกิจกรรมชั้น G ครับ",
+        "ok": true,
+        "seconds": 2.35,
+        "audio_s": 9.5,
+        "transcript": "ได้เลยครับ วันนี้มีกิจกรรมเลิกชอบเวลา 64-30 นาลิกา ที่ลายนกิจกรรมชั้น G ถ้าต้องการข้อโมนเครื่มเติม สามารถบอกได้นะครับ",
+        "cer": 1.145,
+        "terms": {
+          "14": false,
+          "30": true
+        }
+      },
+      {
+        "text": "เดินตรงไปประมาณ 80 เมตร แล้วเลี้ยวซ้ายที่น้ำพุครับ",
+        "ok": true,
+        "seconds": 2.7,
+        "audio_s": 4.45,
+        "transcript": "เดิมตรงไปประมาณ 80 เมตร แล้วเลี้ยวซ้ายที่น้ำผู้ครับ",
+        "cer": 0.085,
+        "terms": {
+          "80": true
+        }
+      },
+      {
+        "text": "สวัสดีครับ ผม Mukujo ผู้ช่วยประจำห้าง Grand Quartier ครับ ถามเส้นทาง ร้านค้า หรือโปรโมชันได้เลยครับ",
+        "ok": true,
+        "seconds": 2.3,
+        "audio_s": 6.95,
+        "transcript": "สวัสดีครับ ผมมุกคุจโอ ผู้ช่วยประจำห้าง Grand Quartier ครับ ถามเส้นทางร้านค้าหรือโปรโมชั่นได้เลยครับ",
+        "cer": 0.1,
+        "terms": {
+          "Grand Quartier": true
+        }
+      }
+    ],
+    "run_cost_usd": 0.00472,
+    "gpu_required": false
+  }
+]

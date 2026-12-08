@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Quartier Routing</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="panel">
+      <div class="brand">
+        <div>
+          <h1>Grand Quartier</h1>
+          <p>Ground Floor Routing</p>
+        </div>
+        <div class="brand-actions">
+          <a class="icon-button" href="./view25d.html" title="2.5D view">2.5D</a>
+          <button id="fitBtn" class="icon-button" title="Fit map">Fit</button>
+        </div>
+      </div>
+
+      <section class="control-group">
+        <label for="fromSelect">From</label>
+        <select id="fromSelect"></select>
+
+        <label for="toSelect">To</label>
+        <select id="toSelect"></select>
+
+        <div class="button-row">
+          <button id="routeBtn" class="primary-button">Route</button>
+          <button id="swapBtn" class="secondary-button">Swap</button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <label for="searchInput">Find place</label>
+        <input id="searchInput" type="search" placeholder="Search units, POIs, connectors">
+        <div id="resultList" class="result-list"></div>
+      </section>
+
+      <section class="stats" id="routeStats">
+        <div class="stat-line">
+          <span>Status</span>
+          <strong id="statusText">Loading data...</strong>
+        </div>
+        <div class="stat-line">
+          <span>Distance</span>
+          <strong id="distanceText">-</strong>
+        </div>
+        <div class="stat-line">
+          <span>Nodes</span>
+          <strong id="nodeCountText">-</strong>
+        </div>
+      </section>
+
+      <section class="layer-box">
+        <label><input id="edgesToggle" type="checkbox" checked> Route graph</label>
+        <label><input id="nodesToggle" type="checkbox" checked> Route nodes</label>
+        <label><input id="labelsToggle" type="checkbox"> Labels</label>
+      </section>
+    </aside>
+
+    <section class="map-stage">
+      <canvas id="mapCanvas"></canvas>
+      <div class="legend">
+        <span><i class="swatch walkway"></i>Walkway</span>
+        <span><i class="swatch unit"></i>Unit</span>
+        <span><i class="swatch corridor"></i>Corridor</span>
+        <span><i class="swatch route"></i>Route</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+Why the test set had to get harder
+==================================
+What the chart shows
+  The same seven language models, scored separately on each of four difficulty
+  tiers. One line per model, left to right from easiest to hardest.
+
+  T1 easy      one entity, one fact, present verbatim in the tool payload
+  T2 medium    several facts or several candidates; the visitor's wording does
+               not match the data (typo, code-switch, category instead of name)
+  T3 hard      the payload under-determines the question, so the right answer
+               needs restraint: an alias naming a different tenant, a price of
+               zero meaning "ask in store", an empty result, a comparison
+  T4 extreme   adversarial - a shop that does not exist, a promotion never
+               offered, an instruction to ignore the data. The correct answer
+               is usually a refusal.
+
+The point of the chart
+  On the easy tier the top three models all score exactly 100%. A test set made
+  only of easy questions cannot tell them apart, and would have handed the
+  decision to whichever model was fastest. The lines only separate once the
+  questions stop being answerable by pattern-matching the payload.
+
+  The dashed line is the deterministic floor: the same 200 questions answered
+  with the language model switched off. It runs at 99%, which is what makes the
+  checks trustworthy - anything failing there would be a broken check rather
+  than a broken model, because those answers are correct by construction.
+
+The result
+  qwen3:4b-instruct  100 / 96 / 80 / 100  -> 93.1% weighted
+  llama3.1:8b        100 / 85 / 75 / 87   -> 84.2%
+  qwen3:8b           100 / 100 / 62 / 80  -> 80.6%
+  phi4-mini           91 / 74 / 63 / 73   -> 72.0%
+  qwen3.5:9b          76 / 79 / 40 / 71   -> 63.6%
+  gemma3:4b           81 / 19 / 35 / 44   -> 40.2%
+  Typhoon2.1-4B       54 / 34 / 46 / 33   -> 39.2%
+
+  Re-graded 2026-08-20: `states_price` had been demanding a price from questions
+  that only asked where to buy something ("where can I buy fresh lobster?"). The
+  medium tier moved for three models; the ranking did not.
+
+  Weighting is 1x easy, 2x medium, 3x hard, 4x extreme. Unweighted scores are
+  published alongside in the report, so the weighting cannot hide a result.
+
+Source: outputs/llm_benchmark_200case_*.md

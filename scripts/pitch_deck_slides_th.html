@@ -1,0 +1,359 @@
+
+  <!-- 1 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="20">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">Super AI Engineer</span><span>Pitch · 10 นาที</span><span class="budget">0:20</span></div>
+    </div>
+    <div class="slide-body hero">
+      <h1>Mukujo — ตู้ค้นหาร้านค้าที่ตอบด้วยเสียง และไม่เดา</h1>
+      <div class="hero-line"></div>
+      <p class="dek">ฟังไทยและอังกฤษ ตอบด้วยเสียง วาดเส้นทางบนแผนที่ 3 มิติ แล้วส่งเส้นทางนั้นเข้ามือถือผ่าน QR</p>
+      <div class="hero-meta">
+        <span>RTX 4060 Laptop · 8 GB VRAM</span>
+        <span>STT + LLM + TTS ในเครื่อง</span>
+        <span>ไม่มีข้อมูลออกนอกเครื่อง</span>
+      </div>
+      <div class="notes"><b>พูด</b>แนะนำตัวสั้น ๆ แล้วข้ามทันที อย่าอ่านสไลด์ เวลาที่ใช้ตรงนี้คือเวลาที่หายไปจากเดโม</div>
+    </div>
+    <div class="slide-foot">พรอโทไทป์ · ข้อมูลร้านค้าและแผนที่สร้างขึ้นเองทั้งหมด</div>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">01</span><span>ปัญหา</span><span class="budget">0:25</span></div>
+      <h2>ตู้ที่เดาคำตอบ แย่กว่าไม่มีตู้เลย</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card">
+          <span class="tag">วันนี้</span>
+          <h3>ป้ายไดเรกทอรีเป็นภาพนิ่ง</h3>
+          <p>ค้นด้วยเสียงไม่ได้ และพาเดินไปด้วยไม่ได้</p>
+        </div>
+        <div class="card warn">
+          <span class="tag flag">ถ้าเอา LLM มาตอบตรง ๆ</span>
+          <h3>มันตอบชั้นของร้านที่ไม่มีอยู่จริง</h3>
+          <p>ด้วยน้ำเสียงมั่นใจเท่ากับตอนตอบถูก</p>
+        </div>
+        <div class="card">
+          <span class="tag">ห้างไทยเป็นสองภาษา</span>
+          <h3>คนถามปนภาษาในประโยคเดียว</h3>
+          <p><span class="q">มี pharmacy ไหมคะ</span></p>
+        </div>
+      </div>
+      <div class="notes"><b>พูด</b>ประโยคเดียวพอ “ตู้ที่แต่งคำตอบขึ้นมาเอง ไม่ได้ช่วยคน มันทำให้คนเดินเสียเที่ยว แล้วจะไม่กลับมาใช้อีก” · ปัญหาไม่ใช่ทำให้ตู้พูดได้ แต่คือทำให้ตู้พูดเฉพาะสิ่งที่ตรวจสอบได้</div>
+    </div>
+    <div class="slide-foot">ปัญหาไม่ใช่ทำให้ตู้พูดได้ — คือทำให้ตู้พูดเฉพาะสิ่งที่ตรวจสอบได้</div>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="30">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">02</span><span>หลักการ</span><span class="budget">0:30</span></div>
+      <h2>LLM ไม่เลือกเส้นทาง ไม่ค้นข้อเท็จจริง — มันแค่เรียบเรียง</h2>
+    </div>
+    <div class="slide-body">
+      <div class="flow">
+        <div class="node"><span class="role">คำถาม</span><span class="name">"ผัดไทยกุ้งสด<br>ราคาเท่าไหร่"</span></div>
+        <span class="arrow">›</span>
+        <div class="node det"><span class="role">โค้ดกำหนดตายตัว</span><span class="name">search_poi()<br>route_to()</span></div>
+        <span class="arrow">›</span>
+        <div class="node det"><span class="role">payload = เฉลย</span><span class="name">shop · floor · price<br>· route steps</span></div>
+        <span class="arrow">›</span>
+        <div class="node llm"><span class="role">เรียบเรียงเท่านั้น</span><span class="name">qwen3:4b-instruct</span></div>
+        <span class="arrow">›</span>
+        <div class="node"><span class="role">คำตอบ + เสียง + เส้นทาง</span><span class="name">ตรวจย้อนกับ payload<br>ได้ทุกคำ</span></div>
+      </div>
+      <p class="dek"><b>payload คือเฉลย</b> — benchmark จึงอ่านคำตอบที่ถูกจากที่เดียวกับที่โมเดลอ่าน ความแม่นจึงตรวจด้วยโปรแกรมได้</p>
+      <div class="notes"><b>พูด</b>นี่คือแกนของงานทั้งหมด “งานของโมเดลเล็กกว่าที่ผู้ช่วย AI ทั่วไปได้รับมาก และนั่นคือเหตุผลที่ความแม่นของมันตรวจได้” · ถ้ามีเวลา เสริมว่าขั้นตอนเดินทีละก้าวถูกกันออกจาก payload โดยตั้งใจ โมเดลจึงบรรยายทางที่ตัวเองไม่ได้คำนวณไม่ได้</div>
+    </div>
+    <div class="slide-foot">grounded answer · โมเดลเปลี่ยนคำ ไม่เปลี่ยนข้อเท็จจริง</div>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">03</span><span>สถาปัตยกรรม</span><span class="budget">0:25</span></div>
+      <h2>ทั้งลูปเสียงรันบนการ์ดจอโน้ตบุ๊ก 8 GB ใบเดียว</h2>
+    </div>
+    <div class="slide-body">
+      <div class="flow">
+        <div class="node"><span class="role">ไมโครโฟน</span><span class="name">VAD auto-stop</span></div>
+        <div class="node"><span class="role">ถอดเสียง</span><span class="name">faster-whisper<br>large-v3-turbo</span></div>
+        <div class="node"><span class="role">ตรวจภาษา</span><span class="name">th / en</span></div>
+        <div class="node det"><span class="role">ค้นหา + หาเส้นทาง</span><span class="name">search_poi<br>+ routing graph</span></div>
+        <div class="node llm"><span class="role">เรียบเรียง</span><span class="name">qwen3:4b-instruct</span></div>
+        <div class="node"><span class="role">สังเคราะห์เสียง</span><span class="name">F5-TTS-THAI<br>Kokoro-82M</span></div>
+        <div class="node"><span class="role">แสดงผล</span><span class="name">แผนที่ 3D + QR</span></div>
+      </div>
+      <p class="dek">ทุกโมเดลถอดสลับได้จาก config เดียว — เปลี่ยน STT หรือ LLM ไม่ต้องแตะโค้ดที่ตัดสินใจเรื่องคำตอบเลย</p>
+      <div class="notes"><b>พูด</b>อย่าไล่กล่องทีละกล่อง ชี้แค่สองอย่าง “ทุกกล่องนี้อยู่ในเครื่องเดียว” และ “แต่ละโมเดลเป็นปลั๊ก ถอดสลับได้โดยไม่แตะโค้ดที่ตัดสินใจเรื่องคำตอบ” · สแตก FastAPI · Vue 3 · Three.js · Ollama · PostgreSQL + pgvector · bge-m3 · Docker</div>
+    </div>
+    <div class="slide-foot">178 tests ผ่านทั้งหมด · ทดสอบกับ pipeline จริง ไม่ใช่ mock</div>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="320">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">04</span><span>สาธิตสด</span><span class="budget">5:20</span></div>
+      <h2>เดโม — ห้าจังหวะ ตามลำดับนี้เท่านั้น</h2>
+    </div>
+    <div class="slide-body">
+      <ol class="beats">
+        <li class="beat">
+          <div class="what"><b>พูดภาษาไทยใส่ไมค์</b><span><span class="q">พาไป Tori Sushi หน่อยครับ</span> — เส้นทางวาดตัวเองพร้อมกับเสียงที่พูด</span></div>
+          <span class="t">0:55</span>
+        </li>
+        <li class="beat">
+          <div class="what"><b>สแกน QR ด้วยมือถือ</b><span>เส้นทางเดิมเปิดบนมือถือแบบ 3 มิติ — ตู้ไว้ถาม มือถือไว้เดิน</span></div>
+          <span class="t">0:45</span>
+        </li>
+        <li class="beat">
+          <div class="what"><b>ถามราคา แล้วเจอไทยช่วยไทย</b><span>การ์ดขึ้น <b>72 บาท</b> ขีดฆ่า 180 บาท</span></div>
+          <span class="t">1:00</span>
+        </li>
+        <li class="beat key">
+          <div class="what"><b>ตู้ปฏิเสธที่จะแต่งเรื่อง — จังหวะสำคัญที่สุด</b><span>ร้านที่ไม่มีในห้าง · ของที่ห้างไม่ขาย · โปรโมชั่นที่ไม่เคยมี — สามบรรทัด ห้ามรีบ</span></div>
+          <span class="t">1:30</span>
+        </li>
+        <li class="beat">
+          <div class="what"><b>ถามภาษาอังกฤษ</b><span>ภาษาคำตอบตามภาษาคำถาม และเปลี่ยนเสียงพูดตามด้วย</span></div>
+          <span class="t">0:50</span>
+        </li>
+      </ol>
+      <div class="notes"><b>ก่อนขึ้นเวที</b>รัน <span class="mono">start_kiosk.ps1 -Kiosk</span> ล่วงหน้า 10 นาที · เช็ก Ollama ขึ้น · เช็ก F5-TTS ขึ้น · สแกน QR หนึ่งครั้งตอนยังไม่มีคนดู · วอร์มโมเดลด้วยคำถามทิ้งหนึ่งข้อ · <b>ห้ามเปิด terminal บนเวที</b> ถ้าอะไรพัง ข้ามไปจังหวะถัดไปทันที · ถ้าเกินเวลาที่จังหวะ 3 ให้ตัดรายการ benchmark ท้ายจังหวะ 5</div>
+    </div>
+    <div class="slide-foot">ทุกบรรทัดรันกับบิลด์ปัจจุบันแล้ว และได้ผลลัพธ์ตามที่เขียน — <span class="mono">DEMO_SCRIPT.md</span></div>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">05</span><span>ฟีเจอร์เชิงนโยบาย</span><span class="budget">0:25</span></div>
+      <h2>ไทยช่วยไทย — ตู้คิดเลข โมเดลไม่เคยคิด</h2>
+    </div>
+    <div class="slide-body">
+      <div class="stats">
+        <div class="stat"><span class="v">72 ฿</span><span class="k">ผู้ซื้อจ่าย</span></div>
+        <div class="stat"><span class="v plain">180 ฿</span><span class="k">ราคาปกติ</span></div>
+        <div class="stat"><span class="v flag">1</span><span class="k">ค่าคงที่ที่ต้องแก้ เมื่อนโยบายเปลี่ยน</span></div>
+      </div>
+      <p class="dek">ตู้คำนวณส่วนของผู้ซื้อจากค่าคงที่ตัวเดียว แล้วส่งให้โมเดล<b>ทั้งสองตัวเลข</b> — โมเดลจึงไม่เคยทำเลขกับราคา</p>
+      <div class="notes"><b>พูด</b>นี่คือจังหวะที่ลงกับกรรมการไทย และเป็นจังหวะเดียวที่โชว์ว่า data model ทำสิ่งที่ห้างยอมจ่ายเงินซื้อจริง · ร้านสามร้านเข้าร่วมโครงการร่วมจ่ายแบบคนละครึ่ง · ถ้าสัดส่วนที่รัฐช่วยเปลี่ยน แก้ค่าคงที่ตัวเดียว ไม่ต้องเขียนทับราคาที่เก็บไว้แม้แต่ร้านเดียว</div>
+    </div>
+    <div class="slide-foot">ราคาเป็นข้อมูล · นโยบายเป็นค่าคงที่ · คำพูดเป็นงานของโมเดล — สามอย่างนี้แยกกัน</div>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="50">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">06</span><span>วิธีวัดผล</span><span class="budget">0:50</span></div>
+      <h2>เราสร้างชุดวัดผล แล้วจับได้ว่าชุดวัดผลของเราเองผิด</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card warn">
+          <span class="tag flag">ชุดคลิปผิด</span>
+          <h3>วัดจากเสียงที่ตู้พูดเอง</h3>
+          <p>5 คลิป ไทยล้วน · สร้างใหม่เป็น <b>365 คลิป จากคนจริง 4 คน</b></p>
+        </div>
+        <div class="card warn">
+          <span class="tag flag">ตัวรันผิด</span>
+          <h3>benchmark ไม่ตรงกับ production</h3>
+          <p>ขาด <span class="mono">vad_filter</span> โมเดลจึงแต่งประโยคจากข้อมูลฝึก · WER แย่สุด <b>23.0 เหลือ 4.0</b></p>
+        </div>
+        <div class="card warn">
+          <span class="tag flag">ตัวให้คะแนนผิด</span>
+          <h3>อ่านคำตอบดิบด้วยตา แล้วเจอบั๊กในตัวเอง</h3>
+          <p>บั๊ก <b>3 จุด</b> ในตัวให้คะแนนเอง · ให้คะแนนใหม่แล้ว <b>ผู้ชนะเปลี่ยน</b></p>
+        </div>
+        <div class="card accent">
+          <span class="tag">สิ่งที่กันไม่ให้ผิดซ้ำ</span>
+          <h3>deterministic floor</h3>
+          <p>รัน 200 ข้อโดย<b>ปิด LLM</b> ได้ 99% — ข้อไหนไม่ผ่าน แปลว่าตัวตรวจพัง ไม่ใช่โมเดลพัง</p>
+        </div>
+      </div>
+      <div class="notes"><b>พูด</b>นี่คือสไลด์ที่แยกงานนี้ออกจากงานอื่น พูดตรง ๆ ว่าเราพลาดตรงไหน “กรรมการเชื่อตัวเลขของคนที่เล่าว่าตัวเลขตัวเองเคยผิด มากกว่าคนที่ไม่เคยเล่า” · ปิดท้ายด้วย benchmark ยังจับบั๊กจริงในตัวสินค้าได้อีก 2 จุด ที่ชุดทดสอบ 163 ข้อไม่เจอ</div>
+    </div>
+    <div class="slide-foot">benchmark ยังจับบั๊กจริงในตัวสินค้าได้อีก 2 จุด ที่ชุดทดสอบ 163 ข้อไม่เจอ</div>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">07</span><span>ผลวัด · STT</span><span class="budget">0:25</span></div>
+      <h2>โมเดลที่ถอดภาษาไทยดีที่สุด คือโมเดลที่เราตัดทิ้ง</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="plate"><img src="__CHART_STT__" alt="กราฟ STT: อัตราตัวอักษรผิดภาษาไทย เทียบกับสัดส่วนคำถามภาษาอังกฤษที่ระบุภาษาได้ถูก โดย large-v3-turbo เป็นตัวเดียวที่อยู่เหนือเส้นเกณฑ์ 95%"></div>
+        <div class="readout">
+          <ul>
+            <li><b>typhoon-whisper</b> ถอดไทยดีที่สุดในสนาม แต่<b>ไม่คืนค่าภาษาเลย</b>ทั้ง 365 คลิป</li>
+            <li><b>large-v3</b> ได้ยินอังกฤษสำเนียงไทยเป็นมลายู แล้ว<b>แปล</b>แทนที่จะถอด</li>
+            <li>ภาษาที่ตรวจได้เลือกทั้ง<b>ภาษาที่ตอบ</b>และ<b>เสียงที่ใช้พูด</b> — ระบุผิดคือพังทั้งเทิร์น</li>
+          </ul>
+          <div class="stats tight">
+            <div class="stat"><span class="v">96%</span><span class="k">turbo ระบุอังกฤษถูก</span></div>
+            <div class="stat"><span class="v plain">0.67 s</span><span class="k">latency มัธยฐาน</span></div>
+            <div class="stat"><span class="v plain">365</span><span class="k">คลิป · 4 ผู้พูด</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes"><b>พูด</b>ประโยคเดียว “ถ้าดูแค่ค่าความผิดของการถอดเสียง เราจะเลือกโมเดลที่อยู่ล่างสุดของกราฟนี้” แล้วชี้เส้นประ · ทั้งห้าตัวระบุภาษาไทยได้ 43–44 จาก 44 ด่านนี้เป็นปัญหาฝั่งอังกฤษล้วน และชุดคลิปไทยล้วนแบบเดิมมองไม่เห็นเลย · ถ้าถูกถามเรื่อง RTF ให้ตอบว่ามันสลับผู้ชนะตามความยาวคลิป จึงรายงาน latency ที่ความยาวจริงแทน</div>
+    </div>
+    <div class="slide-foot">วัด 5 ตัวบนชุดคลิปเดียวกัน (biodatlab CER ไทย 0.281 และวนซ้ำคำ อยู่ในรายงาน) · เลือกใช้ <span class="mono">large-v3-turbo</span></div>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">08</span><span>ผลวัด · LLM</span><span class="budget">0:25</span></div>
+      <h2>ในคำถามง่าย สามอันดับแรกได้เท่ากันหมด</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="plate"><img src="__CHART_TIERS__" alt="ตารางความแม่นของโมเดลเจ็ดตัว แยกตามระดับความยากสี่ระดับ ช่องยิ่งเข้มยิ่งดี"></div>
+        <div class="readout">
+          <ul>
+            <li>ชุดเดิม 28 กรณี ทุกโมเดลได้ 96–99 — ไม่ได้แปลว่าดีเจ็ดตัว แปลว่า<b>ง่ายเกินกว่าจะแยกใครออกจากใคร</b></li>
+            <li>สร้างใหม่ <b>200 กรณี สี่ระดับ</b> — โมเดลกลุ่มเดิมกระจายห่างกัน <b>48 คะแนน</b></li>
+          </ul>
+          <div class="stats tight">
+            <div class="stat"><span class="v">200</span><span class="k">คำถาม · 7 โมเดล · 1,400 คำตอบ</span></div>
+            <div class="stat"><span class="v plain">99%</span><span class="k">deterministic floor</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes"><b>พูด</b>“ถ้าเราหยุดที่ชุดทดสอบง่าย เราจะยกการตัดสินใจให้โมเดลที่เร็วที่สุดไปโดยไม่รู้ตัว” · นิยามความยากมาจากสิ่งที่ทำให้งานนี้ยาก ไม่ใช่ความยากทั่วไป — ระดับยากคือ payload ตอบไม่พอ คำตอบที่ถูกคือการไม่เดาเติมส่วนที่ข้อมูลไม่มี ระดับยากมากคือคำถามหลอก คำตอบที่ถูกมักคือการปฏิเสธ</div>
+    </div>
+    <div class="slide-foot">น้ำหนัก ง่าย 1× กลาง 2× ยาก 3× ยากมาก 4× · คะแนนไม่ถ่วงน้ำหนักพิมพ์คู่กันไว้ การถ่วงน้ำหนักจึงปิดบังผลไม่ได้</div>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="20">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">09</span><span>ผลวัด · LLM</span><span class="budget">0:20</span></div>
+      <h2>โมเดลที่เล็กที่สุด คือโมเดลที่แม่นที่สุด</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="plate"><img src="__CHART_QUALITY__" alt="กราฟความแม่นถ่วงน้ำหนักเทียบกับเวลาตอบ โดย qwen3:4b-instruct อยู่มุมบนซ้าย"></div>
+        <div class="readout">
+          <ul>
+            <li>ข้อเท็จจริงถูกล็อกกับ payload อยู่แล้ว <b>ขนาดโมเดลจึงซื้อความแม่นได้น้อย</b></li>
+            <li><span class="mono">gemma3:4b</span> เร็วเท่ากันเป๊ะ แต่แม่นครึ่งเดียว</li>
+          </ul>
+          <div class="stats tight">
+            <div class="stat"><span class="v">87.6%</span><span class="k">ถ่วงน้ำหนัก</span></div>
+            <div class="stat"><span class="v plain">1.19 s</span><span class="k">e2e มัธยฐาน</span></div>
+            <div class="stat"><span class="v plain">3.4 GB</span><span class="k">VRAM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes"><b>พูด</b>สไลด์นี้เร็วมาก ชี้จุดเดียวแล้วไปต่อ <b>ถ้าเวลาเกินตั้งแต่จังหวะเดโม ให้ข้ามสไลด์นี้ทั้งใบ</b> · รุ่น 8–9B แพ้บนการ์ดใบนี้ qwen3.5:9b ล้นออกจาก VRAM แล้วตกไปที่ 3.06 s</div>
+    </div>
+    <div class="slide-foot">เลือกใช้จริง: <span class="mono">qwen3:4b-instruct</span> — ภาษาไทยอ่านลื่นและสุภาพกว่าตัวที่คะแนนกฎเกณฑ์สูงกว่า</div>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="20">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">10</span><span>ข้อจำกัด</span><span class="budget">0:20</span></div>
+      <h2>สิ่งที่ยังทำไม่ได้ และเรารู้ว่ามันวัดออกมาเท่าไหร่</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card warn">
+          <h3>ชั้นเดียว</h3>
+          <p>ทุกร้านอยู่ชั้น G · เป็นปัญหาข้อมูลกับ UI ไม่ใช่อัลกอริทึม ประมาณหนึ่งสัปดาห์</p>
+        </div>
+        <div class="card warn">
+          <h3>คำถามสั้นทำให้ระบุภาษาพัง</h3>
+          <p>คำเดียวถึงสามคำ ถูกแค่ <b>3 จาก 20</b> · เป็นสมบัติของเสียงสั้น ไม่ใช่ของโมเดล</p>
+        </div>
+        <div class="card warn">
+          <h3>ชื่อร้านอังกฤษถูกทับศัพท์</h3>
+          <p><span class="mono">Terra Men › เธอร่าเมน</span> · ยังไปถึงร้านถูก 54–56% เพราะชั้น fuzzy ช่วยไว้</p>
+        </div>
+        <div class="card warn">
+          <h3>ค้นหายังมีจุดอ่อน</h3>
+          <p><span class="q bad">seafood restaurant</span> ยังจัดอันดับร้านวาฟเฟิลมาก่อน เพราะห้างไม่มีร้านซีฟู้ด</p>
+        </div>
+      </div>
+      <div class="notes"><b>พูด</b><b>อย่าข้ามสไลด์นี้แม้เวลาจะเหลือน้อย</b> การพูดข้อจำกัดเองก่อน ตัดคำถามยากของกรรมการไปครึ่งหนึ่ง · เสียงไทยใช้ F5-TTS-THAI เพราะฟรีและรันในเครื่องได้ เป็นการเลือกของ POC ไม่ใช่ข้อจำกัด ถ้าถูกถามเรื่องนี้ตอบแบบนั้น</div>
+    </div>
+    <div class="slide-foot">ข้อมูลร้านค้า แผนที่ และเส้นทางสร้างขึ้นเองทั้งหมด ไม่ได้ใช้ข้อมูลที่มีลิขสิทธิ์ — ทุกตัวเลขจึงทำซ้ำได้</div>
+  </section>
+
+  <!-- 12 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="15">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">11</span><span>สรุป</span><span class="budget">0:15</span></div>
+      <h2>ตอบเฉพาะสิ่งที่ตรวจสอบได้ แล้ววัดจนเจอว่าเครื่องมือวัดเองก็ผิด</h2>
+    </div>
+    <div class="slide-body">
+      <div class="stats">
+        <div class="stat"><span class="v">1</span><span class="k">การ์ดจอโน้ตบุ๊ก 8 GB รันทั้งลูปเสียง</span></div>
+        <div class="stat"><span class="v">365</span><span class="k">คลิปเสียงจริง 4 ผู้พูด</span></div>
+        <div class="stat"><span class="v">1,400</span><span class="k">คำตอบที่วัดจริง 7 โมเดล</span></div>
+        <div class="stat"><span class="v flag">5</span><span class="k">บั๊กที่เจอจากการวัด — 3 ในตัววัดเอง 2 ในตัวสินค้า</span></div>
+      </div>
+      <div class="notes"><b>ปิด</b>พูดให้ครบ ช้า ๆ แล้วหยุด — “ผมสร้างตู้ AI ที่ตอบเฉพาะสิ่งที่ตรวจสอบได้ แล้วสร้างเครื่องมือวัดมาพิสูจน์มัน รวมถึงตอนที่เครื่องมือวัดเองผิด” อย่าต่อท้ายด้วย “ขอบคุณครับ” ยาว ๆ ปล่อยให้ประโยคค้างไว้ · ขั้นต่อไปถ้าถูกถาม: นำทางข้ามชั้น · เติม aliases_th ให้ชื่อร้านที่ถูกทับศัพท์ · ให้ข้อความสั้นเชื่อสคริปต์แทนการระบุภาษาของ Whisper · หาทางออกสำหรับเสียงไทยแบบไม่ใช้ GPU</div>
+    </div>
+    <div class="slide-foot">ขอบคุณครับ</div>
+  </section>
+
+  <!-- 13 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="0">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">ภาคผนวก</span><span>ไม่อยู่ในเวลา 10 นาที</span><span class="budget">Q&amp;A</span></div>
+      <h2>ถ้ากรรมการถาม</h2>
+    </div>
+    <div class="slide-body">
+      <div class="qa">
+        <div class="qa-row">
+          <div class="qq">ใช้ข้อมูล One Bangkok จริงไหม</div>
+          <div class="a">ไม่ และตั้งใจไม่ใช้ ข้อมูลสถานที่มีลิขสิทธิ์ ไดเรกทอรี เส้นทาง และแผนที่ 3 มิติทั้งหมดจึงสร้างเอง ผลพลอยได้คือทุกตัวเลขในเด็คนี้ใครก็ทำซ้ำได้</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ทำหลายชั้นได้ไหม</div>
+          <div class="a">ยัง ทุกร้านอยู่ชั้น G กราฟเส้นทางไม่ได้ผูกกับชั้น จึงเป็นปัญหาข้อมูลกับ UI ไม่ใช่ปัญหาอัลกอริทึม ประมาณหนึ่งสัปดาห์</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">LLM เป็นคนเลือกเส้นทางหรือเปล่า</div>
+          <div class="a">ไม่ มันได้รับ payload มาแล้วเรียบเรียง ขั้นตอนเดินทีละก้าวถูกกันออกจาก payload โดยตั้งใจ มันจึงบรรยายทางที่ตัวเองไม่ได้คำนวณไม่ได้</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ถ้าตู้ไม่มี GPU</div>
+          <div class="a">LLM และ STT สลับเป็นคลาวด์ได้ รวม $5.87 ต่อตู้ต่อเดือน และ STT บนคลาวด์ดีกว่าที่รันบน GPU ของเราเสียอีก เหลือชิ้นเดียวคือเสียงพูดภาษาไทย เพราะโมเดลเสียงบนคลาวด์ตอบคำถามแทนที่จะอ่านประโยค 3 ใน 10 ครั้ง ซึ่งแย่กว่าไม่มีเสียง</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ชุดทดสอบ STT ใหญ่แค่ไหน</div>
+          <div class="a">365 คลิป จากผู้พูด 4 คน 40 คำถาม บวกสำเนาที่ผสมเสียงรบกวนที่ 15 dB และ 5 dB สิบประโยคถูกอ่านโดยทุกผู้พูด เพื่อให้เทียบเสียงกันบนข้อความเดียวกันได้ และชุดเดิมก่อนหน้านี้ผิด — มันคือเสียงที่ตู้พูดเอง</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ทำไมไม่ตัดสินด้วย RTF</div>
+          <div class="a">เพราะมันสลับผู้ชนะตามความยาวคลิป ที่ 2 วินาที medium ชนะ ที่ 30 วินาที turbo ชนะ เป็นโมเดลเดิม เครื่องเดิม แต่คำตอบตรงข้าม เวลาที่ใช้เกือบทั้งหมดเป็นต้นทุนคงที่ ไม่ได้ขึ้นกับความยาว รายงานจึงแยกต้นทุนคงที่กับอัตราส่วนเพิ่ม แล้วรายงาน latency ที่ความยาวคลิปจริงแทน</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ทำไมโมเดลที่ถอดไทยดีที่สุดถึงไม่ได้ใช้</div>
+          <div class="a">typhoon-whisper ได้ CER ไทย 0.082 ดีที่สุดในสนาม แต่ผ่าน transformers pipeline มันไม่คืนค่าภาษาเลยทั้ง 365 คลิป ตู้จึงไม่มีอะไรให้สลับภาษาคำตอบและเสียงพูด มันไม่ได้สอบตก มันไม่ได้เข้าสอบ ส่วนภาษาอังกฤษมันเขียนออกมาเป็นอักษรไทย</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">วัดความแม่นของ LLM ยังไงโดยไม่ใช้คนอ่าน</div>
+          <div class="a">เพราะ payload คือเฉลย benchmark อ่านคำตอบที่ถูกจากที่เดียวกับที่โมเดลอ่าน และตัวตรวจทุกตัวถูกรันกับ deterministic floor คือปิด LLM แล้วตอบด้วยโค้ดล้วน ได้ 99% ก่อนจึงเริ่มให้คะแนนโมเดลใด ๆ</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ค้นหายังมีจุดอ่อนไหม</div>
+          <div class="a">มี seafood restaurant ยังจัดอันดับร้านวาฟเฟิลมาก่อน เพราะห้างไม่มีร้านซีฟู้ดและการขยายหมวดหมู่เข้าข้างสิ่งที่ตรงกับคำเกี่ยวกับอาหารมากที่สุด รู้อยู่ ไม่ได้ซ่อน</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">ทำไมไม่ใช้โมเดลใหญ่กว่านี้</div>
+          <div class="a">วัดแล้ว รุ่น 8–9B แพ้บนการ์ดใบนี้ qwen3.5:9b ล้นออกจาก VRAM แล้วตกไปที่ 3.06 s และเพราะข้อเท็จจริงถูกล็อกกับ payload อยู่แล้ว ขนาดจึงซื้อความแม่นได้น้อย</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">รายละเอียดเต็ม: <span class="mono">AI_BENCHMARK_REPORT.md</span> · <span class="mono">BENCHMARK_PLAN.md</span> · <span class="mono">DEMO_SCRIPT.md</span></div>
+  </section>

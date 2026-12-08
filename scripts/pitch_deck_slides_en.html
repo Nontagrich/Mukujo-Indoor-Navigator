@@ -1,0 +1,358 @@
+  <!-- 1 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="20">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">Super AI Engineer</span><span>Pitch · 10 min</span><span class="budget">0:20</span></div>
+    </div>
+    <div class="slide-body hero">
+      <h1>Mukujo — a mall kiosk that answers out loud, and never guesses</h1>
+      <div class="hero-line"></div>
+      <p class="dek">It hears Thai and English, answers in the language it was asked, draws the route on a 3D map, and hands that same route to your phone by QR.</p>
+      <div class="hero-meta">
+        <span>RTX 4060 Laptop · 8 GB VRAM</span>
+        <span>STT + LLM + TTS on-device</span>
+        <span>Nothing leaves the machine</span>
+      </div>
+      <div class="notes"><b>say</b>Introduce yourself in one sentence and move on. Do not read this slide — time spent here is time taken from the demo.</div>
+    </div>
+    <div class="slide-foot">Prototype · directory, routes and 3D map are all self-made</div>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">01</span><span>The problem</span><span class="budget">0:25</span></div>
+      <h2>A kiosk that guesses is worse than no kiosk</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card">
+          <span class="tag">today</span>
+          <h3>Directory boards are static</h3>
+          <p>You cannot ask them, and you cannot take them with you</p>
+        </div>
+        <div class="card warn">
+          <span class="tag flag">wire an LLM straight in</span>
+          <h3>It names a floor for a shop that isn't here</h3>
+          <p>In exactly the same confident voice it uses when it's right</p>
+        </div>
+        <div class="card">
+          <span class="tag">Thai malls are bilingual</span>
+          <h3>People switch language mid-sentence</h3>
+          <p><span class="q">มี pharmacy ไหมคะ</span></p>
+        </div>
+      </div>
+      <div class="notes"><b>say</b>One sentence is enough: "a kiosk that invents an answer doesn't help anyone — it sends them on a wasted walk, and they never trust it again." · The problem is not making a kiosk talk. It is making a kiosk say only what can be checked.</div>
+    </div>
+    <div class="slide-foot">The problem isn't making it talk — it's making it say only what can be checked</div>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="30">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">02</span><span>The idea</span><span class="budget">0:30</span></div>
+      <h2>The model never picks a route and never looks up a fact. It phrases one.</h2>
+    </div>
+    <div class="slide-body">
+      <div class="flow">
+        <div class="node"><span class="role">question</span><span class="name">"How much is<br>the pad thai?"</span></div>
+        <span class="arrow">›</span>
+        <div class="node det"><span class="role">deterministic code</span><span class="name">search_poi()<br>route_to()</span></div>
+        <span class="arrow">›</span>
+        <div class="node det"><span class="role">payload = ground truth</span><span class="name">shop · floor · price<br>· route steps</span></div>
+        <span class="arrow">›</span>
+        <div class="node llm"><span class="role">phrasing only</span><span class="name">qwen3:4b-instruct</span></div>
+        <span class="arrow">›</span>
+        <div class="node"><span class="role">answer + voice + route</span><span class="name">every word traceable<br>to the payload</span></div>
+      </div>
+      <p class="dek"><b>The payload is the answer key</b> — so the benchmark reads the correct answer from the same place the model read it, and accuracy becomes something a program can check.</p>
+      <div class="notes"><b>say</b>This is the whole project. "The model's job is much smaller than most AI assistants are given, and that is exactly why its accuracy is checkable at all." · If there's time, add that turn-by-turn steps are deliberately withheld from the payload, so it cannot narrate directions it did not compute.</div>
+    </div>
+    <div class="slide-foot">grounded answer · the model changes the wording, never the facts</div>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">03</span><span>Architecture</span><span class="budget">0:25</span></div>
+      <h2>The whole voice loop runs on one 8 GB laptop GPU</h2>
+    </div>
+    <div class="slide-body">
+      <div class="flow">
+        <div class="node"><span class="role">microphone</span><span class="name">VAD auto-stop</span></div>
+        <div class="node"><span class="role">transcribe</span><span class="name">faster-whisper<br>large-v3-turbo</span></div>
+        <div class="node"><span class="role">detect language</span><span class="name">th / en</span></div>
+        <div class="node det"><span class="role">search + route</span><span class="name">search_poi<br>+ routing graph</span></div>
+        <div class="node llm"><span class="role">phrase it</span><span class="name">qwen3:4b-instruct</span></div>
+        <div class="node"><span class="role">speak</span><span class="name">F5-TTS-THAI<br>Kokoro-82M</span></div>
+        <div class="node"><span class="role">show</span><span class="name">3D map + QR</span></div>
+      </div>
+      <p class="dek">Every model swaps from a single config file — changing the STT or the LLM touches none of the code that decides what the answer is.</p>
+      <div class="notes"><b>say</b>Don't walk the boxes. Make two points only: "every box here is on one machine" and "each model is a plug — swapping one does not touch the logic that decides the answer." · Stack: FastAPI · Vue 3 · Three.js · Ollama · PostgreSQL + pgvector · bge-m3 · Docker</div>
+    </div>
+    <div class="slide-foot">178 tests passing · against the real pipeline, not mocks</div>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="320">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">04</span><span>Live demo</span><span class="budget">5:20</span></div>
+      <h2>Five beats, in this order only</h2>
+    </div>
+    <div class="slide-body">
+      <ol class="beats">
+        <li class="beat">
+          <div class="what"><b>Speak Thai into the microphone</b><span><span class="q">พาไป Tori Sushi หน่อยครับ</span> — the route draws itself as the sentence is spoken</span></div>
+          <span class="t">0:55</span>
+        </li>
+        <li class="beat">
+          <div class="what"><b>Scan the QR with a phone</b><span>The same route opens in 3D on the phone — the kiosk is for asking, the phone is for walking</span></div>
+          <span class="t">0:45</span>
+        </li>
+        <li class="beat">
+          <div class="what"><b>Ask a price, and hit the co-payment scheme</b><span>A card shows <b>72 THB</b> with 180 THB struck through</span></div>
+          <span class="t">1:00</span>
+        </li>
+        <li class="beat key">
+          <div class="what"><b>It refuses to make things up — the beat that matters</b><span>A shop that isn't here · something the mall doesn't sell · a promotion never offered — three lines, don't rush them</span></div>
+          <span class="t">1:30</span>
+        </li>
+        <li class="beat">
+          <div class="what"><b>Ask in English</b><span>The answer language follows the question, and the voice changes with it</span></div>
+          <span class="t">0:50</span>
+        </li>
+      </ol>
+      <div class="notes"><b>before you go on</b>Run <span class="mono">start_kiosk.ps1 -Kiosk</span> ten minutes early · confirm Ollama is up · confirm F5-TTS is up · scan the QR once while nobody is watching · warm the model with one throwaway question · <b>never open a terminal on stage</b> — if something breaks, move to the next beat · if you are over time at beat 3, cut the benchmark list at the end of beat 5</div>
+    </div>
+    <div class="slide-foot">Every line here was run against the current build and produced the output quoted — <span class="mono">DEMO_SCRIPT.md</span></div>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">05</span><span>Policy feature</span><span class="budget">0:25</span></div>
+      <h2>The kiosk does the arithmetic. The model never does.</h2>
+    </div>
+    <div class="slide-body">
+      <div class="stats">
+        <div class="stat"><span class="v">72 ฿</span><span class="k">what the visitor pays</span></div>
+        <div class="stat"><span class="v plain">180 ฿</span><span class="k">full price</span></div>
+        <div class="stat"><span class="v flag">1</span><span class="k">constant to change when the policy changes</span></div>
+      </div>
+      <p class="dek">The kiosk computes the visitor's share from one policy constant, then hands the model <b>both numbers</b> — so the model never does maths on a price.</p>
+      <div class="notes"><b>say</b>This is the beat that lands with a Thai audience, and the only one that shows the data model doing something a mall would actually pay for. · Three shops in the directory join a คนละครึ่ง-style co-payment scheme. · When the government's share changes, one constant changes and not a single stored price is rewritten.</div>
+    </div>
+    <div class="slide-foot">Price is data · policy is a constant · wording is the model's job — three separate things</div>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="50">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">06</span><span>How it's measured</span><span class="budget">0:50</span></div>
+      <h2>We built the measurement, then caught our own measurement lying</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card warn">
+          <span class="tag flag">wrong clips</span>
+          <h3>It measured the kiosk's own voice</h3>
+          <p>5 clips, all Thai · rebuilt as <b>365 clips from 4 real speakers</b></p>
+        </div>
+        <div class="card warn">
+          <span class="tag flag">wrong runner</span>
+          <h3>The benchmark didn't match production</h3>
+          <p>Missing <span class="mono">vad_filter</span>, so the model invented from training data · worst WER <b>23.0 → 4.0</b></p>
+        </div>
+        <div class="card warn">
+          <span class="tag flag">wrong scoring</span>
+          <h3>Reading the raw answers found bugs in the scorer</h3>
+          <p><b>3 bugs</b> in our own scoring · re-scoring <b>changed the winner</b></p>
+        </div>
+        <div class="card accent">
+          <span class="tag">what stops it recurring</span>
+          <h3>deterministic floor</h3>
+          <p>All 200 questions with the <b>LLM switched off</b> scores 99% — anything failing there is a broken check, not a broken model</p>
+        </div>
+      </div>
+      <div class="notes"><b>say</b>This is the slide that separates this project from the others. Say plainly where we got it wrong: "judges trust numbers from someone who tells them their numbers were once wrong, more than from someone who never mentions it." · Close with: the benchmark also found two real product bugs a 163-test suite had missed.</div>
+    </div>
+    <div class="slide-foot">The benchmark also found 2 real product bugs that a 163-test suite had missed</div>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">07</span><span>Results · STT</span><span class="budget">0:25</span></div>
+      <h2>The best Thai transcriber is the one we rejected</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="plate"><img src="__CHART_STT__" alt="STT chart: Thai character error rate against the share of English questions correctly identified as English, with large-v3-turbo the only candidate above the 95% gate"></div>
+        <div class="readout">
+          <ul>
+            <li><b>typhoon-whisper</b> has the best Thai in the field and <b>returns no language at all</b> on all 365 clips</li>
+            <li><b>large-v3</b> hears Thai-accented English as Malay, then <b>translates</b> instead of transcribing</li>
+            <li>The detected language picks both the <b>reply language</b> and the <b>voice</b> — getting it wrong fails the whole turn</li>
+          </ul>
+          <div class="stats tight">
+            <div class="stat"><span class="v">96%</span><span class="k">turbo English lang-ID</span></div>
+            <div class="stat"><span class="v plain">0.67 s</span><span class="k">median latency</span></div>
+            <div class="stat"><span class="v plain">365</span><span class="k">clips · 4 speakers</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes"><b>say</b>One sentence: "if you only look at transcription error, you pick the model at the bottom of this chart." Then point at the dashed line. · All five identify Thai at 43–44 of 44 — the gate is entirely an English-side problem, and the old Thai-only clip set could not see it. · If asked about RTF: it swaps the winner depending on clip length, so we report latency at real clip lengths instead.</div>
+    </div>
+    <div class="slide-foot">5 models on one clip set (biodatlab: Thai CER 0.281 and a repeat loop — in the report) · shipped: <span class="mono">large-v3-turbo</span></div>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="25">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">08</span><span>Results · LLM</span><span class="budget">0:25</span></div>
+      <h2>On easy questions the top three are identical</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="plate"><img src="__CHART_TIERS__" alt="Matrix of seven models scored across four difficulty tiers; darker cells are better"></div>
+        <div class="readout">
+          <ul>
+            <li>The old set was 28 cases and every model scored 96–99 — that isn't seven good models, it's <b>a set too easy to separate them</b></li>
+            <li>Rebuilt as <b>200 cases across four tiers</b> — the same field spreads over <b>48 points</b></li>
+          </ul>
+          <div class="stats tight">
+            <div class="stat"><span class="v">200</span><span class="k">questions · 7 models · 1,400 answers</span></div>
+            <div class="stat"><span class="v plain">99%</span><span class="k">deterministic floor</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes"><b>say</b>"If we had stopped at the easy set, we would have handed the decision to whichever model was fastest without ever knowing it." · Difficulty is defined by what makes this job hard, not by general difficulty — hard means the payload under-determines the question and the right answer is not to fill the gap; extreme means adversarial, and the right answer is usually a refusal.</div>
+    </div>
+    <div class="slide-foot">Weights 1× / 2× / 3× / 4× · unweighted scores printed alongside, so the weighting cannot hide a result</div>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="20">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">09</span><span>Results · LLM</span><span class="budget">0:20</span></div>
+      <h2>The smallest model is also the most accurate</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols-2">
+        <div class="plate"><img src="__CHART_QUALITY__" alt="Weighted accuracy against end-to-end response time, with qwen3:4b-instruct in the top-left corner"></div>
+        <div class="readout">
+          <ul>
+            <li>Facts are already locked to the payload, so <b>size buys very little accuracy</b></li>
+            <li><span class="mono">gemma3:4b</span> answers at exactly the same speed with half the accuracy</li>
+          </ul>
+          <div class="stats tight">
+            <div class="stat"><span class="v">87.6%</span><span class="k">weighted accuracy</span></div>
+            <div class="stat"><span class="v plain">1.19 s</span><span class="k">e2e median</span></div>
+            <div class="stat"><span class="v plain">3.4 GB</span><span class="k">VRAM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes"><b>say</b>This slide is fast. Make one point and move. <b>If you are over time from the demo, skip this slide entirely.</b> · The 8–9B tier loses on this GPU: qwen3.5:9b spills out of VRAM and falls to 3.06 s.</div>
+    </div>
+    <div class="slide-foot">Shipped: <span class="mono">qwen3:4b-instruct</span> — its Thai reads more naturally than the model that scores higher on rule compliance</div>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="20">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">10</span><span>Limits</span><span class="budget">0:20</span></div>
+      <h2>What it still can't do, and what that measures</h2>
+    </div>
+    <div class="slide-body">
+      <div class="cols">
+        <div class="card warn">
+          <h3>One floor</h3>
+          <p>Every tenant is on floor G · a data and UI problem, not an algorithm one — roughly a week</p>
+        </div>
+        <div class="card warn">
+          <h3>Fragments defeat language ID</h3>
+          <p>One to three words: correct <b>3 of 20</b> · a property of short audio, not of any model</p>
+        </div>
+        <div class="card warn">
+          <h3>English shop names get transliterated</h3>
+          <p><span class="mono">Terra Men › เธอร่าเมน</span> · 54–56% still reach the right shop, because the fuzzy layer recovers it</p>
+        </div>
+        <div class="card warn">
+          <h3>Search still has weak spots</h3>
+          <p><span class="q bad">seafood restaurant</span> ranks a waffle shop first, because the mall has no seafood restaurant</p>
+        </div>
+      </div>
+      <div class="notes"><b>say</b><b>Do not skip this slide even if you are short on time.</b> Naming your own limits first removes half the hard questions. · Thai speech uses F5-TTS-THAI because it is free and runs locally — a POC choice, not a limitation. Say that if it comes up.</div>
+    </div>
+    <div class="slide-foot">Directory, map and routes are all self-made — no licensed data, so every number here is reproducible</div>
+  </section>
+
+  <!-- 12 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="15">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">11</span><span>Close</span><span class="budget">0:15</span></div>
+      <h2>It answers only what can be checked — and the measurement caught itself being wrong</h2>
+    </div>
+    <div class="slide-body">
+      <div class="stats">
+        <div class="stat"><span class="v">1</span><span class="k">8 GB laptop GPU runs the whole voice loop</span></div>
+        <div class="stat"><span class="v">365</span><span class="k">real recordings, 4 speakers</span></div>
+        <div class="stat"><span class="v">1,400</span><span class="k">answers measured across 7 models</span></div>
+        <div class="stat"><span class="v flag">5</span><span class="k">bugs found by measuring — 3 in the measurement, 2 in the product</span></div>
+      </div>
+      <div class="notes"><b>close</b>Say it in full, slowly, then stop — "I built a grounded AI kiosk that runs on one 8 GB laptop GPU, and I built the measurement to prove it, including the part where the measurement was wrong." Do not trail off into a long thank-you; let the sentence hang. · Next, if asked: multi-floor routing · add <span class="mono">aliases_th</span> for transliterated shop names · trust the script over Whisper's language field on short audio · find a GPU-free answer for Thai speech.</div>
+    </div>
+    <div class="slide-foot">Thank you</div>
+  </section>
+
+  <!-- 13 ────────────────────────────────────────────────────────────────── -->
+  <section class="slide" data-budget="0">
+    <div class="slide-head">
+      <div class="eyebrow"><span class="n">appendix</span><span>outside the 10 minutes</span><span class="budget">Q&amp;A</span></div>
+      <h2>If a judge asks</h2>
+    </div>
+    <div class="slide-body">
+      <div class="qa">
+        <div class="qa-row">
+          <div class="qq">Is this real One Bangkok data?</div>
+          <div class="a">No, and deliberately. The venue data is licensed, so the directory, the routes and the 3D map are all mine. The side effect is that every number in this deck is reproducible by anyone.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">Does it handle multiple floors?</div>
+          <div class="a">Not yet. Every tenant is on floor G. The routing graph is not floor-specific, so it is a data and UI problem rather than an algorithm one — roughly a week.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">Is the LLM picking the route?</div>
+          <div class="a">No. It receives a payload and phrases it. Turn-by-turn steps are deliberately withheld from that payload, so it cannot narrate directions it did not compute.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">What if the kiosk has no GPU?</div>
+          <div class="a">The LLM and STT providers switch to cloud for $5.87 per kiosk-month, and cloud STT is actually better than what we run on our own GPU. One piece is left: Thai speech, because cloud audio models answered the sentence instead of reading it on 3 of 10 kiosk lines, which is worse than no voice.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">How big is the STT test set?</div>
+          <div class="a">365 clips: 4 speakers, 40 distinct questions, plus copies mixed to 15 dB and 5 dB SNR. Ten sentences are read by every speaker so voices can be compared on identical text. The previous set was wrong — it was recordings of the kiosk's own voice.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">Why not decide on RTF?</div>
+          <div class="a">Because it swaps the winner depending on clip length. At 2 seconds medium wins; at 30 seconds turbo wins. Same models, same machine, opposite answer. Almost all the time is fixed cost rather than a function of length, so the report separates fixed overhead from the marginal rate and quotes latency at real clip lengths instead.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">Why isn't the best Thai transcriber the one you shipped?</div>
+          <div class="a">typhoon-whisper scores Thai CER 0.082, the best in the field, but through the transformers pipeline it returns no language field on any of the 365 clips, so there is nothing for the kiosk to switch its reply language and voice on. It is not failing the task; it never attempts it. On English input it writes Thai script.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">How do you measure LLM accuracy without human raters?</div>
+          <div class="a">The payload is the ground truth, so the benchmark reads the correct answer from the same place the model read it. Every check was first run against a deterministic floor — the same questions answered with the LLM off, scoring 99% — before any model was scored.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">Does search still have weak spots?</div>
+          <div class="a">Yes. "seafood restaurant" still ranks a waffle shop first, because the mall has no seafood restaurant and category expansion favours whatever matches the most food words. Known, not hidden.</div>
+        </div>
+        <div class="qa-row">
+          <div class="qq">Why not a bigger model?</div>
+          <div class="a">Measured. The 8–9B tier loses on this GPU: qwen3.5:9b spills out of VRAM and falls to 3.06 s. And because facts are locked to the payload, size buys very little accuracy.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">Full detail: <span class="mono">AI_BENCHMARK_REPORT.md</span> · <span class="mono">BENCHMARK_PLAN.md</span> · <span class="mono">DEMO_SCRIPT.md</span></div>
+  </section>

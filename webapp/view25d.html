@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Quartier 2.5D</title>
+  <link rel="stylesheet" href="./view25d.css">
+</head>
+<body>
+  <main class="viewer-shell">
+    <aside class="panel">
+      <div class="brand">
+        <div>
+          <h1>Grand Quartier</h1>
+          <p>2.5D Ground Floor</p>
+        </div>
+        <a class="icon-button" href="./index.html" title="2D route map">2D</a>
+      </div>
+
+      <section class="control-group">
+        <label><input id="unitsToggle" type="checkbox" checked> Units</label>
+        <label><input id="walkwaysToggle" type="checkbox" checked> Walkways</label>
+        <label><input id="corridorsToggle" type="checkbox" checked> Corridors</label>
+        <label><input id="routesToggle" type="checkbox" checked> Routes</label>
+        <label><input id="nodesToggle" type="checkbox" checked> Nodes</label>
+      </section>
+
+      <section class="control-group">
+        <label for="heightScale">Height scale</label>
+        <input id="heightScale" type="range" min="0.5" max="5" step="0.25" value="2.5">
+        <div class="stat-line">
+          <span>Scale</span>
+          <strong id="heightValue">2.5x</strong>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-line">
+          <span>Status</span>
+          <strong id="statusText">Loading...</strong>
+        </div>
+        <div class="stat-line">
+          <span>Polygons</span>
+          <strong id="polygonCount">-</strong>
+        </div>
+        <div class="stat-line">
+          <span>Routes</span>
+          <strong id="routeCount">-</strong>
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <canvas id="sceneCanvas"></canvas>
+      <div class="legend">
+        <span><i class="swatch walkway"></i>Walkways</span>
+        <span><i class="swatch unit"></i>Units</span>
+        <span><i class="swatch corridor"></i>Corridors</span>
+        <span><i class="swatch route"></i>Routes</span>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="./view25d.js"></script>
+</body>
+</html>

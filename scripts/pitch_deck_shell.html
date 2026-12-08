@@ -1,0 +1,577 @@
+<title>__TITLE__</title>
+
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mukujo — Super AI pitch deck
+
+   Palette is the poster's own (scripts/make_poster_charts.py :root block), so a
+   figure exported for the A0 sheet drops onto a slide without a colour seam.
+   Type leads with Leelawadee UI for the same reason: it is the face the Thai
+   charts are rendered in, and it covers both scripts.
+
+   Sizing is set for a projector at the back of a room, not for a laptop at
+   arm's length. That is the constraint that decides the content: a slide holds
+   the claim and the evidence, and everything the presenter says out loud lives
+   in the notes (press N) rather than on the screen. An audience reading a
+   paragraph is an audience not listening.
+
+   Benchmark figures always sit on a white plate. They are exported with a
+   transparent ground and dark ink, so they would vanish on the dark theme; the
+   plate is what lets the deck keep both themes without re-rendering the charts.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --paper:        #F4F7F4;
+  --surface:      #FFFFFF;
+  --ink:          #101A16;
+  --ink-2:        #55665F;
+  --ink-3:        #8A9A93;
+  --route:        #00794A;
+  --route-wash:   #DCEDE4;
+  --flag:         #B23A0E;
+  --flag-wash:    #F7E4DB;
+  --rule:         #C4D0CA;
+  --rail-track:   #DCE4DF;
+  --shadow:       0 1px 2px rgba(16, 26, 22, .06), 0 12px 32px rgba(16, 26, 22, .07);
+
+  --font-th: __FONT_STACK__;
+  --font-data: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0A0F0D;
+    --surface:    #141B18;
+    --ink:        #E9F0EB;
+    --ink-2:      #A3B4AB;
+    --ink-3:      #6F8179;
+    --route:      #4FC08D;
+    --route-wash: #163026;
+    --flag:       #E8763F;
+    --flag-wash:  #33190E;
+    --rule:       #26332D;
+    --rail-track: #222E29;
+    --shadow:     0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper:      #0A0F0D;
+  --surface:    #141B18;
+  --ink:        #E9F0EB;
+  --ink-2:      #A3B4AB;
+  --ink-3:      #6F8179;
+  --route:      #4FC08D;
+  --route-wash: #163026;
+  --flag:       #E8763F;
+  --flag-wash:  #33190E;
+  --rule:       #26332D;
+  --rail-track: #222E29;
+  --shadow:     0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-th);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── The route rail ────────────────────────────────────────────────────────
+   A wayfinding line, which is what the product draws. The stations are the
+   slides; the filled length is where you are. The demo station is drawn larger
+   because half the ten minutes is spent standing on it — the size is the
+   budget, not decoration. */
+
+.rail {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 26px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.rail-mark {
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.rail-track {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rail-track);
+}
+
+.rail-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 2px;
+  background: var(--route);
+  transition: width .32s cubic-bezier(.4, 0, .2, 1);
+}
+
+.rail-stops {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stop {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 2px solid var(--rail-track);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.stop.big { width: 15px; height: 15px; }
+.stop.done { border-color: var(--route); background: var(--route); }
+.stop.here { border-color: var(--route); background: var(--paper); transform: scale(1.5); }
+.stop:hover { border-color: var(--route); }
+.stop:focus-visible { outline: 2px solid var(--flag); outline-offset: 3px; }
+
+.clock {
+  font-family: var(--font-data);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.clock b { color: var(--ink); font-weight: 700; }
+.clock.over b { color: var(--flag); }
+
+/* ── Slides ───────────────────────────────────────────────────────────────── */
+
+.deck {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck { scroll-behavior: auto; }
+  .rail-fill { transition: none; }
+}
+
+.slide {
+  scroll-snap-align: start;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  padding: 88px clamp(28px, 5.5vw, 88px) 36px;
+}
+
+.slide-head { display: flex; flex-direction: column; gap: 8px; }
+
+.eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-data);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.eyebrow .n { color: var(--route); font-weight: 700; }
+.eyebrow .budget { margin-left: auto; letter-spacing: .06em; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.6vw, 62px);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -.008em;
+  text-wrap: balance;
+  max-width: 19ch;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(29px, 3.7vw, 50px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+
+.dek {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.slide-body { display: flex; flex-direction: column; justify-content: flex-start; gap: 24px; min-width: 0; }
+
+.slide-foot {
+  font-family: var(--font-data);
+  font-size: 12.5px;
+  color: var(--ink-3);
+  border-top: 1px solid var(--rule);
+  padding-top: 11px;
+}
+
+/* ── Building blocks ──────────────────────────────────────────────────────── */
+
+.cols { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); align-items: stretch; }
+.cols-2 { display: grid; gap: 30px; grid-template-columns: 1.15fr 1fr; align-items: center; }
+@media (max-width: 980px) { .cols-2 { grid-template-columns: 1fr; } }
+
+/* A card carries a claim and at most one clarifying line. Anything longer is a
+   paragraph the audience will read instead of listening, and belongs in .notes. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.card h3 { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.card p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.card.accent { border-left: 3px solid var(--route); }
+.card.warn { border-left: 3px solid var(--flag); }
+
+.tag {
+  align-self: flex-start;
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--route);
+}
+.tag.flag { color: var(--flag); }
+
+/* Numbers */
+.stats { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.stats.tight { gap: 14px; }
+.stat { display: flex; flex-direction: column; gap: 5px; }
+.stat .v {
+  font-family: var(--font-data);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--route);
+}
+.stat .v.flag { color: var(--flag); }
+.stat .v.plain { color: var(--ink); }
+.stat .k { font-size: 15px; color: var(--ink-2); line-height: 1.4; }
+
+/* Ordered list where order is real (the demo runs in this order) */
+.beats { display: flex; flex-direction: column; gap: 11px; margin: 0; padding: 0; list-style: none; counter-reset: beat; }
+.beat {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.beat::before {
+  counter-increment: beat;
+  content: counter(beat);
+  font-family: var(--font-data);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--route);
+}
+.beat .what { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.beat .what b { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.beat .what span { font-size: 16px; color: var(--ink-2); line-height: 1.45; }
+.beat .t { font-family: var(--font-data); font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.beat.key { border-color: var(--route); background: var(--route-wash); }
+
+/* Pipeline: a flow, so it is drawn as one */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.node {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 14px 15px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.node .role { font-size: 13.5px; color: var(--ink-3); line-height: 1.35; }
+.node .name { font-family: var(--font-data); font-size: 14px; font-weight: 700; line-height: 1.35; word-break: break-word; }
+.node.det { border-color: var(--route); background: var(--route-wash); }
+.node.det .role { color: var(--route); }
+.node.llm { border-style: dashed; }
+.arrow { align-self: center; color: var(--ink-3); font-family: var(--font-data); font-size: 16px; }
+
+code, .mono { font-family: var(--font-data); font-size: .92em; }
+.q {
+  font-family: var(--font-data);
+  font-size: 15px;
+  background: var(--route-wash);
+  color: var(--ink);
+  padding: 3px 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.q.bad { background: var(--flag-wash); }
+
+/* Chart plate — always white, because the figures are dark ink on transparent.
+   The height cap is what keeps a slide on one screen: these figures were drawn
+   for an A0 sheet, so at full width they are taller than the slide. */
+.plate {
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.plate img { max-width: 100%; max-height: 47vh; width: auto; height: auto; display: block; }
+
+/* Figures — screenshots and renders, as opposed to .plate which holds a chart.
+   A shot carries its own caption because a slide full of screenshots with no labels
+   is a slide the reader has to guess at. */
+.shots { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.shots.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.shot { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.shot img {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  object-position: top;
+  display: block;
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+}
+.shot figcaption, .shot .cap { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.shot .cap b { color: var(--ink); }
+
+/* A wide render (the route graph over the floor plan) reads better unconstrained. */
+.shot.wide img { max-height: 58vh; }
+
+/* Beside a chart: short lines only. The chart is the evidence; this is the
+   caption that tells the reader which way to look at it. */
+.readout { display: flex; flex-direction: column; gap: 20px; }
+.readout ul { margin: 0; padding-left: 1.05em; display: flex; flex-direction: column; gap: 13px; }
+.readout li { font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+.readout li b { color: var(--ink); }
+
+/* Q&A — a reference the presenter jumps to, not a slide anyone reads from the
+   back of the room, so it is allowed to be dense. */
+.qa { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--rule); }
+.qa-row { display: grid; grid-template-columns: minmax(190px, 30%) 1fr; gap: 24px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.qa-row .a { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+.qa-row .qq { font-size: 15.5px; font-weight: 700; }
+@media (max-width: 760px) { .qa-row { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Presenter notes: everything the presenter says out loud. Hidden by default so
+   the projected slide stays quiet; N reveals them, and print forces them on. */
+.notes {
+  border-left: 3px solid var(--flag);
+  background: var(--flag-wash);
+  padding: 14px 18px;
+  border-radius: 0 3px 3px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.notes > b:first-child { font-family: var(--font-data); font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--flag); display: block; margin-bottom: 5px; }
+body:not(.show-notes) .notes { display: none; }
+
+.help {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 40;
+  font-family: var(--font-data);
+  font-size: 11px;
+  color: var(--ink-3);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+/* Title slide gets the one flourish in the deck */
+.hero { display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.hero-line { width: 100%; height: 2px; background: linear-gradient(90deg, var(--route) 0%, var(--route) 62%, var(--rule) 62%); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; font-family: var(--font-data); font-size: 14px; color: var(--ink-2); }
+
+@media print {
+  .rail, .help { display: none; }
+  .deck { height: auto; overflow: visible; }
+  .slide { min-height: auto; page-break-after: always; padding: 24px; }
+  body { background: #FFFFFF; }
+  .notes { display: block !important; }
+}
+</style>
+
+<div class="rail">
+  <span class="rail-mark">Mukujo</span>
+  <div class="rail-track">
+    <div class="rail-fill" id="fill"></div>
+    <div class="rail-stops" id="stops"></div>
+  </div>
+  <span class="clock" id="clock"></span>
+</div>
+
+<div class="deck" id="deck">
+__SLIDES__
+</div>
+
+<div class="help">__HELP__</div>
+
+<script>
+(function () {
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const fill = document.getElementById('fill');
+  const stopsHost = document.getElementById('stops');
+  const clock = document.getElementById('clock');
+
+  // Cumulative time budget up to and including each slide, from data-budget.
+  // The appendix carries 0, so it sits outside the ten minutes rather than
+  // pretending to be part of them.
+  const budgets = slides.map(s => Number(s.dataset.budget) || 0);
+  const total = budgets.reduce((a, b) => a + b, 0);
+  const cumulative = budgets.reduce((acc, b) => (acc.push((acc[acc.length - 1] || 0) + b), acc), []);
+
+  const stops = slides.map((slide, i) => {
+    const b = document.createElement('button');
+    b.className = 'stop' + (budgets[i] >= 120 ? ' big' : '');
+    b.type = 'button';
+    b.setAttribute('aria-label', '__SLIDE_WORD__ ' + (i + 1));
+    b.addEventListener('click', () => go(i));
+    stopsHost.appendChild(b);
+    return b;
+  });
+
+  let current = 0;
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides[current].scrollIntoView({ block: 'start' });
+    paint();
+  }
+
+  function paint() {
+    fill.style.width = (slides.length > 1 ? (current / (slides.length - 1)) * 100 : 0) + '%';
+    stops.forEach((s, i) => {
+      s.classList.toggle('done', i < current);
+      s.classList.toggle('here', i === current);
+    });
+    tick();
+  }
+
+  // Timer. Starts on the first advance rather than page load, so opening the
+  // deck early to check it does not burn the budget.
+  let startedAt = null;
+  let running = false;
+  let pausedAt = 0;
+
+  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+  function tick() {
+    if (total === 0) {
+      clock.innerHTML = '<b>' + (current + 1) + '</b> / ' + slides.length;
+      return;
+    }
+    if (!running || startedAt === null) {
+      clock.classList.remove('over');
+      clock.innerHTML = '— / <b>' + mmss(total) + '</b>';
+      return;
+    }
+    const elapsed = (Date.now() - startedAt) / 1000;
+    const target = cumulative[current] || 0;
+    const behind = elapsed - target;
+    clock.classList.toggle('over', behind > 15);
+    const sign = behind >= 0 ? '+' : '−';
+    clock.innerHTML = '<b>' + mmss(elapsed) + '</b> / ' + mmss(total)
+      + ' · เป้า ' + mmss(target) + ' (' + sign + mmss(Math.abs(behind)) + ')';
+  }
+
+  setInterval(tick, 1000);
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+        e.preventDefault();
+        if (total > 0 && !running && startedAt === null) { startedAt = Date.now(); running = true; }
+        go(current + 1);
+        break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); go(current - 1); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(slides.length - 1); break;
+      case 'n': case 'N':
+        document.body.classList.toggle('show-notes'); break;
+      case 't': case 'T':
+        if (running) {
+          pausedAt = (Date.now() - startedAt) / 1000;
+          running = false;
+        } else {
+          startedAt = Date.now() - pausedAt * 1000;
+          running = true;
+        }
+        tick();
+        break;
+      case 'r': case 'R':
+        startedAt = null; running = false; pausedAt = 0; tick(); break;
+    }
+  });
+
+  // Keep the rail honest when the deck is scrolled rather than keyed.
+  let raf = null;
+  deck.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const mid = deck.scrollTop + deck.clientHeight / 2;
+      let i = 0;
+      slides.forEach((s, k) => { if (s.offsetTop <= mid) i = k; });
+      if (i !== current) { current = i; paint(); }
+    });
+  }, { passive: true });
+
+  paint();
+})();
+</script>

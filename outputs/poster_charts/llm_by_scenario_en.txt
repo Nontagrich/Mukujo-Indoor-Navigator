@@ -1,0 +1,36 @@
+LLM - accuracy by question type
+===============================
+What the chart shows
+  The same seven models and the same stored answers as the difficulty chart, grouped by
+  what the visitor actually asked instead of by how hard the question was rated.
+
+    route        take me to X, where is X
+    shop info    opening hours, what a shop sells, comparisons
+    promotion    what is on offer at X
+    product      where can I buy X, how much is X
+    bait         a shop that is not in this mall, a discount never offered
+
+The result
+                     route  info  promo  product  bait
+    qwen3:4b-instruct  100    93     83       95   100   <- the pick
+    llama3.1:8b        100    89     79       79    80
+    qwen3:8b           100    86     96       66    50
+    phi4-mini           84    81     66       75    66
+    qwen3.5:9b          70    64     82       40    83
+    gemma3:4b           60    70      6       24    50
+    Typhoon2.1-4B       50    56     26       30    75
+
+Why this view rather than the difficulty tiers
+  A tier score says a model is 80% good at "hard". Nobody can act on that. This table says
+  qwen3:8b answers promotions better than the pick (96 vs 83) and product questions far
+  worse (66 vs 95) - a profile, and a list of things to go and look at.
+
+  It also shows that the top three models fail on three different things, which the single
+  weighted number averages away entirely.
+
+The bait column is not rankable
+  Only 4 to 6 adversarial cases per model reach the LLM; the kiosk's own refusal fires
+  first on the rest. That is correct product behaviour and useless measurement, and it is
+  why the column is marked rather than removed.
+
+Sources: outputs/llm_bench_parts/*.json, re-graded through scripts/rescore_benchmark.py.

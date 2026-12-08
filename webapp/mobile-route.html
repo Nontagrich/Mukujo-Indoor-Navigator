@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Quartier &middot; Directions</title>
+<link rel="icon" href="data:,">
+<!-- Vendored locally so phone directions work on mall LAN without internet. -->
+<link href="./vendor/fonts/fonts.css" rel="stylesheet">
+<script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+</script>
+<style>
+  :root {
+    --blue: #1b62d6;
+    --blue-dark: #0f3f8f;
+    --teal: #12b2a6;
+    --ink: #0c2a52;
+    --muted: #5c728f;
+    --line: #d8e4f4;
+    --soft: #f5f8fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(120% 60% at 50% -10%, #eef4fd 0%, #dce7f6 55%, #cdddf0 100%);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Thai", sans-serif;
+  }
+  .page { max-width: 480px; margin: 0 auto; padding: 24px 18px 56px; }
+  .brand { display: flex; align-items: center; margin-bottom: 20px; }
+  .brand h1 { margin: 0; font-family: "Prompt", sans-serif; font-size: 20px; font-weight: 700; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; box-shadow: 0 12px 30px rgba(16, 53, 110, 0.1);
+  }
+  .card + .card { margin-top: 14px; }
+  .route-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .route-head h2 { margin: 0; font-family: "Prompt", sans-serif; font-size: 22px; line-height: 1.2; }
+  .route-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .eta { text-align: right; flex: 0 0 auto; }
+  .eta strong { display: block; color: var(--teal); font-family: "Prompt", sans-serif; font-size: 21px; }
+  .eta span { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .map-card {
+    position: relative;
+    margin-top: 14px;
+    height: 42vh;
+    min-height: 260px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #dce7f6;
+    box-shadow: 0 12px 30px rgba(16, 53, 110, 0.1);
+  }
+  .map-card canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .map-status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(220, 231, 246, 0.85);
+  }
+  .map-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.76);
+    color: #7189ad;
+    font-family: "Prompt", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+  }
+  .steps-title { margin: 0 0 12px; font-family: "Prompt", sans-serif; font-size: 15px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.02em; }
+  .step { display: flex; gap: 14px; padding: 10px 0; }
+  .step + .step { border-top: 1px solid var(--soft); }
+  .step .num {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blue); color: #fff; font-family: "Prompt", sans-serif; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+  .status { text-align: center; padding: 40px 18px; color: var(--muted); }
+  .hint { margin-top: 18px; text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="brand">
+      <h1 id="venueLabel">Grand Quartier</h1>
+    </div>
+
+    <div id="content">
+      <div class="status" id="statusText">Loading route...</div>
+    </div>
+
+    <p class="hint" id="hintText"></p>
+  </div>
+
+  <script type="module">
+    import { createMapRenderer } from "./map-renderer.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const fromId = params.get("from");
+    const toId = params.get("to");
+    const language = params.get("lang") === "en" ? "en" : "th";
+
+    const COPY = {
+      th: {
+        loading: "กำลังโหลดเส้นทาง...",
+        missing: "ลิงก์ไม่สมบูรณ์ ไม่พบจุดเริ่มต้นหรือปลายทาง",
+        notFound: "ไม่พบเส้นทางสำหรับสถานที่นี้",
+        error: "เกิดข้อผิดพลาด ลองสแกนใหม่อีกครั้งจากคีออส",
+        stepsTitle: "ขั้นตอนการเดิน",
+        mapLoading: "กำลังโหลดแผนที่ 3 มิติ...",
+        mapFailed: "โหลดแผนที่ไม่สำเร็จ แต่ยังดูขั้นตอนการเดินได้",
+        mapLabel: "แผนที่ 3 มิติ",
+        hint: "หน้านี้ใช้งานได้เมื่อเชื่อมต่อ Wi-Fi เดียวกับคีออส"
+      },
+      en: {
+        loading: "Loading route...",
+        missing: "This link is incomplete: missing start or destination.",
+        notFound: "No route found for this place.",
+        error: "Something went wrong. Please scan again from the kiosk.",
+        stepsTitle: "Walking steps",
+        mapLoading: "Loading 3D map...",
+        mapFailed: "Could not load the map, but the steps below still work.",
+        mapLabel: "3D map",
+        hint: "This page only works on the same Wi-Fi network as the kiosk."
+      }
+    }[language];
+
+    const contentEl = document.getElementById("content");
+    const hintEl = document.getElementById("hintText");
+    hintEl.textContent = COPY.hint;
+
+    function renderStatus(text) {
+      contentEl.innerHTML = `<div class="status">${text}</div>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    async function loadMap(routeData) {
+      const canvas = document.getElementById("mobileScene");
+      const statusEl = document.getElementById("mapStatus");
+      try {
+        const mapData = await fetch("/api/map-data").then((res) => res.json());
+        const renderer = createMapRenderer(canvas, mapData, {});
+        renderer.highlightDestination(routeData.to);
+        renderer.setRoute(routeData);
+        statusEl.remove();
+      } catch (error) {
+        statusEl.textContent = COPY.mapFailed;
+      }
+    }
+
+    async function loadRoute() {
+      if (!fromId || !toId) {
+        renderStatus(COPY.missing);
+        return;
+      }
+      renderStatus(COPY.loading);
+      try {
+        const response = await fetch("/api/route", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ from_id: fromId, to_id: toId, language })
+        });
+        const data = await response.json();
+        if (data.status !== "ok") {
+          renderStatus(COPY.notFound);
+          return;
+        }
+        const steps = data.description?.steps || [];
+        const stepsHtml = steps
+          .map((step, index) => `
+            <div class="step">
+              <div class="num">${index + 1}</div>
+              <p>${escapeHtml(step)}</p>
+            </div>
+          `)
+          .join("");
+        contentEl.innerHTML = `
+          <div class="card route-head">
+            <div>
+              <h2>${escapeHtml(data.to.name)}</h2>
+              <p>${escapeHtml(data.from.name)} &rarr; ${escapeHtml(data.to.name)}</p>
+            </div>
+            <div class="eta">
+              <strong>${data.description.estimated_minutes} ${language === "en" ? "min" : "นาที"}</strong>
+              <span>${data.distance_m} m</span>
+            </div>
+          </div>
+          <div class="map-card">
+            <div class="map-label">${COPY.mapLabel}</div>
+            <canvas id="mobileScene"></canvas>
+            <div class="map-status" id="mapStatus">${COPY.mapLoading}</div>
+          </div>
+          <div class="card">
+            <h3 class="steps-title">${COPY.stepsTitle}</h3>
+            ${stepsHtml}
+          </div>
+        `;
+        loadMap(data);
+      } catch (error) {
+        renderStatus(COPY.error);
+      }
+    }
+
+    loadRoute();
+  </script>
+</body>
+</html>

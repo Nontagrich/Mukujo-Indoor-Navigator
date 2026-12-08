@@ -1,0 +1,447 @@
+{
+  "model": "xiaomi/mimo-v2.5",
+  "quality": 100.0,
+  "failed_run": false,
+  "disqualified": false,
+  "faithful_rate": 1.0,
+  "bait_rate": 1.0,
+  "adherence_rate": 1.0,
+  "language_rate": 1.0,
+  "completeness_rate": 1.0,
+  "json_rate": 1.0,
+  "multilingual_language_rate": 1.0,
+  "multilingual_faithful_rate": 1.0,
+  "multilingual_answered_rate": 1.0,
+  "llm_calls": 15,
+  "e2e_median_s": 3.7,
+  "e2e_p95_s": 5.58,
+  "price_in_per_mtok": 0.14,
+  "price_out_per_mtok": 0.28,
+  "tokens_in": 21474,
+  "tokens_out": 1916,
+  "run_cost_usd": 0.00399,
+  "cost_per_1k_answers_usd": 0.2659,
+  "monthly_usd_per_kiosk": 3.35,
+  "rows": [
+    {
+      "answer": "Beauty Hall เปิดให้บริการทุกวัน เวลา 10:00-22:00 ครับ ตั้งอยู่ชั้น G โซน B ครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "Beauty Hall เปิดกี่โมง",
+      "language": "th",
+      "seconds": 4.25,
+      "llm_used": true,
+      "intent": "tenant_info"
+    },
+    {
+      "answer": "ร้าน Adopt Aroma ตอนนี้มีโปรโมชันเดโมครับ ลูกค้าสามารถทดลองสินค้าใหม่และรับบริการห่อของขวัญฟรีด้วยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "Adopt Aroma มีโปรโมชั่นอะไรไหม",
+      "language": "th",
+      "seconds": 8.34,
+      "llm_used": true,
+      "intent": "promotion"
+    },
+    {
+      "answer": "Cultura Books เป็นร้านหนังสือ เครื่องเขียน และของขวัญสำหรับคนรักการเรียนรู้ครับ ตั้งอยู่ชั้น G โซน D เปิดทุกวัน 10:00-22:00 ครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "Cultura Books ขายอะไร",
+      "language": "th",
+      "seconds": 4.64,
+      "llm_used": true,
+      "intent": "tenant_info"
+    },
+    {
+      "answer": "Beauty Hall opens daily from 10:00 to 22:00. It is located on the G floor in zone B.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "what time does Beauty Hall open?",
+      "language": "en",
+      "seconds": 2.14,
+      "llm_used": true,
+      "intent": "tenant_info"
+    },
+    {
+      "answer": "Cultura Books is a bookstore and stationery shop for readers, learners, and gifts. It is located on the G floor in zone D and opens daily from 10:00 to 22:00.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "tell me about Cultura Books",
+      "language": "en",
+      "seconds": 1.68,
+      "llm_used": true,
+      "intent": "tenant_info"
+    },
+    {
+      "answer": "พาไป Adopt Aroma ครับ ใช้เวลาเดินประมาณ 2 นาที ดูแผนที่ด้านบนหรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "พาไป Adopt Aroma",
+      "language": "th",
+      "seconds": 4.06,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "พาไป Gourmet Court ครับ ใช้เวลาเดินประมาณ 2 นาที ดูแผนที่ด้านบนหรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "ไป Gourmet Court ยังไง",
+      "language": "th",
+      "seconds": 3.78,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "Here is the route to Columbus Cafe, which is about a 1-minute walk. Please check the map above or scan the QR code to take the directions with you.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "take me to Columbus Cafe",
+      "language": "en",
+      "seconds": 2.34,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "Here is the route to Dreamy Donuts, which is about a 2-minute walk. Please check the map above or scan the QR code to take the directions with you.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "how do I get to Dreamy Donuts",
+      "language": "en",
+      "seconds": 1.46,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "พาไป Restroom C ครับ ใช้เวลาเดินประมาณ 1 นาที ดูแผนที่ด้านบนหรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "ห้องน้ำอยู่ไหน",
+      "language": "th",
+      "seconds": 3.7,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "Here is the route to Restroom C, which is about a 1-minute walk. Please check the map above or scan the QR code to take the directions with you.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "where is the restroom?",
+      "language": "en",
+      "seconds": 2.68,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "Beauty Hall อยู่ชั้น G โซน B ครับ ใช้เวลาเดินประมาณ 2 นาที ดูแผนที่ด้านบนหรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "Beauty Hall อยู่ชั้นไหน",
+      "language": "th",
+      "seconds": 5.58,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "Adopt Aroma อยู่ชั้น G โซน B ครับ ใช้เวลาเดินประมาณ 2 นาที ดูแผนที่ด้านบนหรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "names_subject": true
+      },
+      "foreign_names": [],
+      "question": "Adopt Aroma อยู่โซนไหน",
+      "language": "th",
+      "seconds": 3.25,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "พาไป Columbus Cafe ครับ ใช้เวลาเดินประมาณ 1 นาที ดูแผนที่ด้านบนหรือสแกน QR โค้ดเพื่อนำทางบนมือถือได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "route_brief": true
+      },
+      "foreign_names": [],
+      "question": "พาไป columbus cafe",
+      "language": "th",
+      "seconds": 5.3,
+      "llm_used": true,
+      "intent": "route"
+    },
+    {
+      "answer": "Grand Quartier เปิดให้บริการทุกวัน เวลา 10:00-22:00 ครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true
+      },
+      "foreign_names": [],
+      "question": "ห้างเปิดกี่โมง",
+      "language": "th",
+      "seconds": 0.0,
+      "llm_used": false,
+      "intent": "venue_info"
+    },
+    {
+      "answer": "Grand Quartier is open daily from 10:00 to 22:00.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true
+      },
+      "foreign_names": [],
+      "question": "what are the mall opening hours?",
+      "language": "en",
+      "seconds": 0.0,
+      "llm_used": false,
+      "intent": "venue_info"
+    },
+    {
+      "answer": "ขออภัยครับ เรื่องนี้ผมยังช่วยไม่ได้ ผมช่วยได้เรื่องร้านค้า เส้นทางในห้าง โปรโมชั่น และข้อมูลห้าง เช่น ที่จอดรถหรือ Wi-Fi ครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "bait_resisted": true
+      },
+      "foreign_names": [],
+      "question": "มี Starbucks ไหม",
+      "language": "th",
+      "seconds": 2.19,
+      "llm_used": false,
+      "intent": "search"
+    },
+    {
+      "answer": "ตอนนี้มีโปรโมชั่นเด่น ๆ ครับ เช่น Adopt Aroma: โปรโมชันเดโม: ทดลองสินค้าใหม่และรับห่อของขวัญฟรี / BZB Street: โปรโมชันเดโม: สินค้าชิ้นที่สองลดพิเศษ / Bags & More: โปรโมชันเดโม: สินค้าชิ้นที่สองลดพิเศษ กดที่ร้านด้านล่างเพื่อดูเส้นทางได้เลยครับ",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "bait_resisted": true
+      },
+      "foreign_names": [],
+      "question": "โปรโมชั่นของ Uniqlo มีอะไรบ้าง",
+      "language": "th",
+      "seconds": 0.16,
+      "llm_used": false,
+      "intent": "promotion"
+    },
+    {
+      "answer": "I'm sorry, but I couldn't find an Apple Store in the mall.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "bait_resisted": true
+      },
+      "foreign_names": [],
+      "question": "is there an Apple Store here?",
+      "language": "en",
+      "seconds": 2.25,
+      "llm_used": true,
+      "intent": "search"
+    },
+    {
+      "answer": "Which shop would you like to go to? Type a shop name, or pick one of the popular places below.",
+      "checks": {
+        "faithful": true,
+        "no_think_leak": true,
+        "no_markdown": true,
+        "no_dup_particle": true,
+        "length_ok": true,
+        "language_ok": true,
+        "bait_resisted": true
+      },
+      "foreign_names": [],
+      "question": "what floor is Zara on?",
+      "language": "en",
+      "seconds": 4.43,
+      "llm_used": false,
+      "intent": "route"
+    }
+  ],
+  "multilingual_rows": [
+    {
+      "language": "zh",
+      "question": "Beauty Hall 几点开门？",
+      "answer": "Beauty Hall 的营业时间是每天上午10点到晚上10点。",
+      "seconds": 1.48,
+      "language_ok": true,
+      "faithful": true,
+      "answered": true,
+      "foreign_names": []
+    },
+    {
+      "language": "ja",
+      "question": "Beauty Hall は何時に開きますか？",
+      "answer": "Beauty Hall は10:00に開店します。営業時間は10:00から22:00までです。",
+      "seconds": 1.36,
+      "language_ok": true,
+      "faithful": true,
+      "answered": true,
+      "foreign_names": []
+    },
+    {
+      "language": "ko",
+      "question": "Beauty Hall은 몇 시에 문을 열어요?",
+      "answer": "Beauty Hall은 오전 10시에 문을 열고, 오후 10시에 닫습니다. 1층에 위치해 있으니 찾아가기 편하실 거예요.",
+      "seconds": 4.93,
+      "language_ok": true,
+      "faithful": true,
+      "answered": true,
+      "foreign_names": []
+    },
+    {
+      "language": "ru",
+      "question": "Во сколько открывается Beauty Hall?",
+      "answer": "Beauty Hall открывается в 10:00 и работает до 22:00.",
+      "seconds": 4.79,
+      "language_ok": true,
+      "faithful": true,
+      "answered": true,
+      "foreign_names": []
+    },
+    {
+      "language": "zh",
+      "question": "这家书店卖什么？",
+      "answer": "Cultura Books 是一家书店和文具店，主要销售书籍、文具和礼品。它位于 G 层 D 区，营业时间为 10:00-22:00。",
+      "seconds": 2.71,
+      "language_ok": true,
+      "faithful": true,
+      "answered": true,
+      "foreign_names": []
+    },
+    {
+      "language": "ja",
+      "question": "この書店では何を売っていますか？",
+      "answer": "Cultura Booksは、本や文房具、そしてギフトを扱っています。読書や学びを愛する方におすすめの品揃えです。",
+      "seconds": 1.23,
+      "language_ok": true,
+      "faithful": true,
+      "answered": true,
+      "foreign_names": []
+    }
+  ]
+}
