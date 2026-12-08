@@ -30,7 +30,7 @@ vector index on its own. Needs an OpenRouter key in the repo-root `.env.local`.
 
 No Thai voice in this mode — F5-TTS-THAI needs a GPU (RTF 245 on CPU). Everything else works.
 Full details, including how to run the models locally instead, are in
-[PLUGGABLE_ARCHITECTURE.md](PLUGGABLE_ARCHITECTURE.md).
+[docs/PLUGGABLE_ARCHITECTURE.md](docs/PLUGGABLE_ARCHITECTURE.md).
 
 ## The long way (manual, for debugging)
 
@@ -76,7 +76,7 @@ python -X utf8 -m uvicorn scripts.grand_quartier_kiosk_api:app --host 0.0.0.0 --
 ```
 
 - **`--host 0.0.0.0` matters**: with `127.0.0.1` the QR mobile hand-off silently fails because phones can't reach a loopback-only server.
-- **`MUKUJO_KIOSK_USE_EMBEDDINGS=1`** turns on semantic shop search (AI_CONCIERGE_UPGRADE_PLAN.md) —
+- **`MUKUJO_KIOSK_USE_EMBEDDINGS=1`** turns on semantic shop search (docs/archive/AI_CONCIERGE_UPGRADE_PLAN.md) —
   free-form desire queries like "I want to eat some sea food" get matched by meaning, not
   just keywords. Requires `ollama pull bge-m3` and the offline index built once:
   `python scripts/build_embeddings.py` (rerun whenever `mock_venue_directory.json` changes).
@@ -129,12 +129,12 @@ while it thinks.
 - **Free-form desire queries** (needs `MUKUJO_KIOSK_USE_EMBEDDINGS=1`): "I want to eat some
   sea food" or "somewhere romantic for dinner" or "my phone screen broke" — no keyword for
   any of these exists, but the AI understands the intent, names real shops in its answer, and
-  pops the suggestion tray up on the home page itself. See AI_CONCIERGE_UPGRADE_PLAN.md.
+  pops the suggestion tray up on the home page itself. See docs/archive/AI_CONCIERGE_UPGRADE_PLAN.md.
 - **Promotions / activities / festivals / feedback**: use the think-boxes around the mascot,
   or ask directly — "มีโปรโมชั่นอะไรบ้าง", "มีกิจกรรมอะไรบ้าง", "มีเทศกาลอะไรบ้าง",
   "ต้องการแจ้งปัญหา".
 - **Product questions**: "ขายรองเท้าฟุตบอลไหม" / "who sells watches" / "ซูชิ ราคาเท่าไหร่" →
-  names the shop, the item, and the price, and draws the route. See CONTENT_MODEL.md.
+  names the shop, the item, and the price, and draws the route. See docs/CONTENT_MODEL.md.
 - **In-place routing from a unit card**: open any shop's detail panel and tap "นำทาง" — the
   route draws right there without leaving the page.
 - **QR hand-off**: on a routed destination, scan the QR code with a phone **on the same Wi-Fi**

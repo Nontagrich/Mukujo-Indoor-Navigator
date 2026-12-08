@@ -15,8 +15,8 @@ models/
 # with scripts/seed_analytics.py
 analytics/
 
-# SQLite content store (DATABASE_MIGRATION_PLAN.md): mixes committed-worthy content
-# (tenants/promotions/events/venue_info) with real visitor sessions/analytics/answer
+# SQLite content store (docs/archive/DATABASE_MIGRATION_PLAN.md): mixes committed-worthy
+# content (tenants/promotions/events/venue_info) with real visitor sessions/analytics/answer
 # cache in one file, so it can't be split the way the old JSON/JSONL separation allowed
 # — never commit, same reasoning as the analytics log above. Content is reproducible
 # from the still-tracked JSON via `python scripts/migrate_from_json.py`; the app also
