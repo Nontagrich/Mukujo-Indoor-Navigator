@@ -28,6 +28,14 @@ Voice Input → Understand (STT + language ID) → Intent Router
 → Confident enough? → [No: refuse | Yes: Evidence Layer → LLM phrasing] → Answer → Speech
 ```
 
+## What it looks like
+
+| Home | Route drawn | Units list | Phone hand-off |
+|---|---|---|---|
+| ![Kiosk home](outputs/prototype_images/10_kiosk_home.png) | ![Route drawn](outputs/prototype_images/12_kiosk_route_drawn.png) | ![Units list](outputs/prototype_images/16_kiosk_units.png) | ![Phone hand-off](outputs/prototype_images/17_phone_handoff.png) |
+
+More screenshots (search, refusal, pricing, route-graph build): [`outputs/prototype_images/`](outputs/prototype_images/).
+
 ## What was actually measured
 
 Every number below came from running the kiosk's real pipeline against real speech/text,
